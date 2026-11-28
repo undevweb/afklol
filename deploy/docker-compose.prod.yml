@@ -1,0 +1,21 @@
+# Modele : le vrai fichier est genere sur le VPS par infra/scripts/bootstrap-app.sh
+# (<app> frontend <domaine>) dans /opt/prod/<app>/frontend/. Garder cette copie a jour.
+# Remplacer "afklol" par le nom de l'app (= nom du repo GitHub, minuscules).
+name: afklol-frontend-prod
+
+networks:
+  traefik-public:
+    external: true
+
+services:
+  web:
+    image: ghcr.io/undevweb/afklol:prod
+    restart: unless-stopped
+    networks:
+      - traefik-public
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.afklol-frontend-prod.rule=Host(`${WEB_HOST}`)
+      - traefik.http.routers.afklol-frontend-prod.entrypoints=websecure
+      - traefik.http.routers.afklol-frontend-prod.tls.certresolver=letsencrypt
+      - traefik.http.services.afklol-frontend-prod.loadbalancer.server.port=80

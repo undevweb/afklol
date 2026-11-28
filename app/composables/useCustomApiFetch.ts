@@ -1,0 +1,84 @@
+import type ResponseApiInterface from "~/utils/interfaces/ResponseApiInterface";
+import {useUserStore} from "~/stores/UserStore";
+import {apiRefusalMessage} from "~/utils/functions/apiRefusal";
+
+export const useCustomApiFetch = () => {
+  const toast = useToast();
+  const config = useRuntimeConfig();
+  const userStore = useUserStore();
+
+  return async (request: string, opts: Record<string, any> = {}): Promise<ResponseApiInterface> => {
+    try {
+      const data = await $fetch(config.public.apiUrl + request, {
+        method: opts.method || 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          ...opts.headers
+        },
+        body: opts.body,
+        credentials: 'include', // cookies httpOnly
+      })
+
+      return { success: true, data }
+    } catch (error: any) {
+      const status = error?.status
+      const data = error?.data
+
+      if (status === 401) {
+        try {
+          await $fetch(config.public.apiUrl + 'auth/refresh', { method: 'POST', credentials: 'include' })
+
+          // retry
+          const data =  await $fetch(config.public.apiUrl + request, {
+            method: opts.method || 'GET',
+            headers: { 'Content-Type': 'application/json', ...opts.headers },
+            body: opts.body,
+            credentials: 'include'
+          });
+          return { success: true, data };
+        } catch(e) {
+          userStore.user = {};
+          // `auth/...` : un mot de passe refusé à la connexion répond aussi 401, ce n'est pas une session expirée.
+          // `users/me` : le middleware d'authentification décide lui-même de la redirection.
+          if (import.meta.client && request !== 'users/me' && !request.startsWith('auth/')) {
+            navigateTo('/auth/sign');
+          }
+
+          return { success: false, data, status };
+        }
+      }
+
+      if(status === 403){
+        //toast.add({color:'error',description:'Vous n\'avez pas les droits pour accéder à cette ressource'});
+        return { success: false, data, status };
+      }
+
+      // Refus « métier » : un code dans `data.message` (EMAIL_ALREADY_USED, LAST_ADMIN...) traduit en toast ici,
+      // une seule fois (voir `utils/functions/apiRefusal.ts`). Un 400 sans code connu (validation) reste silencieux.
+      if (status === 400 || status === 404 || status === 409) {
+        const refusal = apiRefusalMessage(data?.message);
+        if (refusal) {
+          toast.add({ title: 'Action refusée', description: refusal, color: 'warning' });
+        }
+
+        return { success: false, data, status }
+      }
+
+      if (status === 500) {
+        toast.add({
+          title: 'Erreur',
+          description: 'Une erreur a eu lieu côté serveur',
+          color: "error",
+        })
+        return { success: false, data }
+      }
+
+      toast.add({
+        title: 'Erreur',
+        description: 'Le serveur ne répond pas',
+        color: "error",
+      })
+      return { success: false, data: 'ERROR_SERVER' }
+    }
+  }
+}

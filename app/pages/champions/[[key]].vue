@@ -1,0 +1,91 @@
+<template>
+  <div class="flex flex-col lg:flex-row min-h-dvh">
+    <ChampionPicker :selected-key="selectedKey" />
+
+    <section class="flex-1 min-w-0">
+      <div v-if="loading" class="p-8 text-center text-muted">
+        <UIcon name="i-lucide-loader-circle" class="size-8 animate-spin" />
+      </div>
+
+      <p v-else-if="!selectedKey" class="p-8 text-center text-muted">
+        Choisis un champion dans la liste.
+      </p>
+
+      <UAlert
+          v-else-if="!champion"
+          class="m-4 max-w-2xl"
+          color="warning"
+          variant="soft"
+          title="Champion introuvable"
+          description="Cette fiche n'existe pas, ou l'API ne répond pas."
+      />
+
+      <div v-else :key="champion.key" class="relative">
+        <!-- L'illustration de l'apparence choisie, en fond de fiche. -->
+        <div
+            v-if="splash"
+            class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
+            :style="{ backgroundImage: `url('${splash}')` }"
+        />
+
+        <div class="relative p-4 space-y-6 max-w-6xl mx-auto">
+          <ChampionHeader :champion="champion" />
+
+          <UTabs v-model="tab" :items="tabs" :content="false" />
+
+          <div v-if="tab === 'presentation'" class="grid gap-6 lg:grid-cols-2">
+            <ChampionSkins :champion="champion" @select-splash="splash = $event" />
+            <div class="space-y-6">
+              <ChampionSpells :champion="champion" />
+              <ChampionTips :champion="champion" />
+            </div>
+          </div>
+
+          <p v-else class="text-center text-muted py-12">Bientôt disponible.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+import {useChampionStore} from "~/stores/ChampionStore";
+import ChampionPicker from "./_components/ChampionPicker.vue";
+import ChampionHeader from "./_components/ChampionHeader.vue";
+import ChampionSkins from "./_components/ChampionSkins.vue";
+import ChampionSpells from "./_components/ChampionSpells.vue";
+import ChampionTips from "./_components/ChampionTips.vue";
+import type {ChampionInterface} from "~/utils/interfaces/ChampionInterface";
+
+const route = useRoute();
+const championStore = useChampionStore();
+
+const tabs = [
+  {label: 'Présentation', value: 'presentation', icon: 'i-lucide-presentation'},
+  {label: 'Build', value: 'build', icon: 'i-lucide-hammer'},
+  {label: 'Théorycraft', value: 'theorycraft', icon: 'i-lucide-chart-line'},
+  {label: 'Vidéos', value: 'videos', icon: 'i-lucide-video'},
+];
+
+const tab = ref('presentation');
+const splash = ref('');
+const loading = ref(false);
+const champion = ref<ChampionInterface | null>(null);
+
+const selectedKey = computed(() => Number(route.params.key) || 0);
+
+watch(selectedKey, async (key) => {
+  splash.value = '';
+  champion.value = null;
+
+  if (!key) {
+    return;
+  }
+
+  loading.value = true;
+  champion.value = await championStore.fetchOne(key);
+  loading.value = false;
+}, {immediate: true});
+
+useSeoMeta({title: () => champion.value ? `${champion.value.name} — AFKLOL` : 'Champions — AFKLOL'});
+</script>
