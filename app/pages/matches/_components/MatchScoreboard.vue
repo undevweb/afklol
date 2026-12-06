@@ -8,19 +8,19 @@
         ]"
     >
       <h3 class="font-bold">
-        {{ match.remake ? 'Recréation' : team.win ? 'Victoire' : 'Défaite' }}
-        <span class="font-normal text-muted">· équipe {{ team.teamId === BLUE_TEAM ? 'bleue' : 'rouge' }}</span>
+        {{ match.remake ? $t('match.result.remake') : team.win ? $t('match.result.win') : $t('match.result.loss') }}
+        <span class="font-normal text-muted">{{ $t('match.teamLabel', {team: team.teamId === BLUE_TEAM ? $t('match.blueWord') : $t('match.redWord')}) }}</span>
       </h3>
-      <span>{{ team.kills }} kills</span>
-      <span>{{ compact(team.gold) }} or</span>
-      <span class="text-muted">Dégâts {{ compact(team.damage) }}</span>
+      <span>{{ team.kills }} {{ $t('match.kills') }}</span>
+      <span>{{ compact(team.gold) }} {{ $t('match.goldUnit') }}</span>
+      <span class="text-muted">{{ $t('match.damageLabel') }} {{ compact(team.damage) }}</span>
       <ul class="flex flex-wrap gap-x-3 text-xs text-muted">
-        <li v-for="objective in OBJECTIVES" :key="objective.key" :title="objective.label">
-          {{ objective.label }} {{ team.objectives[objective.key]?.kills ?? 0 }}
+        <li v-for="objective in OBJECTIVES" :key="objective.key" :title="$t(`match.objectives.${objective.key}`)">
+          {{ $t(`match.objectives.${objective.key}`) }} {{ team.objectives[objective.key]?.kills ?? 0 }}
         </li>
       </ul>
       <ul v-if="team.bans.length" class="flex gap-1 ml-auto items-center">
-        <li class="text-xs text-muted mr-1">Bans</li>
+        <li class="text-xs text-muted mr-1">{{ $t('match.bans') }}</li>
         <li v-for="(ban, index) in team.bans" :key="index">
           <UAvatar :src="avatarOf(ban)" :alt="nameOf(ban)" size="2xs" :title="nameOf(ban)"/>
         </li>
@@ -31,14 +31,14 @@
       <table class="w-full text-sm min-w-[56rem]">
         <thead class="text-xs text-muted">
         <tr class="text-left">
-          <th class="px-3 py-1.5 font-normal">Joueur</th>
+          <th class="px-3 py-1.5 font-normal">{{ $t('match.cols.player') }}</th>
           <th class="px-2 font-normal">KDA</th>
-          <th class="px-2 font-normal">Dégâts</th>
-          <th class="px-2 font-normal">Subis / soin</th>
-          <th class="px-2 font-normal">Or</th>
+          <th class="px-2 font-normal">{{ $t('match.cols.damage') }}</th>
+          <th class="px-2 font-normal">{{ $t('match.cols.taken') }}</th>
+          <th class="px-2 font-normal">{{ $t('match.cols.gold') }}</th>
           <th class="px-2 font-normal">CS</th>
-          <th class="px-2 font-normal">Vision</th>
-          <th class="px-2 font-normal">Objets</th>
+          <th class="px-2 font-normal">{{ $t('match.cols.vision') }}</th>
+          <th class="px-2 font-normal">{{ $t('match.cols.items') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -57,14 +57,14 @@
                     class="block truncate max-w-36 font-medium hover:underline"
                     :title="p.riotId"
                 >{{ p.riotId.split('#')[0] }}</NuxtLink>
-                <span class="text-xs text-muted">{{ positionName(p.position) || p.championName }}</span>
+                <span class="text-xs text-muted">{{ positionName(p.position, t) || p.championName }}</span>
               </div>
             </div>
           </td>
           <td class="px-2 whitespace-nowrap">
             <p class="font-semibold">{{ p.kills }}/<span class="text-red-500">{{ p.deaths }}</span>/{{ p.assists }}</p>
-            <p class="text-xs text-muted">{{ kdaRatio(p) }}
-              <span v-if="p.largestMultiKill >= 2" class="text-warning">· {{ MULTI[p.largestMultiKill] ?? 'Penta' }}</span>
+            <p class="text-xs text-muted">{{ kdaRatio(p, t) }}
+              <span v-if="p.largestMultiKill >= 2" class="text-warning">· {{ p.largestMultiKill <= 4 ? $t(`match.multiShort.${p.largestMultiKill}`) : $t('match.multiShort.penta') }}</span>
             </p>
           </td>
           <td class="px-2 w-36">
@@ -77,14 +77,14 @@
           </td>
           <td class="px-2 text-xs whitespace-nowrap">
             <p>{{ compact(p.damageTaken) }}</p>
-            <p class="text-muted">{{ compact(p.healing) }} soin</p>
+            <p class="text-muted">{{ $t('match.heal', {n: compact(p.healing)}) }}</p>
           </td>
           <td class="px-2 text-xs whitespace-nowrap">{{ compact(p.gold) }}</td>
           <td class="px-2 text-xs whitespace-nowrap">
             <p>{{ p.cs }}</p>
-            <p class="text-muted">{{ csPerMinute(p.cs, match.duration) }}/min</p>
+            <p class="text-muted">{{ $t('match.perMin', {n: csPerMinute(p.cs, match.duration)}) }}</p>
           </td>
-          <td class="px-2 text-xs whitespace-nowrap" :title="`${p.wardsPlaced} posées, ${p.wardsKilled} détruites, ${p.controlWardsPlaced} de contrôle`">
+          <td class="px-2 text-xs whitespace-nowrap" :title="$t('match.wardsTitle', {placed: p.wardsPlaced, killed: p.wardsKilled, control: p.controlWardsPlaced})">
             <p>{{ p.visionScore }}</p>
             <p class="text-muted">{{ p.wardsPlaced }}/{{ p.wardsKilled }}/{{ p.controlWardsPlaced }}</p>
           </td>
@@ -106,14 +106,14 @@ const props = defineProps<{ match: MatchInterface; highlightPuuid: string }>();
 
 const championStore = useChampionStore();
 
-const MULTI: Record<number, string> = {2: 'Double', 3: 'Triple', 4: 'Quadra'};
+const {t} = useI18n();
 const OBJECTIVES = [
-  {key: 'tower', label: 'Tourelles'},
-  {key: 'inhibitor', label: 'Inhib.'},
-  {key: 'dragon', label: 'Dragons'},
-  {key: 'baron', label: 'Barons'},
-  {key: 'riftHerald', label: 'Hérauts'},
-  {key: 'horde', label: 'Larves'},
+  {key: 'tower'},
+  {key: 'inhibitor'},
+  {key: 'dragon'},
+  {key: 'baron'},
+  {key: 'riftHerald'},
+  {key: 'horde'},
 ];
 
 const playersOf = (teamId: number) => props.match.participants.filter((p) => p.teamId === teamId);
@@ -124,7 +124,7 @@ const damageSlice = (p: MatchParticipantInterface, part: number, color: string) 
   backgroundColor: color,
 });
 const damageTitle = (p: MatchParticipantInterface) =>
-    `Physiques ${p.physicalDamage} · Magiques ${p.magicDamage} · Bruts ${p.trueDamage}`;
+    t('match.damageTitle', {physical: p.physicalDamage, magic: p.magicDamage, pure: p.trueDamage});
 
 const nameOf = (championId: number) => championStore.catalog.find((c) => c.key === championId)?.name ?? '';
 const avatarOf = (championId: number) => championStore.catalog.find((c) => c.key === championId)?.avatar ?? '';

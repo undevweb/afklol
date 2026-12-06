@@ -1,18 +1,18 @@
 <template>
   <section class="space-y-2">
     <div class="flex flex-wrap items-center gap-2">
-      <h3 class="af-heading text-base">Écart {{ metric === 'gold' ? 'd\'or' : 'd\'expérience' }}</h3>
+      <h3 class="af-heading text-base">{{ $t(metric === 'gold' ? 'match.chart.gold' : 'match.chart.xp') }}</h3>
       <UButton
           v-for="option in METRICS"
           :key="option.value"
           size="xs"
           color="neutral"
           :variant="metric === option.value ? 'solid' : 'outline'"
-          :label="option.label"
+          :label="$t(option.label)"
           @click="metric = option.value"
       />
       <span :class="['ml-auto font-semibold tabular-nums', current >= 0 ? 'text-blue-500' : 'text-red-500']">
-        {{ current >= 0 ? 'Bleus' : 'Rouges' }} +{{ Math.abs(Math.round(current)).toLocaleString('fr-FR') }}
+        {{ current >= 0 ? $t('match.teams.blue') : $t('match.teams.red') }} +{{ Math.abs(Math.round(current)).toLocaleString(locale) }}
       </span>
     </div>
 
@@ -59,7 +59,7 @@
         <div v-else :class="['size-1.5 rounded-full', marker.team === BLUE_TEAM ? 'bg-blue-500' : 'bg-red-500']"/>
       </div>
     </div>
-    <p class="text-xs text-muted">Clique sur le graphique pour te déplacer dans la partie. Les évènements suivent les filtres de la carte.</p>
+    <p class="text-xs text-muted">{{ $t('match.chart.hint') }}</p>
   </section>
 </template>
 
@@ -81,7 +81,8 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ seek: [ms: number] }>();
 
-const METRICS = [{value: 'gold', label: 'Or'}, {value: 'xp', label: 'Expérience'}] as const;
+const {locale} = useI18n();
+const METRICS = [{value: 'gold', label: 'match.chart.metricGold'}, {value: 'xp', label: 'match.chart.metricXp'}] as const;
 const metric = ref<'gold' | 'xp'>('gold');
 const area = ref<HTMLElement | null>(null);
 

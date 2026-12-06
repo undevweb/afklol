@@ -1,7 +1,42 @@
 {
   "champions": {
     "search": "Search",
-    "chromas": "Chromas"
+    "chromas": "Chromas",
+    "title": "Champions",
+    "free": "Free rotation",
+    "stats": {
+      "difficulty": "Difficulty",
+      "attack": "Attack",
+      "defense": "Defense",
+      "magic": "Magic"
+    },
+    "lore": "Lore",
+    "tips": {
+      "ally": "Playing with",
+      "enemy": "Playing against"
+    },
+    "spell": {
+      "passive": "Passive"
+    },
+    "skins": {
+      "previous": "Previous skin",
+      "next": "Next skin",
+      "video": "Video",
+      "illustration": "Artwork",
+      "fullscreen": "Fullscreen",
+      "videoTitle": "Skin spotlight"
+    },
+    "tabs": {
+      "presentation": "Overview",
+      "build": "Build",
+      "theory": "Theorycraft",
+      "videos": "Videos"
+    },
+    "soon": "Coming soon.",
+    "notFound": {
+      "title": "Champion not found",
+      "text": "This page doesn't exist, or the API isn't responding."
+    }
   },
   "compositions": {
     "nav": "Fun comps",
@@ -114,5 +149,327 @@
       "toggleWave": "Miss or take back the whole wave",
       "toggleKind": "Miss or take back every minion: {kind}"
     }
+  },
+  "nav": {
+    "champions": "Champions",
+    "matches": "Matches",
+    "theory": "Theorycraft",
+    "users": "Users",
+    "login": "Sign in",
+    "profile": "Profile"
+  },
+  "error": {
+    "title": "Page not found",
+    "text": "We are sorry but this page could not be found."
+  },
+  "auth": {
+    "username": "Username",
+    "password": "Password",
+    "passwordMin": "Password (at least {min} characters)",
+    "newPasswordMin": "New password (at least {min} characters)",
+    "passwordConfirm": "Confirm password",
+    "email": "Email",
+    "sign": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "create": "Create an account",
+      "or": "or",
+      "continueWith": "Continue with {provider}",
+      "badCredentials": "Incorrect username or password.",
+      "failed": "Unable to sign in."
+    },
+    "register": {
+      "title": "Create an account",
+      "emailOptional": "optional",
+      "emailHelp": "Without an email, you cannot recover your password.",
+      "submit": "Create my account",
+      "already": "Already have an account?",
+      "chooseUsername": "Choose a username.",
+      "passwordTooShort": "The password must be at least {min} characters long.",
+      "mismatch": "The two passwords do not match.",
+      "failed": "Unable to create the account: check the fields, the username or email may already be taken.",
+      "createdMail": "Account created. A confirmation email has been sent to you.",
+      "created": "Account created."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "sentTitle": "If an account exists for this address, an email has just been sent.",
+      "sentText": "Open the link it contains to choose a new password.",
+      "emailLabel": "Account email",
+      "submit": "Send the link",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "New password",
+      "noToken": "Invalid link: the token is missing.",
+      "done": "Password changed.",
+      "submit": "Save",
+      "expired": "Link expired or already used. Request a new one."
+    },
+    "confirm": {
+      "title": "Email address confirmation",
+      "done": "Address confirmed.",
+      "profile": "My profile",
+      "expired": "Link expired or already used."
+    },
+    "callback": {
+      "progress": "Signing you in…",
+      "wait": "Please wait while your account is being verified.",
+      "invalid": "Invalid sign-in parameters.",
+      "linked": "Account linked!",
+      "linkFailed": "Unable to link this account.",
+      "success": "Signed in!",
+      "failedToast": "Sign-in failed.",
+      "failed": "Sign-in failed. Please try again."
+    }
+  },
+  "common": {
+    "error": "Error"
+  },
+  "refusal": {
+    "title": "Action refused",
+    "LAST_ADMIN": "At least one administrator must remain.",
+    "CANNOT_DEMOTE_SELF": "You cannot remove your own administrator role.",
+    "CANNOT_DELETE_SELF": "You cannot delete your own account here.",
+    "USER_ALREADY_EXISTS": "This username is already taken.",
+    "EMAIL_ALREADY_USED": "This email address is already used by another account.",
+    "EMAIL_REQUIRED": "Enter an email address.",
+    "PASSWORD_REQUIRED": "Enter your current password to change your address.",
+    "PASSWORD_INVALID": "Incorrect password.",
+    "SOCIAL_ACCOUNT_TAKEN": "This account is already linked to another user.",
+    "PROVIDER_ALREADY_LINKED": "This provider is already linked to your account.",
+    "PROVIDER_NOT_LINKABLE": "This provider cannot be linked to an account.",
+    "LAST_LOGIN_METHOD": "Not possible: it is your last way to sign in.",
+    "SOCIAL_PROVIDER_NOT_CONFIGURED": "This sign-in provider is not configured on the server."
+  },
+  "http": {
+    "tooManyTitle": "Too many requests",
+    "tooManyText": "Riot is rate-limiting requests, try again in a few seconds.",
+    "riotDownTitle": "Riot unavailable",
+    "riotDownText": "The Riot API isn't responding at the moment.",
+    "serverError": "A server error occurred",
+    "noServer": "The server is not responding"
+  },
+  "profile": {
+    "info": "Information",
+    "emailPlaceholder": "you{'@'}example.com",
+    "save": "Save",
+    "currentPassword": "Current password",
+    "emailConfirmed": "Address confirmed",
+    "emailUnconfirmed": "Address not confirmed",
+    "resend": "Resend the confirmation message",
+    "slug": "Slug",
+    "id": "ID",
+    "logins": "Sign-in methods",
+    "passwordTitle": "Password",
+    "passwordSet": "Set",
+    "passwordNone": "No password on this account",
+    "active": "Active",
+    "absent": "Missing",
+    "unlink": "Unlink",
+    "link": "Link",
+    "notConfigured": "Not configured",
+    "noPasswordHelp": "This account has no password. An administrator can set one",
+    "logout": "Sign out",
+    "emailSaved": "Address saved. It will be confirmed once you open the link sent by email.",
+    "resent": "Confirmation message sent again.",
+    "unlinked": "Account unlinked."
+  },
+  "match": {
+    "queues": {
+      "q0": "Custom",
+      "q400": "Normal (Draft)",
+      "q420": "Ranked Solo/Duo",
+      "q430": "Normal (Blind)",
+      "q440": "Ranked Flex",
+      "q450": "ARAM",
+      "q480": "Swiftplay",
+      "q490": "Quickplay",
+      "q700": "Clash",
+      "q720": "ARAM Clash",
+      "q830": "Co-op vs AI (Intro)",
+      "q840": "Co-op vs AI (Beginner)",
+      "q850": "Co-op vs AI (Intermediate)",
+      "q900": "ARURF",
+      "q1020": "One for All",
+      "q1300": "Nexus Blitz",
+      "q1400": "Ultimate Spellbook",
+      "q1700": "Arena",
+      "q1710": "Arena",
+      "q1900": "URF"
+    },
+    "positions": {
+      "TOP": "Top",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Mid",
+      "BOTTOM": "ADC",
+      "UTILITY": "Support"
+    },
+    "perfect": "Perfect",
+    "ago": {
+      "minutes": "{n} min ago",
+      "hours": "{n} h ago",
+      "days": "{n} d ago"
+    },
+    "categories": {
+      "kills": "Kills",
+      "objectives": "Objectives",
+      "buildings": "Turrets",
+      "wards": "Wards"
+    },
+    "monsters": {
+      "AIR_DRAGON": "Cloud Drake",
+      "FIRE_DRAGON": "Infernal Drake",
+      "EARTH_DRAGON": "Mountain Drake",
+      "WATER_DRAGON": "Ocean Drake",
+      "HEXTECH_DRAGON": "Hextech Drake",
+      "CHEMTECH_DRAGON": "Chemtech Drake",
+      "ELDER_DRAGON": "Elder Dragon",
+      "BARON_NASHOR": "Baron Nashor",
+      "RIFTHERALD": "Rift Herald",
+      "HORDE": "Void Grubs",
+      "ATAKHAN": "Atakhan",
+      "default": "Epic monster"
+    },
+    "lanes": {
+      "TOP_LANE": "top",
+      "MID_LANE": "mid",
+      "BOT_LANE": "bot"
+    },
+    "events": {
+      "game": "The game",
+      "kill": "{killer} kills {victim}",
+      "monster": "{monster} taken by {killer}",
+      "turret": "Turret destroyed",
+      "turretLane": "Turret ({lane}) destroyed",
+      "inhibitor": "Inhibitor destroyed",
+      "inhibitorLane": "Inhibitor ({lane}) destroyed",
+      "by": " by {killer}",
+      "plate": "Turret plate ({killer})",
+      "plateLane": "Turret plate ({lane}) ({killer})",
+      "wardPlaced": "{name} places a ward",
+      "wardKilled": "{name} destroys a ward"
+    },
+    "result": {
+      "remake": "Remake",
+      "win": "Victory",
+      "loss": "Defeat"
+    },
+    "multi": {
+      "2": "Double kill",
+      "3": "Triple kill",
+      "4": "Quadra kill",
+      "penta": "Penta+"
+    },
+    "multiShort": {
+      "2": "Double",
+      "3": "Triple",
+      "4": "Quadra",
+      "penta": "Penta"
+    },
+    "kills": "kills",
+    "goldUnit": "gold",
+    "damageLabel": "Damage",
+    "damageTaken": "Taken",
+    "vision": "Vision",
+    "objectives": {
+      "tower": "Turrets",
+      "inhibitor": "Inhib.",
+      "dragon": "Dragons",
+      "baron": "Barons",
+      "riftHerald": "Heralds",
+      "horde": "Grubs"
+    },
+    "bans": "Bans",
+    "cols": {
+      "player": "Player",
+      "damage": "Damage",
+      "taken": "Taken / healing",
+      "gold": "Gold",
+      "vision": "Vision",
+      "items": "Items",
+      "totalGold": "Total gold"
+    },
+    "wardsTitle": "{placed} placed, {killed} destroyed, {control} control",
+    "damageTitle": "Physical {physical} · Magic {magic} · True {pure}",
+    "teams": {
+      "blue": "Blue",
+      "red": "Red"
+    },
+    "chart": {
+      "gold": "Gold difference",
+      "xp": "Experience difference",
+      "metricGold": "Gold",
+      "metricXp": "Experience",
+      "hint": "Click the chart to move around the game. Events follow the map filters."
+    },
+    "map": {
+      "title": "Map and timeline",
+      "noEvents": "No events of this type.",
+      "position": "Position in the game",
+      "pause": "Pause",
+      "play": "Play",
+      "restart": "Back to start",
+      "back10": "Back 10 seconds",
+      "forward10": "Forward 10 seconds",
+      "speed": "Speed",
+      "score": "{team} · {kills} kills · {gold} gold",
+      "scoreRight": "{gold} gold · {kills} kills · {team}"
+    },
+    "history": {
+      "title": "Match history",
+      "summary": "Over these {total} games: {wins} wins, {losses} losses ({rate}%) · average KDA {kda}",
+      "none": "No games found.",
+      "more": "Load more games",
+      "prompt": "Enter a Riot ID and choose the region to see a player's latest games.",
+      "notFoundTitle": "Player not found",
+      "notFoundText": "No Riot account with this Riot ID: check the spelling and the tag.",
+      "rateLimitText": "Riot is rate-limiting: try again in {seconds} seconds.",
+      "someSeconds": "a few",
+      "unavailableTitle": "Service unavailable",
+      "unavailableText": "The Riot API is not responding at the moment, try again later.",
+      "seoTitle": "{name} — Matches — AFKLOL",
+      "seoDefault": "Match history — AFKLOL"
+    },
+    "search": {
+      "placeholder": "Game name#TAG (e.g. Faker#KR1)",
+      "submit": "Search",
+      "invalid": "The Riot ID is written \"Name#TAG\": a name of 3 to 16 characters, a tag of 2 to 5."
+    },
+    "detail": {
+      "back": "History",
+      "notFoundTitle": "Game not found",
+      "notFoundText": "This game doesn't exist or Riot isn't responding.",
+      "patch": "Patch {version}",
+      "noMap": "The map and timeline are not available for this game.",
+      "seoTitle": "Game — AFKLOL"
+    },
+    "regions": {
+      "euw1": "EUW — Europe West",
+      "eun1": "EUNE — Europe Nordic & East",
+      "na1": "NA — North America",
+      "kr": "KR — Korea",
+      "jp1": "JP — Japan",
+      "br1": "BR — Brazil",
+      "la1": "LAN — Latin America North",
+      "la2": "LAS — Latin America South",
+      "oc1": "OCE — Oceania",
+      "tr1": "TR — Türkiye",
+      "ru": "RU — Russia",
+      "me1": "ME — Middle East",
+      "sg2": "SG — Singapore",
+      "tw2": "TW — Taiwan",
+      "vn2": "VN — Vietnam"
+    },
+    "playersAt": "Players at {time}",
+    "blueTeam": "Blue team",
+    "redTeam": "Red team",
+    "teamLabel": "· {team} team",
+    "heal": "{n} healing",
+    "perMin": "{n}/min",
+    "approxItems": "Items rebuilt from timeline purchases and sales: approximate (boots upgrades, quest items and consumables are not tracked). Gold, minions and level are interpolated between two frames.",
+    "blueWord": "blue",
+    "redWord": "red"
   }
 }

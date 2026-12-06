@@ -2,7 +2,7 @@
   <!-- Accueil du catalogue (aucun champion choisi) : tous les champions en petites cartes cliquables. -->
   <div class="p-4 max-w-[96rem] mx-auto">
     <div class="mb-4">
-      <h1 class="af-heading text-2xl">Champions</h1>
+      <h1 class="af-heading text-2xl">{{ $t('champions.title') }}</h1>
       <div class="af-ornament -ml-1" />
     </div>
 

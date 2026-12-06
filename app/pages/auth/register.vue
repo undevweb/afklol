@@ -1,20 +1,20 @@
 <template>
   <section class="max-w-sm mx-auto space-y-4">
     <h1 class="text-2xl font-bold text-center">
-      Créer un compte
+      {{ $t('auth.register.title') }}
     </h1>
 
     <UCard>
       <form class="space-y-3" @submit.prevent="register">
-        <UFormField label="Identifiant" name="username" required>
+        <UFormField :label="$t('auth.username')" name="username" required>
           <UInput v-model="username" autocomplete="username" class="w-full" data-testid="register-username"/>
         </UFormField>
 
-        <UFormField label="E-mail" name="email" hint="facultatif" help="Sans e-mail, pas de récupération de mot de passe.">
+        <UFormField :label="$t('auth.email')" name="email" :hint="$t('auth.register.emailOptional')" :help="$t('auth.register.emailHelp')">
           <UInput v-model="email" type="email" autocomplete="email" class="w-full" data-testid="register-email"/>
         </UFormField>
 
-        <UFormField :label="`Mot de passe (${PASSWORD_MIN_LENGTH} caractères minimum)`" name="password" required>
+        <UFormField :label="$t('auth.passwordMin', {min: PASSWORD_MIN_LENGTH})" name="password" required>
           <UInput
               v-model="password"
               type="password"
@@ -24,7 +24,7 @@
           />
         </UFormField>
 
-        <UFormField label="Confirmer le mot de passe" name="passwordBis" required>
+        <UFormField :label="$t('auth.passwordConfirm')" name="passwordBis" required>
           <UInput
               v-model="passwordBis"
               type="password"
@@ -37,11 +37,11 @@
         <UAlert v-if="error" color="error" variant="soft" :title="error" data-testid="register-error"/>
 
         <UButton type="submit" block :loading="loading" data-testid="register-submit">
-          Créer mon compte
+          {{ $t('auth.register.submit') }}
         </UButton>
 
         <p class="text-center text-sm">
-          Déjà un compte ? <NuxtLink to="/auth/sign" class="underline">Se connecter</NuxtLink>
+          {{ $t('auth.register.already') }} <NuxtLink to="/auth/sign" class="underline">{{ $t('auth.sign.submit') }}</NuxtLink>
         </p>
       </form>
     </UCard>
@@ -55,6 +55,7 @@ import {useUserStore} from "~/stores/UserStore";
 /** Même minimum que la commande d'administration (`pnpm run admin`) ; l'API n'en impose que 3. */
 const PASSWORD_MIN_LENGTH = 8;
 
+const {t} = useI18n();
 const authStore = useAuthStore();
 const userStore = useUserStore();
 const toast = useToast();
@@ -70,17 +71,17 @@ async function register() {
   error.value = null;
 
   if (!username.value.trim()) {
-    error.value = 'Choisissez un identifiant.';
+    error.value = t('auth.register.chooseUsername');
     return;
   }
 
   if (password.value.length < PASSWORD_MIN_LENGTH) {
-    error.value = `Le mot de passe doit faire au moins ${PASSWORD_MIN_LENGTH} caractères.`;
+    error.value = t('auth.register.passwordTooShort', {min: PASSWORD_MIN_LENGTH});
     return;
   }
 
   if (password.value !== passwordBis.value) {
-    error.value = 'Les deux mots de passe ne correspondent pas.';
+    error.value = t('auth.register.mismatch');
     return;
   }
 
@@ -94,13 +95,13 @@ async function register() {
 
   if (!res.success) {
     // 400 : identifiant ou e-mail invalide, ou déjà pris (l'API ne détaille pas lequel).
-    error.value = 'Création impossible : vérifiez les champs, l’identifiant ou l’e-mail est peut-être déjà pris.';
+    error.value = t('auth.register.failed');
     return;
   }
 
   userStore.clear();
   await userStore.loadMe();
-  toast.add({ title: '', description: email.value.trim() ? 'Compte créé. Un e-mail de confirmation vous a été envoyé.' : 'Compte créé.', color: 'success' });
+  toast.add({ title: '', description: email.value.trim() ? t('auth.register.createdMail') : t('auth.register.created'), color: 'success' });
   navigateTo('/user/profile');
 }
 </script>

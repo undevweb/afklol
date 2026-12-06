@@ -27,7 +27,7 @@
           playsinline
       />
       <div class="min-w-0 overflow-y-auto">
-        <h3 class="font-semibold text-primary">{{ spell.slot === 'passive' ? 'Passif — ' : `${spell.slot} — ` }}{{ spell.name }}</h3>
+        <h3 class="font-semibold text-primary">{{ spell.slot === 'passive' ? `${$t('champions.spell.passive')} — ` : `${spell.slot} — ` }}{{ spell.name }}</h3>
         <!-- Le texte vient de Riot, en HTML restreint (balises de mise en forme) : on le montre sans balises. -->
         <p class="text-sm text-muted">{{ plainText(spell.description) }}</p>
       </div>
@@ -43,5 +43,5 @@ const props = defineProps<{ champion: ChampionInterface }>();
 const selected = ref<SpellSlot>('passive');
 const spell = computed(() => props.champion.spells.find((item) => item.slot === selected.value));
 
-const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 </script>

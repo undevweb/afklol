@@ -1,7 +1,42 @@
 {
   "champions": {
     "search": "Chercher",
-    "chromas": "Chromas"
+    "chromas": "Chromas",
+    "title": "Champions",
+    "free": "Rotation gratuite",
+    "stats": {
+      "difficulty": "Difficulté",
+      "attack": "Attaque",
+      "defense": "Défense",
+      "magic": "Magie"
+    },
+    "lore": "Histoire",
+    "tips": {
+      "ally": "Avec les alliés",
+      "enemy": "Contre les ennemis"
+    },
+    "spell": {
+      "passive": "Passif"
+    },
+    "skins": {
+      "previous": "Skin précédent",
+      "next": "Skin suivant",
+      "video": "Vidéo",
+      "illustration": "Illustration",
+      "fullscreen": "Plein écran",
+      "videoTitle": "Présentation de l'apparence"
+    },
+    "tabs": {
+      "presentation": "Présentation",
+      "build": "Build",
+      "theory": "Théorycraft",
+      "videos": "Vidéos"
+    },
+    "soon": "Bientôt disponible.",
+    "notFound": {
+      "title": "Champion introuvable",
+      "text": "Cette fiche n'existe pas, ou l'API ne répond pas."
+    }
   },
   "compositions": {
     "nav": "Compos",
@@ -114,5 +149,327 @@
       "toggleWave": "Rater ou reprendre toute la vague",
       "toggleKind": "Rater ou reprendre tous les sbires : {kind}"
     }
+  },
+  "nav": {
+    "champions": "Champions",
+    "matches": "Parties",
+    "theory": "Théorycraft",
+    "users": "Utilisateurs",
+    "login": "Connexion",
+    "profile": "Profil"
+  },
+  "error": {
+    "title": "Page introuvable",
+    "text": "Désolé, cette page est introuvable."
+  },
+  "auth": {
+    "username": "Identifiant",
+    "password": "Mot de passe",
+    "passwordMin": "Mot de passe ({min} caractères minimum)",
+    "newPasswordMin": "Nouveau mot de passe ({min} caractères minimum)",
+    "passwordConfirm": "Confirmer le mot de passe",
+    "email": "E-mail",
+    "sign": {
+      "title": "Connexion",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "create": "Créer un compte",
+      "or": "ou",
+      "continueWith": "Continuer avec {provider}",
+      "badCredentials": "Identifiant ou mot de passe incorrect.",
+      "failed": "Connexion impossible."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "emailOptional": "facultatif",
+      "emailHelp": "Sans e-mail, pas de récupération de mot de passe.",
+      "submit": "Créer mon compte",
+      "already": "Déjà un compte ?",
+      "chooseUsername": "Choisissez un identifiant.",
+      "passwordTooShort": "Le mot de passe doit faire au moins {min} caractères.",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "failed": "Création impossible : vérifiez les champs, l'identifiant ou l'e-mail est peut-être déjà pris.",
+      "createdMail": "Compte créé. Un e-mail de confirmation vous a été envoyé.",
+      "created": "Compte créé."
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "sentTitle": "Si un compte existe pour cette adresse, un e-mail vient de partir.",
+      "sentText": "Ouvrez le lien qu'il contient pour choisir un nouveau mot de passe.",
+      "emailLabel": "E-mail du compte",
+      "submit": "Envoyer le lien",
+      "back": "Retour à la connexion"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "noToken": "Lien invalide : le jeton est absent.",
+      "done": "Mot de passe modifié.",
+      "submit": "Enregistrer",
+      "expired": "Lien expiré ou déjà utilisé. Demandez-en un nouveau."
+    },
+    "confirm": {
+      "title": "Confirmation de l'adresse e-mail",
+      "done": "Adresse confirmée.",
+      "profile": "Mon profil",
+      "expired": "Lien expiré ou déjà utilisé."
+    },
+    "callback": {
+      "progress": "Connexion en cours…",
+      "wait": "Veuillez patienter pendant la vérification de votre compte.",
+      "invalid": "Paramètres de connexion invalides.",
+      "linked": "Compte lié !",
+      "linkFailed": "Impossible de lier ce compte.",
+      "success": "Connexion réussie !",
+      "failedToast": "Échec de la connexion.",
+      "failed": "Échec de la connexion. Veuillez réessayer."
+    }
+  },
+  "common": {
+    "error": "Erreur"
+  },
+  "refusal": {
+    "title": "Action refusée",
+    "LAST_ADMIN": "Il doit rester au moins un administrateur.",
+    "CANNOT_DEMOTE_SELF": "Vous ne pouvez pas vous retirer le rôle administrateur à vous-même.",
+    "CANNOT_DELETE_SELF": "Vous ne pouvez pas supprimer votre propre compte ici.",
+    "USER_ALREADY_EXISTS": "Cet identifiant est déjà pris.",
+    "EMAIL_ALREADY_USED": "Cette adresse e-mail est déjà utilisée par un autre compte.",
+    "EMAIL_REQUIRED": "Indiquez une adresse e-mail.",
+    "PASSWORD_REQUIRED": "Saisissez votre mot de passe actuel pour changer d’adresse.",
+    "PASSWORD_INVALID": "Mot de passe incorrect.",
+    "SOCIAL_ACCOUNT_TAKEN": "Ce compte est déjà lié à un autre utilisateur.",
+    "PROVIDER_ALREADY_LINKED": "Ce fournisseur est déjà lié à votre compte.",
+    "PROVIDER_NOT_LINKABLE": "Ce fournisseur ne peut pas être lié à un compte.",
+    "LAST_LOGIN_METHOD": "Impossible : c’est votre dernière façon de vous connecter.",
+    "SOCIAL_PROVIDER_NOT_CONFIGURED": "Ce fournisseur de connexion n’est pas configuré sur le serveur."
+  },
+  "http": {
+    "tooManyTitle": "Trop de demandes",
+    "tooManyText": "Riot limite le débit des requêtes, réessayez dans quelques secondes.",
+    "riotDownTitle": "Riot indisponible",
+    "riotDownText": "L'API Riot ne répond pas pour le moment.",
+    "serverError": "Une erreur a eu lieu côté serveur",
+    "noServer": "Le serveur ne répond pas"
+  },
+  "profile": {
+    "info": "Informations",
+    "emailPlaceholder": "votre{'@'}adresse.fr",
+    "save": "Enregistrer",
+    "currentPassword": "Mot de passe actuel",
+    "emailConfirmed": "Adresse confirmée",
+    "emailUnconfirmed": "Adresse non confirmée",
+    "resend": "Renvoyer le message de confirmation",
+    "slug": "Slug",
+    "id": "Identifiant",
+    "logins": "Connexions",
+    "passwordTitle": "Mot de passe",
+    "passwordSet": "Défini",
+    "passwordNone": "Aucun mot de passe sur ce compte",
+    "active": "Actif",
+    "absent": "Absent",
+    "unlink": "Délier",
+    "link": "Lier",
+    "notConfigured": "Non configuré",
+    "noPasswordHelp": "Ce compte n'a pas de mot de passe. Un administrateur peut en définir un",
+    "logout": "Se déconnecter",
+    "emailSaved": "Adresse enregistrée. Elle sera confirmée quand vous aurez ouvert le lien reçu par e-mail.",
+    "resent": "Message de confirmation renvoyé.",
+    "unlinked": "Compte délié."
+  },
+  "match": {
+    "queues": {
+      "q0": "Personnalisée",
+      "q400": "Normale (draft)",
+      "q420": "Classée solo/duo",
+      "q430": "Normale (aveugle)",
+      "q440": "Classée flex",
+      "q450": "ARAM",
+      "q480": "Swiftplay",
+      "q490": "Partie rapide",
+      "q700": "Clash",
+      "q720": "ARAM Clash",
+      "q830": "Coop vs IA (intro)",
+      "q840": "Coop vs IA (débutant)",
+      "q850": "Coop vs IA (intermédiaire)",
+      "q900": "ARURF",
+      "q1020": "Un pour tous",
+      "q1300": "Nexus Blitz",
+      "q1400": "Grimoire ultime",
+      "q1700": "Arena",
+      "q1710": "Arena",
+      "q1900": "URF"
+    },
+    "positions": {
+      "TOP": "Top",
+      "JUNGLE": "Jungle",
+      "MIDDLE": "Mid",
+      "BOTTOM": "ADC",
+      "UTILITY": "Support"
+    },
+    "perfect": "Parfait",
+    "ago": {
+      "minutes": "il y a {n} min",
+      "hours": "il y a {n} h",
+      "days": "il y a {n} j"
+    },
+    "categories": {
+      "kills": "Kills",
+      "objectives": "Objectifs",
+      "buildings": "Tourelles",
+      "wards": "Balises"
+    },
+    "monsters": {
+      "AIR_DRAGON": "Dragon des nuages",
+      "FIRE_DRAGON": "Dragon infernal",
+      "EARTH_DRAGON": "Dragon des montagnes",
+      "WATER_DRAGON": "Dragon des océans",
+      "HEXTECH_DRAGON": "Dragon hextech",
+      "CHEMTECH_DRAGON": "Dragon chimtech",
+      "ELDER_DRAGON": "Dragon ancestral",
+      "BARON_NASHOR": "Baron Nashor",
+      "RIFTHERALD": "Héraut de la Faille",
+      "HORDE": "Larves du Néant",
+      "ATAKHAN": "Atakhan",
+      "default": "Monstre épique"
+    },
+    "lanes": {
+      "TOP_LANE": "haute",
+      "MID_LANE": "centrale",
+      "BOT_LANE": "basse"
+    },
+    "events": {
+      "game": "Le jeu",
+      "kill": "{killer} élimine {victim}",
+      "monster": "{monster} pris par {killer}",
+      "turret": "Tourelle détruite",
+      "turretLane": "Tourelle ({lane}) détruite",
+      "inhibitor": "Inhibiteur détruit",
+      "inhibitorLane": "Inhibiteur ({lane}) détruit",
+      "by": " par {killer}",
+      "plate": "Bouclier de tourelle ({killer})",
+      "plateLane": "Bouclier de tourelle ({lane}) ({killer})",
+      "wardPlaced": "{name} pose une balise",
+      "wardKilled": "{name} détruit une balise"
+    },
+    "result": {
+      "remake": "Recréation",
+      "win": "Victoire",
+      "loss": "Défaite"
+    },
+    "multi": {
+      "2": "Double kill",
+      "3": "Triple kill",
+      "4": "Quadra kill",
+      "penta": "Penta+"
+    },
+    "multiShort": {
+      "2": "Double",
+      "3": "Triple",
+      "4": "Quadra",
+      "penta": "Penta"
+    },
+    "kills": "kills",
+    "goldUnit": "or",
+    "damageLabel": "Dégâts",
+    "damageTaken": "Subis",
+    "vision": "Vision",
+    "objectives": {
+      "tower": "Tourelles",
+      "inhibitor": "Inhib.",
+      "dragon": "Dragons",
+      "baron": "Barons",
+      "riftHerald": "Hérauts",
+      "horde": "Larves"
+    },
+    "bans": "Bans",
+    "cols": {
+      "player": "Joueur",
+      "damage": "Dégâts",
+      "taken": "Subis / soin",
+      "gold": "Or",
+      "vision": "Vision",
+      "items": "Objets",
+      "totalGold": "Or total"
+    },
+    "wardsTitle": "{placed} posées, {killed} détruites, {control} de contrôle",
+    "damageTitle": "Physiques {physical} · Magiques {magic} · Bruts {pure}",
+    "teams": {
+      "blue": "Bleus",
+      "red": "Rouges"
+    },
+    "chart": {
+      "gold": "Écart d'or",
+      "xp": "Écart d'expérience",
+      "metricGold": "Or",
+      "metricXp": "Expérience",
+      "hint": "Clique sur le graphique pour te déplacer dans la partie. Les évènements suivent les filtres de la carte."
+    },
+    "map": {
+      "title": "Carte et timeline",
+      "noEvents": "Aucun évènement de ce type.",
+      "position": "Position dans la partie",
+      "pause": "Pause",
+      "play": "Lecture",
+      "restart": "Revenir au début",
+      "back10": "Reculer de 10 secondes",
+      "forward10": "Avancer de 10 secondes",
+      "speed": "Vitesse",
+      "score": "{team} · {kills} kills · {gold} or",
+      "scoreRight": "{gold} or · {kills} kills · {team}"
+    },
+    "history": {
+      "title": "Historique de parties",
+      "summary": "Sur ces {total} parties : {wins} victoires, {losses} défaites ({rate} %) · KDA moyen {kda}",
+      "none": "Aucune partie trouvée.",
+      "more": "Charger plus de parties",
+      "prompt": "Saisis un Riot ID et choisis la région pour voir les dernières parties d'un joueur.",
+      "notFoundTitle": "Joueur introuvable",
+      "notFoundText": "Aucun compte Riot avec ce Riot ID : vérifie l’orthographe et le tag.",
+      "rateLimitText": "Riot limite le débit : réessaie dans {seconds} secondes.",
+      "someSeconds": "quelques",
+      "unavailableTitle": "Service indisponible",
+      "unavailableText": "L’API Riot ne répond pas pour le moment, réessaie plus tard.",
+      "seoTitle": "{name} — Parties — AFKLOL",
+      "seoDefault": "Historique de parties — AFKLOL"
+    },
+    "search": {
+      "placeholder": "Nom de jeu#TAG (ex. Faker#KR1)",
+      "submit": "Rechercher",
+      "invalid": "Le Riot ID s'écrit « Nom#TAG » : nom de 3 à 16 caractères, tag de 2 à 5."
+    },
+    "detail": {
+      "back": "Historique",
+      "notFoundTitle": "Partie introuvable",
+      "notFoundText": "Cette partie n'existe pas ou Riot ne répond pas.",
+      "patch": "Patch {version}",
+      "noMap": "La carte et la timeline ne sont pas disponibles pour cette partie.",
+      "seoTitle": "Partie — AFKLOL"
+    },
+    "regions": {
+      "euw1": "EUW — Europe Ouest",
+      "eun1": "EUNE — Europe Nord-Est",
+      "na1": "NA — Amérique du Nord",
+      "kr": "KR — Corée",
+      "jp1": "JP — Japon",
+      "br1": "BR — Brésil",
+      "la1": "LAN — Amérique latine Nord",
+      "la2": "LAS — Amérique latine Sud",
+      "oc1": "OCE — Océanie",
+      "tr1": "TR — Turquie",
+      "ru": "RU — Russie",
+      "me1": "ME — Moyen-Orient",
+      "sg2": "SG — Singapour",
+      "tw2": "TW — Taïwan",
+      "vn2": "VN — Vietnam"
+    },
+    "playersAt": "Joueurs à {time}",
+    "blueTeam": "Équipe bleue",
+    "redTeam": "Équipe rouge",
+    "teamLabel": "· équipe {team}",
+    "heal": "{n} soin",
+    "perMin": "{n}/min",
+    "approxItems": "Objets reconstitués d'après les achats et ventes de la timeline : approximatifs (améliorations de bottes, objets de quête et consommables non suivis). Or, sbires et niveau interpolés entre deux images.",
+    "blueWord": "bleue",
+    "redWord": "rouge"
   }
 }

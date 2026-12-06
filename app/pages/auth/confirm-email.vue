@@ -4,13 +4,13 @@
       <UProgress v-if="loading"/>
 
       <h1 class="text-lg font-semibold">
-        Confirmation de l'adresse e-mail
+        {{ $t('auth.confirm.title') }}
       </h1>
 
       <UAlert v-if="error" color="error" variant="soft" :title="error" data-testid="confirm-error"/>
-      <UAlert v-if="confirmed" color="success" variant="soft" title="Adresse confirmée." data-testid="confirm-done"/>
+      <UAlert v-if="confirmed" color="success" variant="soft" :title="$t('auth.confirm.done')" data-testid="confirm-done"/>
 
-      <UButton v-if="!loading" to="/user/profile" variant="soft">Mon profil</UButton>
+      <UButton v-if="!loading" to="/user/profile" variant="soft">{{ $t('auth.confirm.profile') }}</UButton>
     </UCard>
   </section>
 </template>
@@ -20,6 +20,7 @@ import {useAuthStore} from '~/stores/AuthStore'
 import {useUserStore} from '~/stores/UserStore'
 
 const route = useRoute();
+const {t} = useI18n();
 const authStore = useAuthStore();
 const userStore = useUserStore();
 
@@ -32,7 +33,7 @@ onMounted(async () => {
   const token = route.query.token as string | undefined;
 
   if (!token) {
-    error.value = 'Lien invalide : le jeton est absent.';
+    error.value = t('auth.reset.noToken');
     loading.value = false;
     return;
   }
@@ -46,7 +47,7 @@ onMounted(async () => {
       await userStore.fetchProfile();
     }
   } else {
-    error.value = 'Lien expiré ou déjà utilisé.';
+    error.value = t('auth.confirm.expired');
   }
 
   loading.value = false;

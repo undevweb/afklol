@@ -16,7 +16,7 @@
 
       <template v-if="userStore.isLogged">
         <UButton
-            label="Profil"
+            :label="$t('nav.profile')"
             icon="line-md:account"
             color="neutral"
             variant="outline"
@@ -32,7 +32,7 @@
       </template>
       <UButton
           v-else
-          label="Connexion"
+          :label="$t('nav.login')"
           icon="line-md:account"
           color="neutral"
           variant="outline"
@@ -60,12 +60,12 @@ const userStore = useUserStore();
 const authStore = useAuthStore();
 
 const items = computed(() => [
-  {label: 'Champions', to: '/champions', active: route.path.startsWith('/champions')},
-  {label: 'Parties', to: '/matches', active: route.path.startsWith('/matches')},
+  {label: t('nav.champions'), to: '/champions', active: route.path.startsWith('/champions')},
+  {label: t('nav.matches'), to: '/matches', active: route.path.startsWith('/matches')},
   {label: t('compositions.nav'), to: '/compositions', active: route.path.startsWith('/compositions')},
-  {label: 'Théorycraft', to: '/theory-craft/waves', active: route.path.startsWith('/theory-craft')},
+  {label: t('nav.theory'), to: '/theory-craft/waves', active: route.path.startsWith('/theory-craft')},
   // Visible des seuls administrateurs ; l'API garde le dernier mot (`@Roles(ADMIN)`).
-  ...(userStore.isAdmin ? [{label: 'Utilisateurs', to: '/admin/users', active: route.path.startsWith('/admin')}] : [])
+  ...(userStore.isAdmin ? [{label: t('nav.users'), to: '/admin/users', active: route.path.startsWith('/admin')}] : [])
 ]);
 
 async function logout() {

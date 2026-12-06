@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-6xl mx-auto p-4 space-y-4">
     <div>
-      <h1 class="af-heading text-2xl">Historique de parties</h1>
+      <h1 class="af-heading text-2xl">{{ $t('match.history.title') }}</h1>
       <div class="af-ornament -ml-1"/>
     </div>
 
@@ -31,23 +31,22 @@
       </div>
 
       <p v-if="summary" class="text-sm text-muted">
-        Sur ces {{ summary.total }} parties : {{ summary.wins }} victoires, {{ summary.total - summary.wins }} défaites
-        ({{ summary.rate }} %) · KDA moyen {{ summary.kda }}
+        {{ $t('match.history.summary', {total: summary.total, wins: summary.wins, losses: summary.total - summary.wins, rate: summary.rate, kda: summary.kda}) }}
       </p>
 
-      <p v-if="history.matches.length === 0" class="text-center text-muted py-8">Aucune partie trouvée.</p>
+      <p v-if="history.matches.length === 0" class="text-center text-muted py-8">{{ $t('match.history.none') }}</p>
 
       <div class="space-y-2">
         <MatchRow v-for="match in history.matches" :key="match.matchId" :match="match"/>
       </div>
 
       <div v-if="history.hasMore" class="text-center">
-        <UButton label="Charger plus de parties" variant="outline" :loading="loadingMore" @click="loadMore"/>
+        <UButton :label="$t('match.history.more')" variant="outline" :loading="loadingMore" @click="loadMore"/>
       </div>
     </template>
 
     <p v-else class="text-center text-muted py-12">
-      Saisis un Riot ID et choisis la région pour voir les dernières parties d'un joueur.
+      {{ $t('match.history.prompt') }}
     </p>
   </div>
 </template>
@@ -58,6 +57,7 @@ import MatchRow from "./_components/MatchRow.vue";
 import {useMatchStore} from "~/stores/MatchStore";
 import type {MatchHistoryInterface} from "~/utils/interfaces/MatchInterface";
 
+const {t} = useI18n();
 const PAGE = 10;
 const route = useRoute();
 const router = useRouter();
@@ -79,7 +79,7 @@ const summary = computed(() => {
   const kills = played.reduce((sum, m) => sum + m.player.kills + m.player.assists, 0);
   const deaths = played.reduce((sum, m) => sum + m.player.deaths, 0);
 
-  return {total: played.length, wins, rate: Math.round((wins / played.length) * 100), kda: deaths ? (kills / deaths).toFixed(2) : 'Parfait'};
+  return {total: played.length, wins, rate: Math.round((wins / played.length) * 100), kda: deaths ? (kills / deaths).toFixed(2) : t('match.perfect')};
 });
 
 function search(newRiotId: string, newPlatform: string) {
@@ -91,13 +91,13 @@ function explain(status: number | undefined, data: { message?: string; retryAfte
   const code = data?.message;
 
   if (code === 'PLAYER_NOT_FOUND') {
-    return {title: 'Joueur introuvable', description: 'Aucun compte Riot avec ce Riot ID : vérifie l’orthographe et le tag.', color: 'warning' as const};
+    return {title: t('match.history.notFoundTitle'), description: t('match.history.notFoundText'), color: 'warning' as const};
   }
   if (status === 429) {
-    return {title: 'Trop de demandes', description: `Riot limite le débit : réessaie dans ${data?.retryAfter ?? 'quelques'} secondes.`, color: 'warning' as const};
+    return {title: t('http.tooManyTitle'), description: t('match.history.rateLimitText', {seconds: data?.retryAfter ?? t('match.history.someSeconds')}), color: 'warning' as const};
   }
 
-  return {title: 'Service indisponible', description: 'L’API Riot ne répond pas pour le moment, réessaie plus tard.', color: 'error' as const};
+  return {title: t('match.history.unavailableTitle'), description: t('match.history.unavailableText'), color: 'error' as const};
 }
 
 watch([riotId, platform], async ([id, region]) => {
@@ -143,5 +143,5 @@ onMounted(() => {
   }
 });
 
-useSeoMeta({title: () => history.value ? `${history.value.account.gameName} — Parties — AFKLOL` : 'Historique de parties — AFKLOL'});
+useSeoMeta({title: () => history.value ? t('match.history.seoTitle', {name: history.value.account.gameName}) : t('match.history.seoDefault')});
 </script>

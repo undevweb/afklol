@@ -10,10 +10,10 @@
       <!-- Résultat, mode, durée -->
       <div class="w-28 text-xs shrink-0">
         <p :class="['font-bold text-sm', match.remake ? 'text-muted' : player.win ? 'text-blue-500' : 'text-red-500']">
-          {{ match.remake ? 'Recréation' : player.win ? 'Victoire' : 'Défaite' }}
+          {{ match.remake ? $t('match.result.remake') : player.win ? $t('match.result.win') : $t('match.result.loss') }}
         </p>
-        <p class="text-default">{{ queueName(match.queueId, match.gameMode) }}</p>
-        <p class="text-muted">{{ formatClock(match.duration) }} · {{ timeAgo(match.gameCreation) }}</p>
+        <p class="text-default">{{ queueName(match.queueId, match.gameMode, t) }}</p>
+        <p class="text-muted">{{ formatClock(match.duration) }} · {{ timeAgo(match.gameCreation, t, locale) }}</p>
       </div>
 
       <!-- Champion, sorts, runes -->
@@ -27,21 +27,21 @@
         <p class="font-semibold">
           {{ player.kills }} / <span class="text-red-500">{{ player.deaths }}</span> / {{ player.assists }}
         </p>
-        <p class="text-xs text-muted">{{ kdaRatio(player) }} KDA</p>
-        <p v-if="player.largestMultiKill >= 2" class="text-xs text-warning font-medium">{{ MULTI[player.largestMultiKill] ?? 'Penta+' }}</p>
+        <p class="text-xs text-muted">{{ kdaRatio(player, t) }} KDA</p>
+        <p v-if="player.largestMultiKill >= 2" class="text-xs text-warning font-medium">{{ player.largestMultiKill <= 4 ? $t(`match.multi.${player.largestMultiKill}`) : $t('match.multi.penta') }}</p>
       </div>
 
       <!-- Statistiques -->
       <div class="text-xs text-muted w-28 space-y-0.5">
         <p>{{ player.cs }} CS ({{ csPerMinute(player.cs, match.duration) }}/min)</p>
-        <p>Vision {{ player.visionScore }} · {{ player.wardsPlaced }}/{{ player.wardsKilled }}</p>
-        <p>{{ compact(player.gold) }} or</p>
+        <p>{{ $t('match.vision') }} {{ player.visionScore }} · {{ player.wardsPlaced }}/{{ player.wardsKilled }}</p>
+        <p>{{ compact(player.gold) }} {{ $t('match.goldUnit') }}</p>
         <p v-if="match.teamKills">PK {{ Math.round(((player.kills + player.assists) / match.teamKills) * 100) }} %</p>
       </div>
 
       <!-- Dégâts -->
       <div class="text-xs w-28">
-        <p class="text-muted">Dégâts {{ compact(player.damageToChampions) }}
+        <p class="text-muted">{{ $t('match.damageLabel') }} {{ compact(player.damageToChampions) }}
           <span v-if="match.teamDamage">({{ Math.round((player.damageToChampions / match.teamDamage) * 100) }} %)</span>
         </p>
         <div class="h-1.5 rounded bg-elevated mt-1 overflow-hidden">
@@ -50,7 +50,7 @@
               :style="{ width: `${match.teamDamage ? Math.min(100, (player.damageToChampions / match.teamDamage) * 100) : 0}%` }"
           />
         </div>
-        <p class="text-muted mt-1">Subis {{ compact(player.damageTaken) }}</p>
+        <p class="text-muted mt-1">{{ $t('match.damageTaken') }} {{ compact(player.damageTaken) }}</p>
       </div>
 
       <!-- Objets -->
@@ -77,7 +77,7 @@ import type {MatchSummaryInterface} from "~/utils/interfaces/MatchInterface";
 
 const props = defineProps<{ match: MatchSummaryInterface }>();
 
-const MULTI: Record<number, string> = {2: 'Double kill', 3: 'Triple kill', 4: 'Quadra kill'};
+const {t, locale} = useI18n();
 
 const player = computed(() => props.match.player);
 const teamPlayers = (teamId: number) => props.match.players.filter((p) => p.teamId === teamId);

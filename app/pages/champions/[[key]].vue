@@ -15,8 +15,8 @@
           class="m-4 max-w-2xl"
           color="warning"
           variant="soft"
-          title="Champion introuvable"
-          description="Cette fiche n'existe pas, ou l'API ne répond pas."
+          :title="$t('champions.notFound.title')"
+          :description="$t('champions.notFound.text')"
       />
 
       <div v-else :key="champion.key" class="relative">
@@ -40,7 +40,7 @@
             <div class="min-w-0 lg:col-span-5"><ChampionTips :champion="champion" /></div>
           </div>
 
-          <p v-else class="text-center text-muted py-12">Bientôt disponible.</p>
+          <p v-else class="text-center text-muted py-12">{{ $t('champions.soon') }}</p>
         </div>
       </div>
     </section>
@@ -61,19 +61,19 @@ import type {ChampionInterface} from "~/utils/interfaces/ChampionInterface";
 const route = useRoute();
 const championStore = useChampionStore();
 
-const tabs = [
-  {label: 'Présentation', value: 'presentation', icon: 'i-lucide-presentation'},
-  {label: 'Build', value: 'build', icon: 'i-lucide-hammer'},
-  {label: 'Théorycraft', value: 'theorycraft', icon: 'i-lucide-chart-line'},
-  {label: 'Vidéos', value: 'videos', icon: 'i-lucide-video'},
-];
+const tabs = computed(() => [
+  {label: t('champions.tabs.presentation'), value: 'presentation', icon: 'i-lucide-presentation'},
+  {label: t('champions.tabs.build'), value: 'build', icon: 'i-lucide-hammer'},
+  {label: t('champions.tabs.theory'), value: 'theorycraft', icon: 'i-lucide-chart-line'},
+  {label: t('champions.tabs.videos'), value: 'videos', icon: 'i-lucide-video'},
+]);
 
 const tab = ref('presentation');
 const splash = ref('');
 const loading = ref(false);
 const champion = ref<ChampionInterface | null>(null);
 
-const {locale} = useI18n();
+const {locale, t} = useI18n();
 const selectedKey = computed(() => Number(route.params.key) || 0);
 
 watch([selectedKey, locale], async ([key]) => {
@@ -89,5 +89,5 @@ watch([selectedKey, locale], async ([key]) => {
   loading.value = false;
 }, {immediate: true});
 
-useSeoMeta({title: () => champion.value ? `${champion.value.name} — AFKLOL` : 'Champions — AFKLOL'});
+useSeoMeta({title: () => champion.value ? `${champion.value.name} — AFKLOL` : `${t('champions.title')} — AFKLOL`});
 </script>

@@ -12,10 +12,11 @@ import type {ChampionInterface} from "~/utils/interfaces/ChampionInterface";
 
 const props = defineProps<{ champion: ChampionInterface }>();
 
-const sides = [
-  {label: 'Avec les alliés', value: 'ally'},
-  {label: 'Contre les ennemis', value: 'enemy'},
-];
+const {t} = useI18n();
+const sides = computed(() => [
+  {label: t('champions.tips.ally'), value: 'ally'},
+  {label: t('champions.tips.enemy'), value: 'enemy'},
+]);
 const side = ref('ally');
 const tips = computed(() => side.value === 'ally' ? props.champion.allyTips : props.champion.enemyTips);
 </script>

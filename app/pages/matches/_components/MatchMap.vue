@@ -1,15 +1,15 @@
 <template>
   <section class="space-y-3">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <h2 class="af-heading text-xl">Carte et timeline</h2>
+      <h2 class="af-heading text-xl">{{ $t('match.map.title') }}</h2>
       <div class="flex flex-wrap gap-1.5">
         <UButton
-            v-for="(label, category) in CATEGORY_LABELS"
+            v-for="category in EVENT_CATEGORIES"
             :key="category"
             size="xs"
             :variant="enabled.has(category) ? 'solid' : 'outline'"
             color="neutral"
-            :label="label"
+            :label="$t(`match.categories.${category}`)"
             @click="toggle(category)"
         />
       </div>
@@ -59,8 +59,8 @@
       <!-- Score à l'instant courant et fil des évènements -->
       <div class="min-w-0 flex flex-col gap-2">
         <div class="flex items-center justify-between hex-panel px-3 py-2 text-xs sm:text-sm gap-2">
-          <span class="font-semibold text-blue-500">Bleus · {{ score[BLUE_TEAM].kills }} kills · {{ compact(score[BLUE_TEAM].gold) }} or</span>
-          <span class="font-semibold text-red-500">{{ compact(score[RED_TEAM].gold) }} or · {{ score[RED_TEAM].kills }} kills · Rouges</span>
+          <span class="font-semibold text-blue-500">{{ $t('match.map.score', {team: $t('match.teams.blue'), kills: score[BLUE_TEAM].kills, gold: compact(score[BLUE_TEAM].gold)}) }}</span>
+          <span class="font-semibold text-red-500">{{ $t('match.map.scoreRight', {team: $t('match.teams.red'), kills: score[RED_TEAM].kills, gold: compact(score[RED_TEAM].gold)}) }}</span>
         </div>
 
         <ul class="text-sm space-y-0.5 overflow-y-auto max-h-96 lg:max-h-[34rem] pr-1">
@@ -78,7 +78,7 @@
               <span class="min-w-0">{{ describe(event) }}</span>
             </button>
           </li>
-          <li v-if="listedEvents.length === 0" class="text-muted text-center py-4">Aucun évènement de ce type.</li>
+          <li v-if="listedEvents.length === 0" class="text-muted text-center py-4">{{ $t('match.map.noEvents') }}</li>
         </ul>
       </div>
     </div>
@@ -93,7 +93,7 @@
             :max="maxTime"
             step="100"
             class="w-full accent-primary"
-            aria-label="Position dans la partie"
+            :aria-label="$t('match.map.position')"
         >
         <div class="relative h-3 mx-[7px] pointer-events-none">
           <span
@@ -108,15 +108,15 @@
       <div class="flex flex-wrap items-center gap-2">
         <UButton
             :icon="playing ? 'i-lucide-pause' : 'i-lucide-play'"
-            :label="playing ? 'Pause' : 'Lecture'"
+            :label="playing ? $t('match.map.pause') : $t('match.map.play')"
             @click="togglePlay"
         />
-        <UButton icon="i-lucide-rotate-ccw" variant="outline" color="neutral" aria-label="Revenir au début" @click="seek(0)"/>
-        <UButton icon="i-lucide-chevron-left" variant="outline" color="neutral" aria-label="Reculer de 10 secondes" @click="seek(time - 10000)"/>
-        <UButton icon="i-lucide-chevron-right" variant="outline" color="neutral" aria-label="Avancer de 10 secondes" @click="seek(time + 10000)"/>
+        <UButton icon="i-lucide-rotate-ccw" variant="outline" color="neutral" :aria-label="$t('match.map.restart')" @click="seek(0)"/>
+        <UButton icon="i-lucide-chevron-left" variant="outline" color="neutral" :aria-label="$t('match.map.back10')" @click="seek(time - 10000)"/>
+        <UButton icon="i-lucide-chevron-right" variant="outline" color="neutral" :aria-label="$t('match.map.forward10')" @click="seek(time + 10000)"/>
         <span class="tabular-nums font-mono text-sm px-2">{{ formatClock(time / 1000) }} / {{ formatClock(maxTime / 1000) }}</span>
         <div class="flex items-center gap-1 ml-auto">
-          <span class="text-xs text-muted mr-1">Vitesse</span>
+          <span class="text-xs text-muted mr-1">{{ $t('match.map.speed') }}</span>
           <UButton
               v-for="option in SPEEDS"
               :key="option"
@@ -148,7 +148,7 @@
 
 <script setup lang="ts">
 import {
-  BLUE_TEAM, CATEGORY_LABELS, RED_TEAM, championIcon, compact, describeEvent, eventCategory, formatClock, mapImage,
+  BLUE_TEAM, EVENT_CATEGORIES, RED_TEAM, championIcon, compact, describeEvent, eventCategory, formatClock, mapImage,
   isMapEvent, mapSize, positionAt, toMapPercent,
 } from "~/utils/functions/match";
 import type {EventCategory} from "~/utils/functions/match";
@@ -184,11 +184,12 @@ const maxTime = computed(() => Math.max(
 /** Les évènements dessinés sur la carte (les achats d'objets ne servent qu'au tableau des joueurs). */
 const mapEvents = computed(() => props.timeline.events.filter(isMapEvent));
 
+const {t} = useI18n();
 const byId = computed(() => new Map(props.match.participants.map((p) => [p.participantId, p])));
 const nameOf = (id?: number) => {
   const p = id ? byId.value.get(id) : undefined;
 
-  return p ? `${p.riotId.split('#')[0]} (${p.championName})` : 'Le jeu';
+  return p ? `${p.riotId.split('#')[0]} (${p.championName})` : t('match.events.game');
 };
 const teamOfParticipant = (id?: number) => (id ? byId.value.get(id)?.teamId : undefined) ?? BLUE_TEAM;
 
@@ -207,7 +208,7 @@ function teamOfEvent(event: TimelineEventInterface): number {
   }
 }
 
-const describe = (event: TimelineEventInterface) => describeEvent(event, nameOf);
+const describe = (event: TimelineEventInterface) => describeEvent(event, nameOf, t);
 
 function iconOf(event: TimelineEventInterface): string {
   switch (event.type) {

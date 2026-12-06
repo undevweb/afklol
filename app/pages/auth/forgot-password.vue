@@ -1,7 +1,7 @@
 <template>
   <section class="max-w-sm mx-auto space-y-4">
     <h1 class="text-2xl font-bold text-center">
-      Mot de passe oublié
+      {{ $t('auth.forgot.title') }}
     </h1>
 
     <UCard>
@@ -9,23 +9,23 @@
           v-if="sent"
           color="success"
           variant="soft"
-          title="Si un compte existe pour cette adresse, un e-mail vient de partir."
-          description="Ouvrez le lien qu'il contient pour choisir un nouveau mot de passe."
+          :title="$t('auth.forgot.sentTitle')"
+          :description="$t('auth.forgot.sentText')"
           data-testid="forgot-sent"
       />
 
       <form v-else class="space-y-3" @submit.prevent="submit">
-        <UFormField label="E-mail du compte" name="email">
+        <UFormField :label="$t('auth.forgot.emailLabel')" name="email">
           <UInput v-model="email" type="email" autocomplete="email" class="w-full" data-testid="forgot-email"/>
         </UFormField>
 
         <UButton type="submit" block :loading="loading" :disabled="!email" data-testid="forgot-submit">
-          Envoyer le lien
+          {{ $t('auth.forgot.submit') }}
         </UButton>
       </form>
 
       <p class="mt-4 text-center text-sm">
-        <NuxtLink to="/auth/sign" class="underline">Retour à la connexion</NuxtLink>
+        <NuxtLink to="/auth/sign" class="underline">{{ $t('auth.forgot.back') }}</NuxtLink>
       </p>
     </UCard>
   </section>

@@ -1,5 +1,475 @@
 {
   "language": {
     "choose": "Sprache"
+  },
+  "champions": {
+    "search": "Suchen",
+    "chromas": "Chromas",
+    "title": "Champions",
+    "free": "Kostenlose Rotation",
+    "stats": {
+      "difficulty": "Schwierigkeit",
+      "attack": "Angriff",
+      "defense": "Verteidigung",
+      "magic": "Magie"
+    },
+    "lore": "Geschichte",
+    "tips": {
+      "ally": "Mit Verbündeten",
+      "enemy": "Gegen Gegner"
+    },
+    "spell": {
+      "passive": "Passiv"
+    },
+    "skins": {
+      "previous": "Vorheriger Skin",
+      "next": "Nächster Skin",
+      "video": "Video",
+      "illustration": "Illustration",
+      "fullscreen": "Vollbild",
+      "videoTitle": "Skin-Vorstellung"
+    },
+    "tabs": {
+      "presentation": "Übersicht",
+      "build": "Build",
+      "theory": "Theorycraft",
+      "videos": "Videos"
+    },
+    "soon": "Bald verfügbar.",
+    "notFound": {
+      "title": "Champion nicht gefunden",
+      "text": "Diese Seite existiert nicht, oder die API antwortet nicht."
+    }
+  },
+  "compositions": {
+    "nav": "Spaß-Teams",
+    "title": "Spaß-Teams",
+    "subtitle": "Thematische Teams aus fünf Champions, einer pro Rolle: Wähle eine Region oder ein Volk Runeterras und entdecke Spielplan, Stärken und Schwächen jedes Teams.",
+    "filter": "Nach Region oder Volk filtern",
+    "all": "Alle",
+    "plan": "Spielplan",
+    "strengths": "Stärken",
+    "weaknesses": "Schwächen",
+    "emptyTitle": "Keine Kompositionen",
+    "emptyText": "Die Liste konnte nicht geladen werden. Versuche es gleich noch einmal.",
+    "note": "Teams zum Spaß: Das sind keine Tipps zum Ranglistenaufstieg.",
+    "roles": {
+      "top": "Top",
+      "jungle": "Dschungel",
+      "mid": "Mitte",
+      "bottom": "Bot",
+      "support": "Support"
+    },
+    "themes": {
+      "demacia": "Demacia",
+      "noxus": "Noxus",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "shurima": "Shurima",
+      "piltover": "Piltover",
+      "zaun": "Zaun",
+      "bilgewater": "Bilgewasser",
+      "shadow-isles": "Schatteninseln",
+      "ixtal": "Ixtal",
+      "mount-targon": "Berg Targon",
+      "void": "Die Leere",
+      "bandle-city": "Bandle City",
+      "yordle": "Yordle",
+      "vastaya": "Vastaya",
+      "darkin": "Darkin"
+    }
+  },
+  "footer": {
+    "disclaimer": "AFKLOL wird von Riot Games weder unterstützt noch spiegelt es die Ansichten oder Meinungen von Riot Games oder von Personen wider, die offiziell an der Produktion oder Verwaltung von Riot-Games-Eigentum beteiligt sind. Riot Games, League of Legends und alle zugehörigen Eigentumsrechte sind Marken oder eingetragene Marken von Riot Games, Inc."
+  },
+  "legal": {
+    "back": "Zurück zur Startseite",
+    "contents": "Inhalt",
+    "contact": "Kontakt:",
+    "title": "Rechtliche Informationen",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutz",
+    "notice": "Impressum",
+    "incomplete": "Angaben zum Herausgeber fehlen: NUXT_PUBLIC_LEGAL_* vor dem Livegang setzen (setup-github.sh --legal)."
+  },
+  "theory": {
+    "title": "Theorycraft",
+    "subtitle": "Rechner, um das Spiel zu verstehen, mit Zahlen aus dem offiziellen Wiki.",
+    "gold": "Gold",
+    "tabs": {
+      "waves": "Vorhutwellen",
+      "more": "Weitere Werkzeuge"
+    },
+    "kinds": {
+      "melee": "Nahkampf",
+      "caster": "Fernkampf",
+      "siege": "Kanone",
+      "super": "Superhäscher"
+    },
+    "more": {
+      "title": "Weitere Werkzeuge folgen",
+      "text": "Hier entstehen neue Theorycraft-Rechner. Vorerst ist das Werkzeug für Vorhutwellen das erste in der Liste.",
+      "back": "Zurück zu den Wellen"
+    },
+    "waves": {
+      "duration": "Simulierte Dauer",
+      "supers": "Superhäscher",
+      "supersHint": "gegnerischer Inhibitor zerstört (kehrt nach 5 Min. zurück)",
+      "supersNone": "Keine",
+      "supersOne": "1 pro Welle (ein Inhibitor)",
+      "supersTwo": "2 pro Welle (drei Inhibitoren)",
+      "superFrom": "Ab Minute",
+      "reset": "Alles zurücksetzen",
+      "source": "Werte: Wellen, Gold und Verbesserungen aus dem offiziellen League-of-Legends-Wiki, ab Patch 26.01:"
+    },
+    "summary": {
+      "earned": "Verdientes Gold",
+      "perfect": "Perfektes Farmen",
+      "lost": "Verlorenes Gold",
+      "efficiency": "{percent} % des perfekten Farmens",
+      "cs": "Letzte Treffer",
+      "csPerMin": "{value} CS / Min.",
+      "lostBy": "Verloren nach Typ:"
+    },
+    "chart": {
+      "title": "Kumuliertes Gold, Welle für Welle",
+      "yours": "Dein Farmen",
+      "perfect": "Perfektes Farmen",
+      "lost": "Verlorenes Gold",
+      "tip": "Welle {wave} ({time}): {earned} Gold von möglichen {perfect}"
+    },
+    "table": {
+      "title": "Welle für Welle",
+      "hint": "Tippe auf einen Vorhut, um ihn zu verpassen oder zurückzunehmen; tippe auf eine Wellennummer, um die ganze Welle umzuschalten.",
+      "wave": "Welle",
+      "minions": "Vorhut (letzter Treffer)",
+      "gold": "Gold der Welle",
+      "cumulative": "Gesamt",
+      "lost": "Verloren",
+      "toggleWave": "Ganze Welle verpassen oder zurücknehmen",
+      "toggleKind": "Alle Vorhut verpassen oder zurücknehmen: {kind}"
+    }
+  },
+  "nav": {
+    "champions": "Champions",
+    "matches": "Spiele",
+    "theory": "Theorycraft",
+    "users": "Benutzer",
+    "login": "Anmelden",
+    "profile": "Profil"
+  },
+  "error": {
+    "title": "Seite nicht gefunden",
+    "text": "Leider konnte diese Seite nicht gefunden werden."
+  },
+  "auth": {
+    "username": "Benutzername",
+    "password": "Passwort",
+    "passwordMin": "Passwort (mindestens {min} Zeichen)",
+    "newPasswordMin": "Neues Passwort (mindestens {min} Zeichen)",
+    "passwordConfirm": "Passwort bestätigen",
+    "email": "E-Mail",
+    "sign": {
+      "title": "Anmelden",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "create": "Konto erstellen",
+      "or": "oder",
+      "continueWith": "Weiter mit {provider}",
+      "badCredentials": "Benutzername oder Passwort falsch.",
+      "failed": "Anmeldung nicht möglich."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "emailOptional": "optional",
+      "emailHelp": "Ohne E-Mail ist keine Passwortwiederherstellung möglich.",
+      "submit": "Mein Konto erstellen",
+      "already": "Schon ein Konto?",
+      "chooseUsername": "Wähle einen Benutzernamen.",
+      "passwordTooShort": "Das Passwort muss mindestens {min} Zeichen lang sein.",
+      "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+      "failed": "Konto konnte nicht erstellt werden: Prüfe die Felder, Benutzername oder E-Mail sind vielleicht schon vergeben.",
+      "createdMail": "Konto erstellt. Eine Bestätigungs-E-Mail wurde an dich gesendet.",
+      "created": "Konto erstellt."
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "sentTitle": "Falls für diese Adresse ein Konto existiert, wurde gerade eine E-Mail gesendet.",
+      "sentText": "Öffne den enthaltenen Link, um ein neues Passwort zu wählen.",
+      "emailLabel": "E-Mail des Kontos",
+      "submit": "Link senden",
+      "back": "Zurück zur Anmeldung"
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "noToken": "Ungültiger Link: Das Token fehlt.",
+      "done": "Passwort geändert.",
+      "submit": "Speichern",
+      "expired": "Link abgelaufen oder bereits verwendet. Fordere einen neuen an."
+    },
+    "confirm": {
+      "title": "Bestätigung der E-Mail-Adresse",
+      "done": "Adresse bestätigt.",
+      "profile": "Mein Profil",
+      "expired": "Link abgelaufen oder bereits verwendet."
+    },
+    "callback": {
+      "progress": "Anmeldung läuft…",
+      "wait": "Bitte warte, während dein Konto überprüft wird.",
+      "invalid": "Ungültige Anmeldeparameter.",
+      "linked": "Konto verknüpft!",
+      "linkFailed": "Dieses Konto konnte nicht verknüpft werden.",
+      "success": "Anmeldung erfolgreich!",
+      "failedToast": "Anmeldung fehlgeschlagen.",
+      "failed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut."
+    }
+  },
+  "common": {
+    "error": "Fehler"
+  },
+  "refusal": {
+    "title": "Aktion abgelehnt",
+    "LAST_ADMIN": "Es muss mindestens ein Administrator übrig bleiben.",
+    "CANNOT_DEMOTE_SELF": "Du kannst dir die Administratorrolle nicht selbst entziehen.",
+    "CANNOT_DELETE_SELF": "Du kannst dein eigenes Konto hier nicht löschen.",
+    "USER_ALREADY_EXISTS": "Dieser Benutzername ist bereits vergeben.",
+    "EMAIL_ALREADY_USED": "Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet.",
+    "EMAIL_REQUIRED": "Gib eine E-Mail-Adresse an.",
+    "PASSWORD_REQUIRED": "Gib dein aktuelles Passwort ein, um die Adresse zu ändern.",
+    "PASSWORD_INVALID": "Falsches Passwort.",
+    "SOCIAL_ACCOUNT_TAKEN": "Dieses Konto ist bereits mit einem anderen Benutzer verknüpft.",
+    "PROVIDER_ALREADY_LINKED": "Dieser Anbieter ist bereits mit deinem Konto verknüpft.",
+    "PROVIDER_NOT_LINKABLE": "Dieser Anbieter kann nicht mit einem Konto verknüpft werden.",
+    "LAST_LOGIN_METHOD": "Nicht möglich: Das ist deine letzte Anmeldemöglichkeit.",
+    "SOCIAL_PROVIDER_NOT_CONFIGURED": "Dieser Anmeldeanbieter ist auf dem Server nicht konfiguriert."
+  },
+  "http": {
+    "tooManyTitle": "Zu viele Anfragen",
+    "tooManyText": "Riot begrenzt die Anfragerate, versuche es in einigen Sekunden erneut.",
+    "riotDownTitle": "Riot nicht erreichbar",
+    "riotDownText": "Die Riot-API antwortet derzeit nicht.",
+    "serverError": "Auf dem Server ist ein Fehler aufgetreten",
+    "noServer": "Der Server antwortet nicht"
+  },
+  "profile": {
+    "info": "Informationen",
+    "emailPlaceholder": "deine{'@'}adresse.de",
+    "save": "Speichern",
+    "currentPassword": "Aktuelles Passwort",
+    "emailConfirmed": "Adresse bestätigt",
+    "emailUnconfirmed": "Adresse nicht bestätigt",
+    "resend": "Bestätigungsnachricht erneut senden",
+    "slug": "Slug",
+    "id": "Kennung",
+    "logins": "Anmeldearten",
+    "passwordTitle": "Passwort",
+    "passwordSet": "Festgelegt",
+    "passwordNone": "Kein Passwort für dieses Konto",
+    "active": "Aktiv",
+    "absent": "Fehlt",
+    "unlink": "Trennen",
+    "link": "Verknüpfen",
+    "notConfigured": "Nicht konfiguriert",
+    "noPasswordHelp": "Dieses Konto hat kein Passwort. Ein Administrator kann eines festlegen",
+    "logout": "Abmelden",
+    "emailSaved": "Adresse gespeichert. Sie wird bestätigt, sobald du den per E-Mail erhaltenen Link öffnest.",
+    "resent": "Bestätigungsnachricht erneut gesendet.",
+    "unlinked": "Konto getrennt."
+  },
+  "match": {
+    "queues": {
+      "q0": "Benutzerdefiniert",
+      "q400": "Normal (Draft)",
+      "q420": "Rangliste Solo/Duo",
+      "q430": "Normal (Blind)",
+      "q440": "Rangliste Flex",
+      "q450": "ARAM",
+      "q480": "Swiftplay",
+      "q490": "Schnelles Spiel",
+      "q700": "Clash",
+      "q720": "ARAM-Clash",
+      "q830": "Koop gegen KI (Einführung)",
+      "q840": "Koop gegen KI (Anfänger)",
+      "q850": "Koop gegen KI (Mittel)",
+      "q900": "ARURF",
+      "q1020": "Einer für Alle",
+      "q1300": "Nexus Blitz",
+      "q1400": "Ultimatives Zauberbuch",
+      "q1700": "Arena",
+      "q1710": "Arena",
+      "q1900": "URF"
+    },
+    "positions": {
+      "TOP": "Top",
+      "JUNGLE": "Dschungel",
+      "MIDDLE": "Mitte",
+      "BOTTOM": "ADC",
+      "UTILITY": "Support"
+    },
+    "perfect": "Perfekt",
+    "ago": {
+      "minutes": "vor {n} Min.",
+      "hours": "vor {n} Std.",
+      "days": "vor {n} T."
+    },
+    "categories": {
+      "kills": "Kills",
+      "objectives": "Ziele",
+      "buildings": "Türme",
+      "wards": "Augen"
+    },
+    "monsters": {
+      "AIR_DRAGON": "Wolkendrache",
+      "FIRE_DRAGON": "Infernodrache",
+      "EARTH_DRAGON": "Bergdrache",
+      "WATER_DRAGON": "Ozeandrache",
+      "HEXTECH_DRAGON": "Hexdrache",
+      "CHEMTECH_DRAGON": "Chemtechdrache",
+      "ELDER_DRAGON": "Ältester Drache",
+      "BARON_NASHOR": "Baron Nashor",
+      "RIFTHERALD": "Herold der Schlucht",
+      "HORDE": "Larven der Leere",
+      "ATAKHAN": "Atakhan",
+      "default": "Episches Monster"
+    },
+    "lanes": {
+      "TOP_LANE": "oben",
+      "MID_LANE": "Mitte",
+      "BOT_LANE": "unten"
+    },
+    "events": {
+      "game": "Das Spiel",
+      "kill": "{killer} erledigt {victim}",
+      "monster": "{monster} von {killer} erlegt",
+      "turret": "Turm zerstört",
+      "turretLane": "Turm ({lane}) zerstört",
+      "inhibitor": "Inhibitor zerstört",
+      "inhibitorLane": "Inhibitor ({lane}) zerstört",
+      "by": " durch {killer}",
+      "plate": "Turmplatte ({killer})",
+      "plateLane": "Turmplatte ({lane}) ({killer})",
+      "wardPlaced": "{name} platziert ein Auge",
+      "wardKilled": "{name} zerstört ein Auge"
+    },
+    "result": {
+      "remake": "Remake",
+      "win": "Sieg",
+      "loss": "Niederlage"
+    },
+    "multi": {
+      "2": "Double Kill",
+      "3": "Triple Kill",
+      "4": "Quadra Kill",
+      "penta": "Penta+"
+    },
+    "multiShort": {
+      "2": "Double",
+      "3": "Triple",
+      "4": "Quadra",
+      "penta": "Penta"
+    },
+    "kills": "Kills",
+    "goldUnit": "Gold",
+    "damageLabel": "Schaden",
+    "damageTaken": "Erlitten",
+    "vision": "Sicht",
+    "objectives": {
+      "tower": "Türme",
+      "inhibitor": "Inhib.",
+      "dragon": "Drachen",
+      "baron": "Barone",
+      "riftHerald": "Herolde",
+      "horde": "Larven"
+    },
+    "bans": "Bans",
+    "cols": {
+      "player": "Spieler",
+      "damage": "Schaden",
+      "taken": "Erlitten / Heilung",
+      "gold": "Gold",
+      "vision": "Sicht",
+      "items": "Items",
+      "totalGold": "Gesamtgold"
+    },
+    "wardsTitle": "{placed} platziert, {killed} zerstört, {control} Kontrollwards",
+    "damageTitle": "Physisch {physical} · Magisch {magic} · Wahr {pure}",
+    "teams": {
+      "blue": "Blau",
+      "red": "Rot"
+    },
+    "chart": {
+      "gold": "Golddifferenz",
+      "xp": "Erfahrungsdifferenz",
+      "metricGold": "Gold",
+      "metricXp": "Erfahrung",
+      "hint": "Klicke auf das Diagramm, um im Spiel zu navigieren. Die Ereignisse folgen den Kartenfiltern."
+    },
+    "map": {
+      "title": "Karte und Zeitleiste",
+      "noEvents": "Keine Ereignisse dieser Art.",
+      "position": "Position im Spiel",
+      "pause": "Pause",
+      "play": "Abspielen",
+      "restart": "Zurück zum Anfang",
+      "back10": "10 Sekunden zurück",
+      "forward10": "10 Sekunden vor",
+      "speed": "Tempo",
+      "score": "{team} · {kills} Kills · {gold} Gold",
+      "scoreRight": "{gold} Gold · {kills} Kills · {team}"
+    },
+    "history": {
+      "title": "Spielverlauf",
+      "summary": "In diesen {total} Spielen: {wins} Siege, {losses} Niederlagen ({rate} %) · durchschnittliche KDA {kda}",
+      "none": "Keine Spiele gefunden.",
+      "more": "Mehr Spiele laden",
+      "prompt": "Gib eine Riot-ID ein und wähle die Region, um die letzten Spiele eines Spielers zu sehen.",
+      "notFoundTitle": "Spieler nicht gefunden",
+      "notFoundText": "Kein Riot-Konto mit dieser Riot-ID: Prüfe Schreibweise und Tag.",
+      "rateLimitText": "Riot begrenzt die Rate: Versuche es in {seconds} Sekunden erneut.",
+      "someSeconds": "einigen",
+      "unavailableTitle": "Dienst nicht verfügbar",
+      "unavailableText": "Die Riot-API antwortet derzeit nicht, versuche es später erneut.",
+      "seoTitle": "{name} — Spiele — AFKLOL",
+      "seoDefault": "Spielverlauf — AFKLOL"
+    },
+    "search": {
+      "placeholder": "Spielname#TAG (z. B. Faker#KR1)",
+      "submit": "Suchen",
+      "invalid": "Die Riot-ID wird „Name#TAG“ geschrieben: Name mit 3 bis 16 Zeichen, Tag mit 2 bis 5."
+    },
+    "detail": {
+      "back": "Verlauf",
+      "notFoundTitle": "Spiel nicht gefunden",
+      "notFoundText": "Dieses Spiel existiert nicht oder Riot antwortet nicht.",
+      "patch": "Patch {version}",
+      "noMap": "Karte und Zeitleiste sind für dieses Spiel nicht verfügbar.",
+      "seoTitle": "Spiel — AFKLOL"
+    },
+    "regions": {
+      "euw1": "EUW — Europa West",
+      "eun1": "EUNE — Europa Nordost",
+      "na1": "NA — Nordamerika",
+      "kr": "KR — Korea",
+      "jp1": "JP — Japan",
+      "br1": "BR — Brasilien",
+      "la1": "LAN — Lateinamerika Nord",
+      "la2": "LAS — Lateinamerika Süd",
+      "oc1": "OCE — Ozeanien",
+      "tr1": "TR — Türkei",
+      "ru": "RU — Russland",
+      "me1": "ME — Naher Osten",
+      "sg2": "SG — Singapur",
+      "tw2": "TW — Taiwan",
+      "vn2": "VN — Vietnam"
+    },
+    "playersAt": "Spieler bei {time}",
+    "blueTeam": "Blaues Team",
+    "redTeam": "Rotes Team",
+    "teamLabel": "· Team {team}",
+    "heal": "{n} Heilung",
+    "perMin": "{n}/Min.",
+    "approxItems": "Gegenstände aus den Käufen und Verkäufen der Timeline rekonstruiert: ungefähr (Stiefel-Upgrades, Questgegenstände und Verbrauchsgüter werden nicht erfasst). Gold, Vasallen und Level zwischen zwei Bildern interpoliert.",
+    "blueWord": "blau",
+    "redWord": "rot"
   }
 }

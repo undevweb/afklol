@@ -9,36 +9,19 @@ const DDRAGON = 'https://ddragon.leagueoflegends.com';
 export const BLUE_TEAM = 100;
 export const RED_TEAM = 200;
 
-const QUEUES: Record<number, string> = {
-  0: 'Personnalisée',
-  400: 'Normale (draft)',
-  420: 'Classée solo/duo',
-  430: 'Normale (aveugle)',
-  440: 'Classée flex',
-  450: 'ARAM',
-  480: 'Swiftplay',
-  490: 'Partie rapide',
-  700: 'Clash',
-  720: 'ARAM Clash',
-  830: 'Coop vs IA (intro)',
-  840: 'Coop vs IA (débutant)',
-  850: 'Coop vs IA (intermédiaire)',
-  900: 'ARURF',
-  1020: 'Un pour tous',
-  1300: 'Nexus Blitz',
-  1400: 'Grimoire ultime',
-  1700: 'Arena',
-  1710: 'Arena',
-  1900: 'URF',
-};
+/** Traduction d'une clé de langue (`useI18n().t`) : les fonctions de ce fichier restent pures et testables. */
+export type Translate = (key: string, params?: Record<string, unknown>) => string;
 
-export const queueName = (queueId: number, gameMode: string): string => QUEUES[queueId] ?? gameMode;
+/** Files de jeu connues ; leur nom est dans les fichiers de langue (`match.queues.q<id>`). */
+const QUEUES = new Set([0, 400, 420, 430, 440, 450, 480, 490, 700, 720, 830, 840, 850, 900, 1020, 1300, 1400, 1700, 1710, 1900]);
 
-const POSITIONS: Record<string, string> = {
-  TOP: 'Top', JUNGLE: 'Jungle', MIDDLE: 'Mid', BOTTOM: 'ADC', UTILITY: 'Support',
-};
+export const queueName = (queueId: number, gameMode: string, t: Translate): string =>
+    QUEUES.has(queueId) ? t(`match.queues.q${queueId}`) : gameMode;
 
-export const positionName = (position: string): string => POSITIONS[position] ?? '';
+const POSITIONS = new Set(['TOP', 'JUNGLE', 'MIDDLE', 'BOTTOM', 'UTILITY']);
+
+export const positionName = (position: string, t: Translate): string =>
+    POSITIONS.has(position) ? t(`match.positions.${position}`) : '';
 
 /** « 12:05 » pour des secondes. */
 export function formatClock(seconds: number): string {
@@ -47,8 +30,8 @@ export function formatClock(seconds: number): string {
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
 }
 
-export const kdaRatio = (p: Pick<MatchParticipantInterface, 'kills' | 'deaths' | 'assists'>): string =>
-    p.deaths === 0 ? 'Parfait' : ((p.kills + p.assists) / p.deaths).toFixed(2);
+export const kdaRatio = (p: Pick<MatchParticipantInterface, 'kills' | 'deaths' | 'assists'>, t: Translate): string =>
+    p.deaths === 0 ? t('match.perfect') : ((p.kills + p.assists) / p.deaths).toFixed(2);
 
 export const csPerMinute = (cs: number, durationSeconds: number): string =>
     durationSeconds > 0 ? (cs / (durationSeconds / 60)).toFixed(1) : '0.0';
@@ -56,14 +39,14 @@ export const csPerMinute = (cs: number, durationSeconds: number): string =>
 export const compact = (value: number): string =>
     value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
 
-export function timeAgo(timestamp: number, now = Date.now()): string {
+export function timeAgo(timestamp: number, t: Translate, locale: string, now = Date.now()): string {
   const minutes = Math.floor((now - timestamp) / 60000);
 
-  if (minutes < 60) return `il y a ${Math.max(1, minutes)} min`;
-  if (minutes < 60 * 24) return `il y a ${Math.floor(minutes / 60)} h`;
-  if (minutes < 60 * 24 * 30) return `il y a ${Math.floor(minutes / 60 / 24)} j`;
+  if (minutes < 60) return t('match.ago.minutes', {n: Math.max(1, minutes)});
+  if (minutes < 60 * 24) return t('match.ago.hours', {n: Math.floor(minutes / 60)});
+  if (minutes < 60 * 24 * 30) return t('match.ago.days', {n: Math.floor(minutes / 60 / 24)});
 
-  return new Date(timestamp).toLocaleDateString('fr-FR');
+  return new Date(timestamp).toLocaleDateString(locale);
 }
 
 /** Data Dragon nomme « Fiddlesticks » ce que Match-V5 écrit « FiddleSticks ». */
@@ -118,9 +101,8 @@ export function positionAt(
 
 export type EventCategory = 'kills' | 'objectives' | 'buildings' | 'wards';
 
-export const CATEGORY_LABELS: Record<EventCategory, string> = {
-  kills: 'Kills', objectives: 'Objectifs', buildings: 'Tourelles', wards: 'Balises',
-};
+/** Les catégories dans l'ordre d'affichage ; leur libellé est `match.categories.<catégorie>`. */
+export const EVENT_CATEGORIES: EventCategory[] = ['kills', 'objectives', 'buildings', 'wards'];
 
 export function eventCategory(event: TimelineEventInterface): EventCategory {
   switch (event.type) {
@@ -132,34 +114,42 @@ export function eventCategory(event: TimelineEventInterface): EventCategory {
   }
 }
 
-const MONSTERS: Record<string, string> = {
-  AIR_DRAGON: 'Dragon des nuages', FIRE_DRAGON: 'Dragon infernal', EARTH_DRAGON: 'Dragon des montagnes',
-  WATER_DRAGON: 'Dragon des océans', HEXTECH_DRAGON: 'Dragon hextech', CHEMTECH_DRAGON: 'Dragon chimtech',
-  ELDER_DRAGON: 'Dragon ancestral', BARON_NASHOR: 'Baron Nashor', RIFTHERALD: 'Héraut de la Faille',
-  HORDE: 'Larves du Néant', ATAKHAN: 'Atakhan',
-};
+const MONSTERS = new Set([
+  'AIR_DRAGON', 'FIRE_DRAGON', 'EARTH_DRAGON', 'WATER_DRAGON', 'HEXTECH_DRAGON', 'CHEMTECH_DRAGON', 'ELDER_DRAGON',
+  'BARON_NASHOR', 'RIFTHERALD', 'HORDE', 'ATAKHAN',
+]);
 
-const LANES: Record<string, string> = {TOP_LANE: 'haute', MID_LANE: 'centrale', BOT_LANE: 'basse'};
+const LANES = new Set(['TOP_LANE', 'MID_LANE', 'BOT_LANE']);
 
 /** Une phrase pour l'évènement ; `nameOf` donne le nom d'un joueur d'après son participantId. */
-export function describeEvent(event: TimelineEventInterface, nameOf: (id?: number) => string): string {
+export function describeEvent(event: TimelineEventInterface, nameOf: (id?: number) => string, t: Translate): string {
+  const lane = LANES.has(event.laneType ?? '') ? t(`match.lanes.${event.laneType}`) : '';
+
   switch (event.type) {
     case 'CHAMPION_KILL':
-      return `${nameOf(event.killerId)} élimine ${nameOf(event.victimId)}`;
-    case 'ELITE_MONSTER_KILL':
-      return `${MONSTERS[event.monsterSubType ?? ''] ?? MONSTERS[event.monsterType ?? ''] ?? 'Monstre épique'} pris par ${nameOf(event.killerId)}`;
-    case 'BUILDING_KILL': {
-      const lane = LANES[event.laneType ?? ''];
-      const what = event.buildingType === 'INHIBITOR_BUILDING' ? 'Inhibiteur' : 'Tourelle';
+      return t('match.events.kill', {killer: nameOf(event.killerId), victim: nameOf(event.victimId)});
+    case 'ELITE_MONSTER_KILL': {
+      const kind = [event.monsterSubType, event.monsterType].find((candidate) => candidate && MONSTERS.has(candidate));
 
-      return `${what}${lane ? ` ${lane}` : ''} détruite${event.killerId ? ` par ${nameOf(event.killerId)}` : ''}`;
+      return t('match.events.monster', {
+        monster: kind ? t(`match.monsters.${kind}`) : t('match.monsters.default'),
+        killer: nameOf(event.killerId),
+      });
+    }
+    case 'BUILDING_KILL': {
+      const key = event.buildingType === 'INHIBITOR_BUILDING' ? 'inhibitor' : 'turret';
+      const what = lane ? t(`match.events.${key}Lane`, {lane}) : t(`match.events.${key}`);
+
+      return what + (event.killerId ? t('match.events.by', {killer: nameOf(event.killerId)}) : '');
     }
     case 'TURRET_PLATE_DESTROYED':
-      return `Bouclier de tourelle${LANES[event.laneType ?? ''] ? ` ${LANES[event.laneType ?? '']}` : ''} (${nameOf(event.killerId)})`;
+      return lane
+          ? t('match.events.plateLane', {lane, killer: nameOf(event.killerId)})
+          : t('match.events.plate', {killer: nameOf(event.killerId)});
     case 'WARD_PLACED':
-      return `${nameOf(event.creatorId)} pose une balise`;
+      return t('match.events.wardPlaced', {name: nameOf(event.creatorId)});
     default:
-      return `${nameOf(event.killerId)} détruit une balise`;
+      return t('match.events.wardKilled', {name: nameOf(event.killerId)});
   }
 }
 

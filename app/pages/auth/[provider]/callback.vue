@@ -4,11 +4,11 @@
       <UProgress v-if="loading" />
 
       <h1 class="text-lg font-semibold">
-        Connexion en cours…
+        {{ $t('auth.callback.progress') }}
       </h1>
 
       <p class="text-sm text-gray-500">
-        Veuillez patienter pendant la vérification de votre compte.
+        {{ $t('auth.callback.wait') }}
       </p>
 
       <UAlert
@@ -28,6 +28,7 @@ import {useUserStore} from "~/stores/UserStore";
 
 const {takeIntent} = useAuthService();
 const route = useRoute();
+const {t} = useI18n()
 const authStore = useAuthStore();
 const userStore = useUserStore();
 
@@ -40,7 +41,7 @@ onMounted(async () => {
   const code = route.query.code as string | undefined;
   const provider = route.params.provider as string | undefined;
   if (!code || !provider) {
-    error.value = 'Paramètres de connexion invalides.';
+    error.value = t('auth.callback.invalid');
     loading.value = false;
     return;
   }
@@ -51,11 +52,11 @@ onMounted(async () => {
     loading.value = false;
 
     if (res.success) {
-      toast.add({title:'', description:'Compte lié !', color:"success"});
+      toast.add({title:'', description:t('auth.callback.linked'), color:"success"});
       navigateTo('/user/profile');
     } else {
       // Le toast du refus (compte déjà pris, déjà lié...) est affiché par useCustomApiFetch.
-      error.value = 'Impossible de lier ce compte.';
+      error.value = t('auth.callback.linkFailed');
     }
 
     return;
@@ -64,12 +65,12 @@ onMounted(async () => {
   try {
     await authStore.exchangeCode(provider, code);
     await userStore.loadMe();
-    toast.add({title:'', description:'Connexion réussie !', color:"success"});
+    toast.add({title:'', description:t('auth.callback.success'), color:"success"});
     loading.value = false
     navigateTo('/');
   } catch (err) {
-    toast.add({title:'Erreur', description:'Échec de la connexion.', color:"error"});
-    error.value = 'Échec de la connexion. Veuillez réessayer.';
+    toast.add({title:t('common.error'), description:t('auth.callback.failedToast'), color:"error"});
+    error.value = t('auth.callback.failed');
   } finally {
     loading.value = false;
   }

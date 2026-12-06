@@ -5,7 +5,7 @@
       <iframe
           v-if="showVideo && videoUrl"
           :src="videoUrl"
-          title="Présentation de l'apparence"
+          :title="$t('champions.skins.videoTitle')"
           class="absolute inset-0 size-full"
           allowfullscreen
           referrerpolicy="strict-origin-when-cross-origin"
@@ -27,13 +27,13 @@
       </div>
 
       <template v-if="!showVideo">
-        <UButton icon="i-lucide-chevron-left" size="xl" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" aria-label="Skin précédent" @click="step(-1)" />
-        <UButton icon="i-lucide-chevron-right" size="xl" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" aria-label="Skin suivant" @click="step(1)" />
+        <UButton icon="i-lucide-chevron-left" size="xl" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" :aria-label="$t('champions.skins.previous')" @click="step(-1)" />
+        <UButton icon="i-lucide-chevron-right" size="xl" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" :aria-label="$t('champions.skins.next')" @click="step(1)" />
       </template>
 
       <div class="absolute right-2 top-2 flex gap-2">
-        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" :label="showVideo ? 'Illustration' : 'Vidéo'" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="showVideo = !showVideo" />
-        <UButton icon="i-lucide-maximize" label="Plein écran" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="gallery = true" />
+        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" :label="showVideo ? $t('champions.skins.illustration') : $t('champions.skins.video')" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="showVideo = !showVideo" />
+        <UButton icon="i-lucide-maximize" :label="$t('champions.skins.fullscreen')" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="gallery = true" />
       </div>
       <span class="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">{{ index + 1 }} / {{ skins.length }}</span>
     </div>
@@ -60,8 +60,8 @@
       <div class="flex h-full flex-col gap-3">
         <div class="relative flex-1 min-h-0">
           <img :src="splashOf(selected)" :alt="selected.name" class="size-full object-contain">
-          <UButton icon="i-lucide-chevron-left" color="neutral" class="absolute left-2 top-1/2 -translate-y-1/2" aria-label="Skin précédent" @click="step(-1)" />
-          <UButton icon="i-lucide-chevron-right" color="neutral" class="absolute right-2 top-1/2 -translate-y-1/2" aria-label="Skin suivant" @click="step(1)" />
+          <UButton icon="i-lucide-chevron-left" color="neutral" class="absolute left-2 top-1/2 -translate-y-1/2" :aria-label="$t('champions.skins.previous')" @click="step(-1)" />
+          <UButton icon="i-lucide-chevron-right" color="neutral" class="absolute right-2 top-1/2 -translate-y-1/2" :aria-label="$t('champions.skins.next')" @click="step(1)" />
           <p class="absolute inset-x-0 bottom-0 text-center font-bold text-white drop-shadow">{{ selected.name }} ({{ index + 1 }} / {{ skins.length }})</p>
         </div>
         <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-2 max-h-40 overflow-y-auto">

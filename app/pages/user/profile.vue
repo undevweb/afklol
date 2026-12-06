@@ -43,18 +43,18 @@
     <!-- Informations -->
     <UCard>
       <template #header>
-        <h2 class="text-lg font-semibold">Informations</h2>
+        <h2 class="text-lg font-semibold">{{ $t('profile.info') }}</h2>
       </template>
 
       <div class="space-y-4 text-sm">
         <form class="space-y-3" @submit.prevent="saveEmail">
-          <UFormField label="E-mail" name="email">
+          <UFormField :label="$t('auth.email')" name="email">
             <div class="flex flex-col sm:flex-row gap-2">
               <UInput
                   v-model="emailInput"
                   type="email"
                   autocomplete="email"
-                  placeholder="votre@adresse.fr"
+                  :placeholder="$t('profile.emailPlaceholder')"
                   class="flex-1"
                   data-testid="profile-email"
               />
@@ -64,13 +64,13 @@
                   :disabled="!emailChanged"
                   data-testid="profile-email-save"
               >
-                Enregistrer
+                {{ $t('profile.save') }}
               </UButton>
             </div>
           </UFormField>
 
           <!-- Changer d'adresse engage la connexion par mot de passe : on redemande le mot de passe actuel. -->
-          <UFormField v-if="emailChanged && userStore.hasPassword" label="Mot de passe actuel" name="currentPassword">
+          <UFormField v-if="emailChanged && userStore.hasPassword" :label="$t('profile.currentPassword')" name="currentPassword">
             <UInput
                 v-model="currentPassword"
                 type="password"
@@ -82,7 +82,7 @@
 
           <div v-if="user?.email" class="flex flex-wrap items-center gap-2" data-testid="profile-email-state">
             <UBadge :color="user.emailVerified ? 'success' : 'warning'" variant="soft">
-              {{ user.emailVerified ? 'Adresse confirmée' : 'Adresse non confirmée' }}
+              {{ user.emailVerified ? $t('profile.emailConfirmed') : $t('profile.emailUnconfirmed') }}
             </UBadge>
             <UButton
                 v-if="!user.emailVerified"
@@ -92,7 +92,7 @@
                 data-testid="profile-email-resend"
                 @click="resend"
             >
-              Renvoyer le message de confirmation
+              {{ $t('profile.resend') }}
             </UButton>
           </div>
         </form>
@@ -104,7 +104,7 @@
           </div>
 
           <div>
-            <p class="text-gray-500">Identifiant</p>
+            <p class="text-gray-500">{{ $t('profile.id') }}</p>
             <p class="font-medium">{{ user?.id }}</p>
           </div>
         </div>
@@ -113,18 +113,18 @@
 
     <UCard>
       <template #header>
-        <h2 class="text-lg font-semibold">Connexions</h2>
+        <h2 class="text-lg font-semibold">{{ $t('profile.logins') }}</h2>
       </template>
 
       <div class="space-y-3 text-sm">
         <!-- Le mot de passe est la connexion de base : il n'a pas de bouton « Lier » ici (voir le message ci-dessous). -->
         <div class="flex items-center justify-between gap-3" data-testid="profile-login-local">
           <div>
-            <p class="font-medium">Mot de passe</p>
-            <p class="text-gray-500">{{ userStore.hasPassword ? 'Défini' : 'Aucun mot de passe sur ce compte' }}</p>
+            <p class="font-medium">{{ $t('profile.passwordTitle') }}</p>
+            <p class="text-gray-500">{{ userStore.hasPassword ? $t('profile.passwordSet') : $t('profile.passwordNone') }}</p>
           </div>
           <UBadge :color="userStore.hasPassword ? 'success' : 'neutral'" variant="soft">
-            {{ userStore.hasPassword ? 'Actif' : 'Absent' }}
+            {{ userStore.hasPassword ? $t('profile.active') : $t('profile.absent') }}
           </UBadge>
         </div>
 
@@ -147,7 +147,7 @@
               :loading="busyProvider === sn.provider"
               @click="unlink(sn.provider)"
           >
-            Délier
+            {{ $t('profile.unlink') }}
           </UButton>
           <!-- Seuls les fournisseurs câblés dans `utils/providers/AuthProviders.ts` peuvent être liés. -->
           <UButton
@@ -155,13 +155,13 @@
               size="xs"
               @click="signIn(sn.provider, 'link')"
           >
-            Lier
+            {{ $t('profile.link') }}
           </UButton>
-          <span v-else class="text-gray-400">Non configuré</span>
+          <span v-else class="text-gray-400">{{ $t('profile.notConfigured') }}</span>
         </div>
 
         <p v-if="!userStore.hasPassword" class="text-gray-500">
-          Ce compte n'a pas de mot de passe. Un administrateur peut en définir un
+          {{ $t('profile.noPasswordHelp') }}
           (<code>infra/scripts/admin.sh &lt;app&gt; &lt;env&gt; set-password &lt;compte&gt;</code>).
         </p>
       </div>
@@ -174,7 +174,7 @@
           icon="i-heroicons-arrow-right-on-rectangle"
           @click="logout"
       >
-        Se déconnecter
+        {{ $t('profile.logout') }}
       </UButton>
     </div>
   </section>
@@ -188,6 +188,7 @@ import {useAuthService} from "~/utils/services/AuthService";
 definePageMeta({
   middleware: 'auth'
 });
+const {t} = useI18n();
 const authStore = useAuthStore()
 const userStore = useUserStore();
 const toast = useToast();
@@ -216,7 +217,7 @@ async function saveEmail() {
     emailInput.value = user.value.email ?? '';
     toast.add({
       title: '',
-      description: 'Adresse enregistrée. Elle sera confirmée quand vous aurez ouvert le lien reçu par e-mail.',
+      description: t('profile.emailSaved'),
       color: 'success'
     });
   }
@@ -229,7 +230,7 @@ async function resend() {
   resending.value = false;
 
   if (res.success) {
-    toast.add({title: '', description: 'Message de confirmation renvoyé.', color: 'success'});
+    toast.add({title: '', description: t('profile.resent'), color: 'success'});
   }
 }
 
@@ -266,7 +267,7 @@ async function unlink(provider: string) {
 
   if (res.success) {
     await userStore.fetchSocialNetworks();
-    toast.add({title: '', description: 'Compte délié.', color: 'success'});
+    toast.add({title: '', description: t('profile.unlinked'), color: 'success'});
   }
   // 409 LAST_LOGIN_METHOD : message affiché par useCustomApiFetch.
 }

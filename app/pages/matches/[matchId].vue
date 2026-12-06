@@ -3,7 +3,7 @@
     <UButton
         :to="backTo"
         icon="i-lucide-arrow-left"
-        label="Historique"
+        :label="$t('match.detail.back')"
         variant="ghost"
         color="neutral"
         size="sm"
@@ -17,16 +17,16 @@
         v-else-if="!match"
         color="warning"
         variant="soft"
-        title="Partie introuvable"
-        description="Cette partie n'existe pas ou Riot ne répond pas."
+        :title="$t('match.detail.notFoundTitle')"
+        :description="$t('match.detail.notFoundText')"
     />
 
     <template v-else>
       <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h1 class="af-heading text-2xl">{{ queueName(match.queueId, match.gameMode) }}</h1>
+        <h1 class="af-heading text-2xl">{{ queueName(match.queueId, match.gameMode, t) }}</h1>
         <span class="text-muted">{{ formatClock(match.duration) }}</span>
-        <span class="text-muted">{{ new Date(match.gameCreation).toLocaleString('fr-FR') }}</span>
-        <span class="text-muted text-sm">Patch {{ match.version.split('.').slice(0, 2).join('.') }}</span>
+        <span class="text-muted">{{ new Date(match.gameCreation).toLocaleString(locale) }}</span>
+        <span class="text-muted text-sm">{{ $t('match.detail.patch', {version: match.version.split('.').slice(0, 2).join('.')}) }}</span>
       </header>
 
       <MatchScoreboard :match="match" :highlight-puuid="highlightPuuid"/>
@@ -39,7 +39,7 @@
           :highlight-puuid="highlightPuuid"
       />
       <p v-else-if="timelineChecked" class="text-sm text-muted">
-        La carte et la timeline ne sont pas disponibles pour cette partie.
+        {{ $t('match.detail.noMap') }}
       </p>
     </template>
   </div>
@@ -52,6 +52,7 @@ import {useMatchStore} from "~/stores/MatchStore";
 import {formatClock, mapSize, queueName} from "~/utils/functions/match";
 import type {MatchInterface, TimelineInterface} from "~/utils/interfaces/MatchInterface";
 
+const {t, locale} = useI18n();
 const route = useRoute();
 const matchStore = useMatchStore();
 
@@ -87,5 +88,5 @@ watch(matchId, async (id) => {
   }
 }, {immediate: true});
 
-useSeoMeta({title: 'Partie — AFKLOL'});
+useSeoMeta({title: () => t('match.detail.seoTitle')});
 </script>

@@ -4,6 +4,8 @@ import {apiRefusalMessage} from "~/utils/functions/apiRefusal";
 
 export const useCustomApiFetch = () => {
   const toast = useToast();
+  // Capturé ici : après un `await`, le contexte Nuxt n'est plus disponible.
+  const t = useNuxtApp().$i18n.t;
   const config = useRuntimeConfig();
   const userStore = useUserStore();
 
@@ -56,9 +58,9 @@ export const useCustomApiFetch = () => {
       // Refus « métier » : un code dans `data.message` (EMAIL_ALREADY_USED, LAST_ADMIN...) traduit en toast ici,
       // une seule fois (voir `utils/functions/apiRefusal.ts`). Un 400 sans code connu (validation) reste silencieux.
       if (status === 400 || status === 404 || status === 409) {
-        const refusal = apiRefusalMessage(data?.message);
+        const refusal = apiRefusalMessage(data?.message, t);
         if (refusal) {
-          toast.add({ title: 'Action refusée', description: refusal, color: 'warning' });
+          toast.add({ title: t('refusal.title'), description: refusal, color: 'warning' });
         }
 
         return { success: false, data, status }
@@ -69,10 +71,10 @@ export const useCustomApiFetch = () => {
       if (status === 429 || status === 502) {
         // L'historique affiche lui-même son message : pas de doublon en toast.
         if (!request.startsWith('matches/history')) toast.add({
-          title: status === 429 ? 'Trop de demandes' : 'Riot indisponible',
+          title: status === 429 ? t('http.tooManyTitle') : t('http.riotDownTitle'),
           description: status === 429
-              ? 'Riot limite le débit des requêtes, réessayez dans quelques secondes.'
-              : 'L\'API Riot ne répond pas pour le moment.',
+              ? t('http.tooManyText')
+              : t('http.riotDownText'),
           color: 'warning',
         });
         return { success: false, data, status };
@@ -80,16 +82,16 @@ export const useCustomApiFetch = () => {
 
       if (status === 500) {
         toast.add({
-          title: 'Erreur',
-          description: 'Une erreur a eu lieu côté serveur',
+          title: t('common.error'),
+          description: t('http.serverError'),
           color: "error",
         })
         return { success: false, data }
       }
 
       toast.add({
-        title: 'Erreur',
-        description: 'Le serveur ne répond pas',
+        title: t('common.error'),
+        description: t('http.noServer'),
         color: "error",
       })
       return { success: false, data: 'ERROR_SERVER' }
