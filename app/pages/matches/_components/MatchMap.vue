@@ -129,15 +129,31 @@
         </div>
       </div>
     </div>
+
+    <MatchGoldChart
+        :match="match"
+        :timeline="timeline"
+        :time="time"
+        :max-time="maxTime"
+        :enabled="enabled"
+        :team-of-event="teamOfEvent"
+        :icon-of="iconOf"
+        :describe="describe"
+        @seek="seek"
+    />
+
+    <MatchPlayersTable :match="match" :timeline="timeline" :time="time" :highlight-puuid="highlightPuuid"/>
   </section>
 </template>
 
 <script setup lang="ts">
 import {
   BLUE_TEAM, CATEGORY_LABELS, RED_TEAM, championIcon, compact, describeEvent, eventCategory, formatClock, mapImage,
-  mapSize, positionAt, toMapPercent,
+  isMapEvent, mapSize, positionAt, toMapPercent,
 } from "~/utils/functions/match";
 import type {EventCategory} from "~/utils/functions/match";
+import MatchGoldChart from "./MatchGoldChart.vue";
+import MatchPlayersTable from "./MatchPlayersTable.vue";
 import type {MatchInterface, TimelineEventInterface, TimelineInterface} from "~/utils/interfaces/MatchInterface";
 
 const props = defineProps<{
@@ -161,9 +177,12 @@ const size = computed(() => mapSize(props.match.mapId) ?? 14820);
 const image = computed(() => mapImage(props.version, props.match.mapId));
 const maxTime = computed(() => Math.max(
     props.timeline.frames.at(-1)?.t ?? 0,
-    props.timeline.events.at(-1)?.t ?? 0,
+    mapEvents.value.at(-1)?.t ?? 0,
     props.match.duration * 1000,
 ));
+
+/** Les évènements dessinés sur la carte (les achats d'objets ne servent qu'au tableau des joueurs). */
+const mapEvents = computed(() => props.timeline.events.filter(isMapEvent));
 
 const byId = computed(() => new Map(props.match.participants.map((p) => [p.participantId, p])));
 const nameOf = (id?: number) => {
@@ -203,7 +222,7 @@ function iconOf(event: TimelineEventInterface): string {
   }
 }
 
-const visibleEvents = computed(() => props.timeline.events.filter((event) => enabled.value.has(eventCategory(event))));
+const visibleEvents = computed(() => mapEvents.value.filter((event) => enabled.value.has(eventCategory(event))));
 const listedEvents = computed(() => visibleEvents.value.filter((event) => event.type !== 'WARD_PLACED' || enabled.value.has('wards')));
 const tickEvents = computed(() => visibleEvents.value.filter((event) => eventCategory(event) !== 'wards'));
 
@@ -221,7 +240,7 @@ const markers = computed(() => {
     key: string; left: number; top: number; opacity: number; icon: string; team: number; title: string;
   }[] = [];
 
-  props.timeline.events.forEach((event, index) => {
+  mapEvents.value.forEach((event, index) => {
     const category = eventCategory(event);
     const age = time.value - event.t;
 
@@ -262,7 +281,7 @@ const score = computed(() => {
     [BLUE_TEAM]: {kills: 0, gold: 0}, [RED_TEAM]: {kills: 0, gold: 0},
   };
 
-  props.timeline.events.forEach((event) => {
+  mapEvents.value.forEach((event) => {
     if (event.type === 'CHAMPION_KILL' && event.t <= time.value) {
       totals[teamOfParticipant(event.killerId)].kills++;
     }

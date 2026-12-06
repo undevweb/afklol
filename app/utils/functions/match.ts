@@ -162,3 +162,116 @@ export function describeEvent(event: TimelineEventInterface, nameOf: (id?: numbe
       return `${nameOf(event.killerId)} détruit une balise`;
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// État de la partie à un instant donné (tableau « mode spectateur » et graphique d'écart)
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Consommables et balises de contrôle : pas affichés (Match-V5 n'en donne pas toujours la consommation). */
+const HIDDEN_ITEMS = new Set([2003, 2010, 2031, 2033, 2055, 2138, 2139, 2140]);
+const TRINKETS = new Set([3330, 3340, 3363, 3364]);
+
+export const isMapEvent = (event: TimelineEventInterface): boolean => !event.type.startsWith('ITEM_');
+
+/**
+ * Les objets d'un joueur à l'instant `t`, reconstitués des achats, ventes, consommations et annulations (6 objets
+ * puis le trinket en dernière case, 0 = vide). Approximatif : Match-V5 ne trace pas tout (améliorations de bottes,
+ * objets de quête, empilements de balises).
+ * `events` : les évènements d'objets de ce joueur seulement, triés par date.
+ */
+export function inventoryAt(events: TimelineEventInterface[], t: number): number[] {
+  const bag: number[] = [];
+  const remove = (id?: number) => {
+    const index = id ? bag.indexOf(id) : -1;
+    if (index >= 0) bag.splice(index, 1);
+  };
+
+  for (const event of events) {
+    if (event.t > t) break;
+
+    if (event.type === 'ITEM_PURCHASED' && event.itemId) bag.push(event.itemId);
+    else if ((event.type === 'ITEM_SOLD' || event.type === 'ITEM_DESTROYED')) remove(event.itemId);
+    else if (event.type === 'ITEM_UNDO') {
+      remove(event.beforeId);
+      if (event.afterId) bag.push(event.afterId);
+    }
+  }
+
+  const shown = bag.filter((id) => !HIDDEN_ITEMS.has(id));
+  const trinket = shown.filter((id) => TRINKETS.has(id)).at(-1) ?? 0;
+  const items = shown.filter((id) => !TRINKETS.has(id)).slice(-6);
+
+  return [...items, ...Array(6 - items.length).fill(0), trinket];
+}
+
+export interface PlayerStatsAt {
+  gold: number;
+  cs: number;
+  xp: number;
+  level: number;
+}
+
+/** L'or, les sbires et l'expérience à l'instant `t` : interpolés entre deux images ; le niveau est celui de la dernière. */
+export function statsAt(frames: TimelineFrameInterface[], participantId: number, t: number): PlayerStatsAt {
+  const next = frames.findIndex((frame) => frame.t > t);
+  const last = next === -1 ? frames.length - 1 : Math.max(0, next - 1);
+  const from = frames[last]?.players.find((p) => p.participantId === participantId);
+  const to = frames[last + 1]?.players.find((p) => p.participantId === participantId);
+
+  if (!from) return {gold: 0, cs: 0, xp: 0, level: 1};
+  if (!to || frames[last + 1].t <= frames[last].t) {
+    return {gold: from.gold, cs: from.cs, xp: from.xp ?? 0, level: from.level};
+  }
+
+  const ratio = Math.min(1, Math.max(0, (t - frames[last].t) / (frames[last + 1].t - frames[last].t)));
+  const lerp = (a: number, b: number) => Math.round(a + (b - a) * ratio);
+
+  return {gold: lerp(from.gold, to.gold), cs: lerp(from.cs, to.cs), xp: lerp(from.xp ?? 0, to.xp ?? 0), level: from.level};
+}
+
+/** Kills, morts et assistances d'un joueur jusqu'à l'instant `t`. */
+export function scoreAt(events: TimelineEventInterface[], participantId: number, t: number) {
+  const score = {kills: 0, deaths: 0, assists: 0};
+
+  for (const event of events) {
+    if (event.t > t) break;
+    if (event.type !== 'CHAMPION_KILL') continue;
+
+    if (event.killerId === participantId) score.kills++;
+    if (event.victimId === participantId) score.deaths++;
+    if (event.assistIds?.includes(participantId)) score.assists++;
+  }
+
+  return score;
+}
+
+/** L'écart (équipe bleue − équipe rouge) pour chaque image : or ou expérience cumulés. */
+export function teamDifference(
+    frames: TimelineFrameInterface[],
+    teamOf: (participantId: number) => number,
+    metric: 'gold' | 'xp',
+): { t: number; diff: number }[] {
+  return frames.map((frame) => ({
+    t: frame.t,
+    diff: frame.players.reduce((sum, p) => {
+      const value = metric === 'gold' ? p.gold : (p.xp ?? 0);
+
+      return sum + (teamOf(p.participantId) === BLUE_TEAM ? value : -value);
+    }, 0),
+  }));
+}
+
+/** L'écart interpolé à l'instant `t`. */
+export function differenceAt(series: { t: number; diff: number }[], t: number): number {
+  if (series.length === 0) return 0;
+
+  const next = series.findIndex((point) => point.t > t);
+
+  if (next === -1) return series[series.length - 1].diff;
+  if (next === 0) return series[0].diff;
+
+  const a = series[next - 1];
+  const b = series[next];
+
+  return a.diff + ((b.diff - a.diff) * (t - a.t)) / (b.t - a.t);
+}

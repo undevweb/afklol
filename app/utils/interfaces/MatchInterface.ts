@@ -108,6 +108,8 @@ export interface TimelinePlayerFrameInterface {
   gold: number;
   level: number;
   cs: number;
+  xp?: number;
+  currentGold?: number;
 }
 
 export interface TimelineFrameInterface {
@@ -121,7 +123,11 @@ export type TimelineEventType =
   | 'BUILDING_KILL'
   | 'TURRET_PLATE_DESTROYED'
   | 'WARD_PLACED'
-  | 'WARD_KILL';
+  | 'WARD_KILL'
+  | 'ITEM_PURCHASED'
+  | 'ITEM_SOLD'
+  | 'ITEM_DESTROYED'
+  | 'ITEM_UNDO';
 
 export interface TimelineEventInterface {
   t: number;
@@ -139,6 +145,10 @@ export interface TimelineEventInterface {
   laneType?: string;
   wardType?: string;
   creatorId?: number;
+  participantId?: number;
+  itemId?: number;
+  beforeId?: number;
+  afterId?: number;
 }
 
 export interface TimelineInterface {
