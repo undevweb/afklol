@@ -1,6 +1,7 @@
 <template>
-  <UCard v-if="spell" :ui="{ root: 'h-full', body: 'h-full p-3 sm:p-3 flex flex-col gap-2' }">
-    <div class="flex gap-1">
+  <UCard v-if="spell" :ui="{ root: 'h-full', body: 'h-full p-3 sm:p-3 flex gap-3 min-h-0' }">
+    <!-- Les cinq sorts en colonne à gauche (en ligne sous `sm`, sur deux colonnes si la place manque). -->
+    <div class="flex max-h-full shrink-0 flex-col flex-wrap content-start gap-1 max-sm:flex-row">
       <UButton
           v-for="item in champion.spells"
           :key="item.slot"
@@ -10,24 +11,24 @@
           :aria-label="item.name"
           @click="selected = item.slot"
       >
-        <img :src="item.image" :alt="item.name" class="size-9 rounded-sm">
+        <img :src="item.image" :alt="item.name" class="size-7 rounded-sm">
       </UButton>
     </div>
 
-    <div class="flex gap-3 min-h-0 flex-1">
+    <div class="flex min-h-0 min-w-0 flex-1 gap-3 max-sm:flex-col">
       <!-- `:key` : changer de sort recharge la vidéo. -->
       <video
           v-if="spell.animation"
           :key="spell.slot"
           :src="spell.animation"
-          class="w-1/2 max-h-44 rounded-sm ring-1 ring-primary/30 bg-black self-start"
+          class="h-full max-h-full w-auto max-w-[45%] shrink-0 rounded-sm ring-1 ring-primary/30 bg-black object-contain self-start max-sm:max-w-full max-sm:h-auto max-sm:max-h-44"
           autoplay
           loop
           muted
           playsinline
       />
       <div class="min-w-0 overflow-y-auto">
-        <h3 class="font-semibold text-primary">{{ spell.slot === 'passive' ? `${$t('champions.spell.passive')} — ` : `${spell.slot} — ` }}{{ spell.name }}</h3>
+        <h3 class="font-semibold text-primary">{{ spell.slot === 'passive' ? 'Passif — ' : `${spell.slot} — ` }}{{ spell.name }}</h3>
         <!-- Le texte vient de Riot, en HTML restreint (balises de mise en forme) : on le montre sans balises. -->
         <p class="text-sm text-muted">{{ plainText(spell.description) }}</p>
       </div>

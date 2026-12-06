@@ -53,6 +53,7 @@
 }
 
 :root {
+    --af-footer-h: 5rem;
     --af-line: rgb(160 124 46 / 0.45);
     --af-line-soft: rgb(160 124 46 / 0.22);
     --af-panel-top: rgb(255 253 247 / 0.92);
@@ -209,7 +210,7 @@ footer.border-t {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 4rem;
+    height: var(--af-footer-h);
     padding-block: 0;
     overflow: hidden;
     font-size: 11px;
@@ -219,5 +220,5 @@ footer.border-t {
 
 /* UMain réserve 100vh sous l'en-tête : on retire la hauteur du pied de page pour que la page ne défile pas pour rien. */
 main {
-    min-height: calc(100dvh - var(--ui-header-height) - 4rem) !important;
+    min-height: calc(100dvh - var(--ui-header-height) - var(--af-footer-h)) !important;
 }
