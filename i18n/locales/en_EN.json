@@ -3,6 +3,44 @@
     "search": "Search",
     "chromas": "Chromas"
   },
+  "compositions": {
+    "nav": "Fun comps",
+    "title": "Fun comps",
+    "subtitle": "Themed teams of five champions, one per role: pick a region or a people of Runeterra and discover each team's game plan, strengths and weaknesses.",
+    "filter": "Filter by region or people",
+    "all": "All",
+    "plan": "Game plan",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "emptyTitle": "No compositions",
+    "emptyText": "The list could not be loaded. Try again in a moment.",
+    "note": "Comps for fun: these are not ranked-climbing advice.",
+    "roles": {
+      "top": "Top",
+      "jungle": "Jungle",
+      "mid": "Mid",
+      "bottom": "Bot",
+      "support": "Support"
+    },
+    "themes": {
+      "demacia": "Demacia",
+      "noxus": "Noxus",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "shurima": "Shurima",
+      "piltover": "Piltover",
+      "zaun": "Zaun",
+      "bilgewater": "Bilgewater",
+      "shadow-isles": "Shadow Isles",
+      "ixtal": "Ixtal",
+      "mount-targon": "Mount Targon",
+      "void": "The Void",
+      "bandle-city": "Bandle City",
+      "yordle": "Yordles",
+      "vastaya": "Vastaya",
+      "darkin": "Darkin"
+    }
+  },
   "footer": {
     "disclaimer": "AFKLOL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
   },

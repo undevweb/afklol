@@ -54,12 +54,14 @@
 import {useUserStore} from "~/stores/UserStore";
 import {useAuthStore} from "~/stores/AuthStore";
 const route = useRoute();
+const {t} = useI18n();
 const userStore = useUserStore();
 const authStore = useAuthStore();
 
 const items = computed(() => [
   {label: 'Champions', to: '/champions', active: route.path.startsWith('/champions')},
   {label: 'Parties', to: '/matches', active: route.path.startsWith('/matches')},
+  {label: t('compositions.nav'), to: '/compositions', active: route.path.startsWith('/compositions')},
   {label: 'Théorycraft', to: '/theory-craft/waves', active: route.path.startsWith('/theory-craft')},
   // Visible des seuls administrateurs ; l'API garde le dernier mot (`@Roles(ADMIN)`).
   ...(userStore.isAdmin ? [{label: 'Utilisateurs', to: '/admin/users', active: route.path.startsWith('/admin')}] : [])

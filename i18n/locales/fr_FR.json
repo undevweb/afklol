@@ -3,6 +3,44 @@
     "search": "Chercher",
     "chromas": "Chromas"
   },
+  "compositions": {
+    "nav": "Compos",
+    "title": "Compos amusantes",
+    "subtitle": "Des équipes thématiques de cinq champions, un par poste : choisis une région ou un peuple de Runeterra et découvre le plan de jeu, les points forts et les faiblesses de chaque équipe.",
+    "filter": "Filtrer par région ou peuple",
+    "all": "Toutes",
+    "plan": "Plan de jeu",
+    "strengths": "Points forts",
+    "weaknesses": "Points faibles",
+    "emptyTitle": "Aucune composition",
+    "emptyText": "La liste n'a pas pu être chargée. Réessaie dans un instant.",
+    "note": "Des compos pour le plaisir : ce ne sont pas des conseils de classement.",
+    "roles": {
+      "top": "Top",
+      "jungle": "Jungle",
+      "mid": "Mid",
+      "bottom": "Bot",
+      "support": "Support"
+    },
+    "themes": {
+      "demacia": "Demacia",
+      "noxus": "Noxus",
+      "freljord": "Freljord",
+      "ionia": "Ionia",
+      "shurima": "Shurima",
+      "piltover": "Piltover",
+      "zaun": "Zaun",
+      "bilgewater": "Bilgewater",
+      "shadow-isles": "Îles obscures",
+      "ixtal": "Ixtal",
+      "mount-targon": "Mont Targon",
+      "void": "Néant",
+      "bandle-city": "Bandle",
+      "yordle": "Yordles",
+      "vastaya": "Vastayas",
+      "darkin": "Darkin"
+    }
+  },
   "footer": {
     "disclaimer": "AFKLOL n'est pas approuvé ni parrainé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée dans la production ou la gestion des propriétés de Riot Games. Riot Games, League of Legends et tous les contenus associés sont des marques ou des marques déposées de Riot Games, Inc."
   },
