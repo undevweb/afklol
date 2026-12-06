@@ -2,5 +2,8 @@
   "champions": {
     "search": "Chercher",
     "chromas": "Chromas"
+  },
+  "footer": {
+    "disclaimer": "AFKLOL n'est pas approuvé ni parrainé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée dans la production ou la gestion des propriétés de Riot Games. Riot Games, League of Legends et tous les contenus associés sont des marques ou des marques déposées de Riot Games, Inc."
   }
 }

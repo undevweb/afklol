@@ -1,5 +1,5 @@
 <template>
-  <footer class="border-t border-default py-6 text-center text-xs text-muted">
-    AFKLOL n'est pas affilié à Riot Games. League of Legends et ses contenus appartiennent à Riot Games, Inc.
+  <footer class="border-t border-default py-6 px-4 text-center text-xs text-muted">
+    {{ $t('footer.disclaimer') }}
   </footer>
 </template>
