@@ -1,8 +1,9 @@
 <template>
-  <div class="flex flex-col lg:flex-row min-h-dvh">
+  <!-- En desktop la fiche occupe exactement l'écran moins l'en-tête et le pied de page (4rem) : aucun défilement de page. -->
+  <div class="flex flex-col lg:flex-row lg:h-[calc(100dvh-var(--ui-header-height)-4rem)]">
     <ChampionPicker :selected-key="selectedKey" />
 
-    <section class="flex-1 min-w-0">
+    <section class="flex-1 min-w-0 lg:overflow-y-auto">
       <div v-if="loading" class="p-8 text-center text-muted">
         <UIcon name="i-lucide-loader-circle" class="size-8 animate-spin" />
       </div>
@@ -34,7 +35,7 @@
           <UTabs v-model="tab" :items="tabs" :content="false" :ui="{ trigger: 'px-1.5 sm:px-3 text-xs sm:text-sm tracking-normal sm:tracking-wider', leadingIcon: 'hidden sm:block' }" />
 
           <!-- Tout tient sur un écran en largeur desktop ; en mobile, les blocs s'empilent. -->
-          <div v-if="tab === 'presentation'" class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,5fr)_minmax(0,3fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
+          <div v-if="tab === 'presentation'" class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,5fr)_minmax(0,3fr)] lg:h-[calc(100dvh-21rem)] lg:min-h-[24rem]">
             <div class="min-w-0 lg:col-span-7"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
             <div class="min-w-0 lg:col-span-5"><ChampionLore :champion="champion" /></div>
             <div class="min-w-0 lg:col-span-7"><ChampionSpells :champion="champion" /></div>

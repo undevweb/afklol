@@ -203,3 +203,21 @@ h1, h2, h3, .font-display {
 .af-ring {
     box-shadow: 0 0 0 1px var(--af-line), 0 0 0 3px rgb(0 0 0 / 0.35);
 }
+
+/* Pied de page à hauteur fixe (4rem) : la fiche champion en tient compte pour ne pas faire défiler la page. */
+footer.border-t {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4rem;
+    padding-block: 0;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.3;
+    background: var(--af-panel-bottom);
+}
+
+/* UMain réserve 100vh sous l'en-tête : on retire la hauteur du pied de page pour que la page ne défile pas pour rien. */
+main {
+    min-height: calc(100dvh - var(--ui-header-height) - 4rem) !important;
+}
