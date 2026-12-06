@@ -25,7 +25,16 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // Thème sombre par défaut (identité hextech) ; le clair reste disponible.
   colorMode: {preference: 'dark', fallback: 'dark'},
-  app: {pageTransition: {name: 'page', mode: 'out-in'}},
+  app: {
+    pageTransition: {name: 'page', mode: 'out-in'},
+    head: {
+      link: [
+        {rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg'},
+        {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '48x48'},
+        {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
+      ],
+    },
+  },
   i18n: {
     locales: [
       {code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr_FR.json'},
