@@ -56,6 +56,12 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ steps.image.outputs.name }}:${{ steps.vars.outputs.tag }}
           build-args: |
             NUXT_PUBLIC_API_URL=${{ secrets.NUXT_PUBLIC_API_URL }}
+            NUXT_PUBLIC_ENVIRONMENT=${{ steps.vars.outputs.tag }}
+            NUXT_PUBLIC_LEGAL_NAME=${{ secrets.NUXT_PUBLIC_LEGAL_NAME }}
+            NUXT_PUBLIC_LEGAL_STATUS=${{ secrets.NUXT_PUBLIC_LEGAL_STATUS }}
+            NUXT_PUBLIC_LEGAL_ADDRESS=${{ secrets.NUXT_PUBLIC_LEGAL_ADDRESS }}
+            NUXT_PUBLIC_LEGAL_REGISTRATION=${{ secrets.NUXT_PUBLIC_LEGAL_REGISTRATION }}
+            NUXT_PUBLIC_LEGAL_CONTACT_EMAIL=${{ secrets.NUXT_PUBLIC_LEGAL_CONTACT_EMAIL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

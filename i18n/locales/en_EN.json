@@ -5,5 +5,15 @@
   },
   "footer": {
     "disclaimer": "AFKLOL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."
+  },
+  "legal": {
+    "back": "Back to home",
+    "contents": "Contents",
+    "contact": "Contact:",
+    "title": "Legal information",
+    "terms": "Terms of use",
+    "privacy": "Privacy",
+    "notice": "Legal notice",
+    "incomplete": "Publisher details missing: set NUXT_PUBLIC_LEGAL_* before going live (setup-github.sh --legal)."
   }
 }

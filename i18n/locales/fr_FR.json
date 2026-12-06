@@ -5,5 +5,15 @@
   },
   "footer": {
     "disclaimer": "AFKLOL n'est pas approuvé ni parrainé par Riot Games et ne reflète pas les opinions de Riot Games ni de toute personne impliquée dans la production ou la gestion des propriétés de Riot Games. Riot Games, League of Legends et tous les contenus associés sont des marques ou des marques déposées de Riot Games, Inc."
+  },
+  "legal": {
+    "back": "Retour à l'accueil",
+    "contents": "Sommaire",
+    "contact": "Contact :",
+    "title": "Informations légales",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Confidentialité",
+    "notice": "Mentions légales",
+    "incomplete": "Éditeur non renseigné : NUXT_PUBLIC_LEGAL_* à poser avant la mise en ligne (setup-github.sh --legal)."
   }
 }

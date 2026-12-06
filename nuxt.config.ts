@@ -42,6 +42,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiUrl: '',
+      environment: '',
+      legalName: '',
+      legalStatus: '',
+      legalAddress: '',
+      legalRegistration: '',
+      legalContactEmail: '',
     },
   },
 })
