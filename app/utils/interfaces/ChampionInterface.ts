@@ -10,13 +10,22 @@ export interface SpellInterface {
   animation: string | null;
 }
 
+export interface ChromaInterface {
+  id: string;
+  key: number;
+  name: string;
+  num: number;
+}
+
 export interface SkinInterface {
   id: string;
   key: number;
+  num: number;
   name: string;
   splashart: string;
   video: string | null;
   price: number | null;
+  chromas: ChromaInterface[];
 }
 
 export interface ChampionInfoInterface {

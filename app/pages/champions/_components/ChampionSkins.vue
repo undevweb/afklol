@@ -13,6 +13,11 @@
         referrerpolicy="strict-origin-when-cross-origin"
     />
 
+    <div v-if="selected?.chromas.length" class="flex flex-wrap items-center gap-2">
+      <span class="text-sm font-bold">{{ $t('champions.chromas') }}</span>
+      <UBadge v-for="chroma in selected.chromas" :key="chroma.id" :label="chromaLabel(chroma.name)" variant="subtle" />
+    </div>
+
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
       <button
           v-for="skin in champion.skins"
@@ -36,6 +41,9 @@
 <script setup lang="ts">
 import type {ChampionInterface, SkinInterface} from "~/utils/interfaces/ChampionInterface";
 import {youtubeEmbedUrl} from "~/utils/functions/youtube";
+
+/** « Ahri Dynastie (Rubis) » → « Rubis » : le nom du skin est déjà affiché au-dessus. */
+const chromaLabel = (name: string) => name.match(/(([^)]+))s*$/)?.[1] ?? name;
 
 const props = defineProps<{ champion: ChampionInterface }>();
 const emit = defineEmits<{ (e: 'selectSplash', splash: string): void }>();
