@@ -28,16 +28,19 @@ export default defineNuxtConfig({
   app: {pageTransition: {name: 'page', mode: 'out-in'}},
   i18n: {
     locales: [
-      {
-        code: 'en',
-        file: 'en_EN.json'
-      },
-      {
-        code: 'fr',
-        file: 'fr_FR.json'
-      }
+      {code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr_FR.json'},
+      {code: 'en', language: 'en-GB', name: 'English', file: 'en_EN.json'},
+      {code: 'es', language: 'es-ES', name: 'Español', file: 'es_ES.json'},
+      {code: 'it', language: 'it-IT', name: 'Italiano', file: 'it_IT.json'},
+      {code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de_DE.json'},
     ],
-    defaultLocale: 'fr'
+    defaultLocale: 'fr',
+    // Pas de préfixe d'adresse (/en/...) pour l'instant : changer de langue ne change pas de page. Les routes par langue
+    // viendront avec l'extraction des textes (voir le blanc constaté au changement de route localisée avec la transition de page).
+    strategy: 'no_prefix',
+    // Les textes pas encore traduits s'affichent en français.
+    // La langue choisie est retenue (cookie) et sert aussi à demander le contenu de jeu à l'API (`?lang=`).
+    detectBrowserLanguage: {useCookie: true, cookieKey: 'afklol_lang', redirectOn: 'root', fallbackLocale: 'fr'}
   },
   runtimeConfig: {
     public: {

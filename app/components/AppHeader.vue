@@ -11,6 +11,7 @@
     <UNavigationMenu :items="items" variant="link"/>
 
     <template #right>
+      <LanguageSwitcher/>
       <UColorModeButton/>
 
       <template v-if="userStore.isLogged">

@@ -54,6 +54,9 @@
     "notice": "Mentions légales",
     "incomplete": "Éditeur non renseigné : NUXT_PUBLIC_LEGAL_* à poser avant la mise en ligne (setup-github.sh --legal)."
   },
+  "language": {
+    "choose": "Langue"
+  },
   "theory": {
     "title": "Théorycraft",
     "subtitle": "Des outils de calcul pour comprendre le jeu, chiffres du wiki officiel à l'appui.",

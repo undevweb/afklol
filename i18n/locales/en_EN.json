@@ -54,6 +54,9 @@
     "notice": "Legal notice",
     "incomplete": "Publisher details missing: set NUXT_PUBLIC_LEGAL_* before going live (setup-github.sh --legal)."
   },
+  "language": {
+    "choose": "Language"
+  },
   "theory": {
     "title": "Theorycraft",
     "subtitle": "Calculators to understand the game, with figures from the official wiki.",
