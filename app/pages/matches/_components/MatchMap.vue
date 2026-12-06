@@ -1,7 +1,7 @@
 <template>
   <section class="space-y-3">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <h2 class="text-xl font-semibold">Carte et timeline</h2>
+      <h2 class="af-heading text-xl">Carte et timeline</h2>
       <div class="flex flex-wrap gap-1.5">
         <UButton
             v-for="(label, category) in CATEGORY_LABELS"
@@ -18,7 +18,7 @@
     <div class="grid gap-4 lg:grid-cols-[minmax(0,40rem)_1fr]">
       <div>
         <!-- La carte : les icônes sont placées en % de l'image, y inversé (le jeu monte, l'image descend). -->
-        <div ref="mapEl" class="relative aspect-square w-full rounded-md overflow-hidden bg-neutral-900 select-none">
+        <div ref="mapEl" class="relative aspect-square w-full rounded-sm ring-1 ring-primary/40 overflow-hidden bg-neutral-900 select-none">
           <img :src="image" alt="Carte" class="absolute inset-0 size-full" draggable="false">
 
           <div
@@ -58,7 +58,7 @@
 
       <!-- Score à l'instant courant et fil des évènements -->
       <div class="min-w-0 flex flex-col gap-2">
-        <div class="flex items-center justify-between rounded-md border border-default px-3 py-2 text-xs sm:text-sm gap-2">
+        <div class="flex items-center justify-between hex-panel px-3 py-2 text-xs sm:text-sm gap-2">
           <span class="font-semibold text-blue-500">Bleus · {{ score[BLUE_TEAM].kills }} kills · {{ compact(score[BLUE_TEAM].gold) }} or</span>
           <span class="font-semibold text-red-500">{{ compact(score[RED_TEAM].gold) }} or · {{ score[RED_TEAM].kills }} kills · Rouges</span>
         </div>
@@ -84,7 +84,7 @@
     </div>
 
     <!-- Frise de temps -->
-    <div class="rounded-md border border-default p-3 space-y-2">
+    <div class="hex-panel p-3 space-y-2">
       <div class="relative">
         <input
             v-model.number="time"

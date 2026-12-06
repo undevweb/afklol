@@ -31,14 +31,14 @@
         <div class="relative p-4 space-y-4 max-w-[96rem] mx-auto">
           <ChampionHeader :champion="champion" />
 
-          <UTabs v-model="tab" :items="tabs" :content="false" />
+          <UTabs v-model="tab" :items="tabs" :content="false" :ui="{ trigger: 'px-1.5 sm:px-3 text-xs sm:text-sm tracking-normal sm:tracking-wider', leadingIcon: 'hidden sm:block' }" />
 
           <!-- Tout tient sur un écran en largeur desktop ; en mobile, les blocs s'empilent. -->
-          <div v-if="tab === 'presentation'" class="grid gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,5fr)_minmax(0,3fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
-            <div class="lg:col-span-7"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
-            <div class="lg:col-span-5"><ChampionLore :champion="champion" /></div>
-            <div class="lg:col-span-7"><ChampionSpells :champion="champion" /></div>
-            <div class="lg:col-span-5"><ChampionTips :champion="champion" /></div>
+          <div v-if="tab === 'presentation'" class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,5fr)_minmax(0,3fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
+            <div class="min-w-0 lg:col-span-7"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
+            <div class="min-w-0 lg:col-span-5"><ChampionLore :champion="champion" /></div>
+            <div class="min-w-0 lg:col-span-7"><ChampionSpells :champion="champion" /></div>
+            <div class="min-w-0 lg:col-span-5"><ChampionTips :champion="champion" /></div>
           </div>
 
           <p v-else class="text-center text-muted py-12">Bientôt disponible.</p>

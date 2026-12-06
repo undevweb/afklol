@@ -1,8 +1,8 @@
 <template>
   <section class="space-y-2">
-    <h3 class="text-lg font-semibold">Joueurs à {{ formatClock(time / 1000) }}</h3>
+    <h3 class="af-heading text-base">Joueurs à {{ formatClock(time / 1000) }}</h3>
 
-    <div class="overflow-x-auto rounded-md border border-default">
+    <div class="overflow-x-auto hex-panel">
       <table class="w-full text-sm min-w-[40rem]">
         <thead class="text-xs text-muted">
         <tr class="text-left">

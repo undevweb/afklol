@@ -1,7 +1,7 @@
 <template>
   <UCard :ui="{ root: 'h-full', body: 'p-0 sm:p-0 h-full flex flex-col sm:flex-row' }">
     <!-- Scène : l'illustration (ou la vidéo) du skin, avec flèches, nom, prix et chromas. -->
-    <div class="relative flex-1 min-h-64 min-w-0 bg-black overflow-hidden rounded-l-lg">
+    <div class="relative flex-1 min-h-64 min-w-0 bg-black overflow-hidden rounded-l-sm">
       <iframe
           v-if="showVideo && videoUrl"
           :src="videoUrl"
@@ -17,7 +17,7 @@
       </template>
 
       <div v-if="!showVideo" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
-        <p class="text-lg font-bold">{{ selected.name }}</p>
+        <p class="font-display text-lg font-bold tracking-wide">{{ selected.name }}</p>
         <div class="flex flex-wrap items-center gap-2 mt-1">
           <span v-if="selected.price" class="inline-flex items-center gap-1 text-sm">
             <img src="/images/RP_icon.webp" alt="RP" class="size-4">{{ selected.price }}
@@ -27,13 +27,13 @@
       </div>
 
       <template v-if="!showVideo">
-        <UButton icon="i-lucide-chevron-left" size="xl" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-black shadow-lg hover:bg-white" aria-label="Skin précédent" @click="step(-1)" />
-        <UButton icon="i-lucide-chevron-right" size="xl" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-black shadow-lg hover:bg-white" aria-label="Skin suivant" @click="step(1)" />
+        <UButton icon="i-lucide-chevron-left" size="xl" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" aria-label="Skin précédent" @click="step(-1)" />
+        <UButton icon="i-lucide-chevron-right" size="xl" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" aria-label="Skin suivant" @click="step(1)" />
       </template>
 
       <div class="absolute right-2 top-2 flex gap-2">
-        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" :label="showVideo ? 'Illustration' : 'Vidéo'" color="neutral" variant="solid" class="bg-white/90 text-black shadow-lg hover:bg-white" @click="showVideo = !showVideo" />
-        <UButton icon="i-lucide-maximize" label="Plein écran" color="neutral" variant="solid" class="bg-white/90 text-black shadow-lg hover:bg-white" @click="gallery = true" />
+        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" :label="showVideo ? 'Illustration' : 'Vidéo'" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="showVideo = !showVideo" />
+        <UButton icon="i-lucide-maximize" label="Plein écran" color="neutral" variant="solid" class="bg-[#f0e6d2] text-[#1a1408] ring-1 ring-primary shadow-lg hover:bg-white" @click="gallery = true" />
       </div>
       <span class="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">{{ index + 1 }} / {{ skins.length }}</span>
     </div>
@@ -46,7 +46,7 @@
           type="button"
           :data-index="i"
           :title="skin.name"
-          :class="['shrink-0 w-24 sm:w-full overflow-hidden rounded border-2 transition', i === index ? 'border-error' : 'border-transparent opacity-70 hover:opacity-100']"
+          :class="['shrink-0 w-24 sm:w-full overflow-hidden rounded-sm border-2 transition', i === index ? 'border-primary shadow-[0_0_12px_var(--af-glow)]' : 'border-transparent opacity-70 hover:opacity-100']"
           @click="go(i)"
       >
         <img :src="skin.splashart" :alt="skin.name" class="w-full aspect-[1215/717] object-cover" loading="lazy">
@@ -65,7 +65,7 @@
           <p class="absolute inset-x-0 bottom-0 text-center font-bold text-white drop-shadow">{{ selected.name }} ({{ index + 1 }} / {{ skins.length }})</p>
         </div>
         <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-2 max-h-40 overflow-y-auto">
-          <button v-for="(skin, i) in skins" :key="skin.id" type="button" :title="skin.name" :class="['overflow-hidden rounded border-2', i === index ? 'border-error' : 'border-transparent']" @click="go(i)">
+          <button v-for="(skin, i) in skins" :key="skin.id" type="button" :title="skin.name" :class="['overflow-hidden rounded border-2', i === index ? 'border-primary shadow-[0_0_12px_var(--af-glow)]' : 'border-transparent']" @click="go(i)">
             <img :src="skin.splashart" :alt="skin.name" class="w-full" loading="lazy">
           </button>
         </div>

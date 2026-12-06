@@ -1,7 +1,7 @@
 <template>
   <UCard :ui="{ root: 'h-full', body: 'h-full p-3 sm:p-3 flex flex-col' }">
     <UTabs v-model="side" :items="sides" :content="false" size="sm" />
-    <ul class="list-disc pl-5 mt-2 text-sm space-y-1 overflow-y-auto">
+    <ul class="list-disc marker:text-primary pl-5 mt-2 text-sm space-y-1 overflow-y-auto">
       <li v-for="tip in tips" :key="tip">{{ tip }}</li>
     </ul>
   </UCard>

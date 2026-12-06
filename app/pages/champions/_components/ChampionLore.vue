@@ -1,6 +1,7 @@
 <template>
   <UCard :ui="{ root: 'h-full', body: 'h-full p-4 sm:p-4 overflow-y-auto' }">
-    <p class="italic text-sm">{{ champion.lore }}</p>
+    <p class="af-heading text-xs mb-2">Histoire</p>
+    <p class="italic text-sm leading-relaxed">{{ champion.lore }}</p>
   </UCard>
 </template>
 

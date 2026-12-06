@@ -23,7 +23,7 @@
 
     <template v-else>
       <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h1 class="text-2xl font-bold">{{ queueName(match.queueId, match.gameMode) }}</h1>
+        <h1 class="af-heading text-2xl">{{ queueName(match.queueId, match.gameMode) }}</h1>
         <span class="text-muted">{{ formatClock(match.duration) }}</span>
         <span class="text-muted">{{ new Date(match.gameCreation).toLocaleString('fr-FR') }}</span>
         <span class="text-muted text-sm">Patch {{ match.version.split('.').slice(0, 2).join('.') }}</span>

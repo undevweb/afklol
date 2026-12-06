@@ -1,6 +1,6 @@
 <template>
-  <UCard>
-    <h2 class="text-lg font-semibold">{{ creator.name }}</h2>
+  <UCard class="transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_18px_var(--af-glow)]">
+    <h2 class="text-lg font-bold uppercase tracking-wider text-primary">{{ creator.name }}</h2>
     <p class="text-sm text-muted">{{ creator.description }}</p>
 
     <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">

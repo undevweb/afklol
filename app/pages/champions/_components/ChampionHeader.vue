@@ -1,14 +1,16 @@
 <template>
   <UCard :ui="{ body: 'p-3 sm:p-3' }">
     <div class="flex flex-wrap items-center gap-4">
-      <UAvatar :src="champion.avatar" :alt="champion.name" size="2xl" :ui="{ root: 'rounded-lg' }" />
+      <UAvatar :src="champion.avatar" :alt="champion.name" size="2xl" class="af-ring" :ui="{ root: 'rounded-sm' }" />
 
       <div class="min-w-0">
-        <h1 class="text-2xl font-bold">
-          {{ champion.name }} <span class="italic font-normal text-muted">{{ champion.title }}</span>
+        <h1 class="text-2xl font-bold uppercase tracking-wider text-highlighted">
+          {{ champion.name }} <span class="font-sans text-base normal-case italic font-normal tracking-normal text-primary">{{ champion.title }}</span>
         </h1>
         <div class="flex flex-wrap gap-1 mt-1">
-          <UBadge v-for="lane in champion.lanes" :key="lane" :color="laneColors[lane]" variant="solid">{{ lane }}</UBadge>
+          <span v-for="lane in champion.lanes" :key="lane" class="inline-flex items-center gap-1 rounded-sm border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+            <img :src="`/images/positions/${lane === 'bottom' ? 'bot' : lane}.png`" alt="" class="size-4">{{ lane }}
+          </span>
           <UBadge v-if="champion.free" color="success" variant="soft">Rotation gratuite</UBadge>
         </div>
       </div>
@@ -25,20 +27,12 @@
 </template>
 
 <script setup lang="ts">
-import type {ChampionInfoInterface, ChampionInterface, Lane} from "~/utils/interfaces/ChampionInterface";
+import type {ChampionInfoInterface, ChampionInterface} from "~/utils/interfaces/ChampionInterface";
 
 defineProps<{ champion: ChampionInterface }>();
 
-const laneColors: Record<Lane, 'neutral' | 'warning' | 'secondary' | 'error' | 'success'> = {
-  top: 'neutral',
-  jungle: 'warning',
-  mid: 'secondary',
-  bottom: 'error',
-  support: 'success',
-};
-
-const stats: { label: string; field: keyof ChampionInfoInterface; color: 'neutral' | 'error' | 'info' | 'secondary' }[] = [
-  {label: 'Difficulté', field: 'difficulty', color: 'neutral'},
+const stats: { label: string; field: keyof ChampionInfoInterface; color: 'primary' | 'error' | 'info' | 'secondary' }[] = [
+  {label: 'Difficulté', field: 'difficulty', color: 'primary'},
   {label: 'Attaque', field: 'attack', color: 'error'},
   {label: 'Défense', field: 'defense', color: 'info'},
   {label: 'Magie', field: 'magic', color: 'secondary'},

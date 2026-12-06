@@ -23,6 +23,9 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
   ],
   css: ['~/assets/css/main.css'],
+  // Thème sombre par défaut (identité hextech) ; le clair reste disponible.
+  colorMode: {preference: 'dark', fallback: 'dark'},
+  app: {pageTransition: {name: 'page', mode: 'out-in'}},
   i18n: {
     locales: [
       {

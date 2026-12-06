@@ -1,7 +1,7 @@
 <template>
   <section class="space-y-2">
     <div class="flex flex-wrap items-center gap-2">
-      <h3 class="text-lg font-semibold">Écart {{ metric === 'gold' ? 'd\'or' : 'd\'expérience' }}</h3>
+      <h3 class="af-heading text-base">Écart {{ metric === 'gold' ? 'd\'or' : 'd\'expérience' }}</h3>
       <UButton
           v-for="option in METRICS"
           :key="option.value"

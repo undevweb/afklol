@@ -1,6 +1,9 @@
 <template>
   <div class="max-w-6xl mx-auto p-4 space-y-4">
-    <h1 class="text-2xl font-bold">Historique de parties</h1>
+    <div>
+      <h1 class="af-heading text-2xl">Historique de parties</h1>
+      <div class="af-ornament -ml-1"/>
+    </div>
 
     <MatchSearchForm
         :initial-riot-id="riotId"
@@ -23,7 +26,7 @@
 
     <template v-else-if="history">
       <div class="flex items-baseline gap-2">
-        <h2 class="text-xl font-semibold">{{ history.account.gameName }}<span class="text-muted">#{{ history.account.tagLine }}</span></h2>
+        <h2 class="text-xl font-semibold text-highlighted">{{ history.account.gameName }}<span class="text-muted">#{{ history.account.tagLine }}</span></h2>
         <span class="text-sm text-muted uppercase">{{ history.platform }}</span>
       </div>
 

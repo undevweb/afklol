@@ -1,6 +1,6 @@
 <template>
   <!-- Sous `lg` : une bande qu'on fait défiler ; à partir de `lg` : une colonne collée à gauche. -->
-  <nav class="lg:w-32 shrink-0 border-b lg:border-b-0 lg:border-r border-default lg:sticky lg:top-(--ui-header-height) lg:h-[calc(100dvh-var(--ui-header-height))] flex flex-col">
+  <nav class="lg:w-32 shrink-0 border-b lg:border-b-0 lg:border-r border-primary/20 bg-default/60 backdrop-blur lg:sticky lg:top-(--ui-header-height) lg:h-[calc(100dvh-var(--ui-header-height))] flex flex-col">
     <div class="p-2">
       <UInput v-model="keyword" :placeholder="$t('champions.search')" icon="i-lucide-search" size="sm" class="w-full" />
     </div>
@@ -10,11 +10,11 @@
         <NuxtLink
             :to="`/champions/${champion.key}`"
             :class="[
-              'flex flex-col items-center gap-1 rounded-md p-1.5 text-xs w-20 lg:w-full transition',
-              champion.key === selectedKey ? 'bg-primary/15 font-semibold opacity-100' : 'opacity-60 hover:opacity-100 hover:bg-elevated',
+              'flex flex-col items-center gap-1 rounded-sm p-1.5 text-xs w-20 lg:w-full transition',
+              champion.key === selectedKey ? 'bg-primary/15 font-semibold text-primary opacity-100 shadow-[inset_2px_0_0_var(--ui-color-primary-400)]' : 'opacity-60 hover:opacity-100 hover:bg-elevated',
             ]"
         >
-          <UAvatar :src="champion.avatar" :alt="champion.name" size="lg" />
+          <UAvatar :src="champion.avatar" :alt="champion.name" size="lg" :class="champion.key === selectedKey ? 'af-ring' : ''" />
           <span class="truncate max-w-full">{{ champion.name }}</span>
         </NuxtLink>
       </li>

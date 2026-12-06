@@ -6,11 +6,11 @@
           :key="item.slot"
           :variant="item.slot === selected ? 'solid' : 'ghost'"
           color="neutral"
-          class="p-1"
+          class="p-0.5 rounded-sm"
           :aria-label="item.name"
           @click="selected = item.slot"
       >
-        <img :src="item.image" :alt="item.name" class="size-9 rounded">
+        <img :src="item.image" :alt="item.name" class="size-9 rounded-sm">
       </UButton>
     </div>
 
@@ -20,14 +20,14 @@
           v-if="spell.animation"
           :key="spell.slot"
           :src="spell.animation"
-          class="w-1/2 max-h-44 rounded-lg bg-black self-start"
+          class="w-1/2 max-h-44 rounded-sm ring-1 ring-primary/30 bg-black self-start"
           autoplay
           loop
           muted
           playsinline
       />
       <div class="min-w-0 overflow-y-auto">
-        <h3 class="font-semibold">{{ spell.slot === 'passive' ? 'Passif — ' : `${spell.slot} — ` }}{{ spell.name }}</h3>
+        <h3 class="font-semibold text-primary">{{ spell.slot === 'passive' ? 'Passif — ' : `${spell.slot} — ` }}{{ spell.name }}</h3>
         <!-- Le texte vient de Riot, en HTML restreint (balises de mise en forme) : on le montre sans balises. -->
         <p class="text-sm text-muted">{{ plainText(spell.description) }}</p>
       </div>

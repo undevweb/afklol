@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6">
-  <section v-for="team in match.teams" :key="team.teamId" class="rounded-md border border-default overflow-hidden">
+  <section v-for="team in match.teams" :key="team.teamId" class="hex-panel overflow-hidden">
     <header
         :class="[
           'flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-sm',

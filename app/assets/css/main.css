@@ -3,25 +3,203 @@
 
 @source "../../../content/**/*";
 
+/*
+ * Identité AFKLOL : « hextech » — bleu nuit profond, or patiné, accents turquoise.
+ * Sombre par défaut ; le thème clair est un parchemin chaud. Palette, polices et fonds sont ici ;
+ * la forme des composants Nuxt UI est dans `app.config.ts`.
+ */
 @theme static {
-    --font-sans: 'Public Sans', sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cinzel', 'Times New Roman', serif;
 
-    --color-green-50: #EFFDF5;
-    --color-green-100: #D9FBE8;
-    --color-green-200: #B3F5D1;
-    --color-green-300: #75EDAE;
-    --color-green-400: #00DC82;
-    --color-green-500: #00C16A;
-    --color-green-600: #00A155;
-    --color-green-700: #007F45;
-    --color-green-800: #016538;
-    --color-green-900: #0A5331;
-    --color-green-950: #052E16;
+    /* primary : or */
+    --color-gold-50: #FBF7EC;
+    --color-gold-100: #F4EAD0;
+    --color-gold-200: #EAD7A4;
+    --color-gold-300: #DCC07A;
+    --color-gold-400: #C8AA6E;
+    --color-gold-500: #A07C2E;
+    --color-gold-600: #8A6A25;
+    --color-gold-700: #785A28;
+    --color-gold-800: #5C4520;
+    --color-gold-900: #43321A;
+    --color-gold-950: #261C0E;
+
+    /* secondary : turquoise hextech */
+    --color-hex-50: #E8FCFA;
+    --color-hex-100: #C5F6F1;
+    --color-hex-200: #8FEDE5;
+    --color-hex-300: #4FDDD2;
+    --color-hex-400: #0AC8B9;
+    --color-hex-500: #0397AB;
+    --color-hex-600: #0A7D8C;
+    --color-hex-700: #0E6370;
+    --color-hex-800: #134F5A;
+    --color-hex-900: #0F3F49;
+    --color-hex-950: #082A31;
+
+    /* neutral : parchemin côté clair, bleu nuit côté sombre */
+    --color-navy-50: #F7F4EC;
+    --color-navy-100: #EEE9DC;
+    --color-navy-200: #DDD6C4;
+    --color-navy-300: #BDB8AB;
+    --color-navy-400: #A09B8C;
+    --color-navy-500: #6E7683;
+    --color-navy-600: #4F5A6B;
+    --color-navy-700: #2F3A4C;
+    --color-navy-800: #1A2538;
+    --color-navy-900: #0C1830;
+    --color-navy-950: #010A13;
+}
+
+:root {
+    --af-line: rgb(160 124 46 / 0.45);
+    --af-line-soft: rgb(160 124 46 / 0.22);
+    --af-panel-top: rgb(255 253 247 / 0.92);
+    --af-panel-bottom: rgb(246 240 226 / 0.92);
+    --af-glow: rgb(160 124 46 / 0.35);
+    --af-page: linear-gradient(180deg, #F7F4EC 0%, #EFE8D6 100%);
+    --af-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17zM28 62v33M2 47 0 48M54 47l2 1' fill='none' stroke='%23A07C2E' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
 }
 
 .dark {
     --ui-bg: var(--ui-color-neutral-950);
     --ui-bg-muted: var(--ui-color-neutral-900);
-    --ui-bg-elevated: var(--ui-color-neutral-900);
-    --ui-bg-accented: var(--ui-color-neutral-800);
+    --ui-bg-elevated: var(--ui-color-neutral-800);
+    --ui-bg-accented: var(--ui-color-neutral-700);
+    --ui-border: var(--ui-color-neutral-800);
+
+    --af-line: rgb(200 170 110 / 0.40);
+    --af-line-soft: rgb(200 170 110 / 0.18);
+    --af-panel-top: rgb(12 24 48 / 0.82);
+    --af-panel-bottom: rgb(4 12 26 / 0.88);
+    --af-glow: rgb(10 200 185 / 0.35);
+    --af-page:
+        radial-gradient(60rem 30rem at 15% -5%, rgb(10 200 185 / 0.10), transparent 70%),
+        radial-gradient(50rem 28rem at 95% 0%, rgb(200 170 110 / 0.09), transparent 70%),
+        linear-gradient(180deg, #030E1C 0%, #010A13 100%);
+    --af-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17zM28 62v33M2 47 0 48M54 47l2 1' fill='none' stroke='%23C8AA6E' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+body {
+    background: var(--af-hex), var(--af-page);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+}
+
+::selection {
+    background: rgb(200 170 110 / 0.35);
+}
+
+/* Barres de défilement fines, dorées. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(200 170 110 / 0.45) transparent;
+}
+
+/* ---------- Composants maison ---------- */
+
+/* Panneau : fond dégradé, filet or, équerres aux quatre coins. */
+.hex-panel {
+    position: relative;
+    background: linear-gradient(180deg, var(--af-panel-top), var(--af-panel-bottom));
+    border: 1px solid var(--af-line-soft);
+    border-radius: 2px;
+    box-shadow: 0 12px 28px -18px rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(6px);
+}
+
+.hex-panel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --c: var(--af-line);
+    background:
+        linear-gradient(var(--c), var(--c)) top left / 14px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) top left / 1px 14px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 14px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 1px 14px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 14px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 1px 14px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 14px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 1px 14px no-repeat;
+}
+
+/* Titre de section : capitales espacées avec un filet or qui s'efface. */
+.af-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ui-color-primary-400);
+}
+
+.light .af-heading,
+:root:not(.dark) .af-heading {
+    color: var(--color-gold-600);
+}
+
+.af-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--af-line), transparent);
+}
+
+/* Apparition sobre. */
+@keyframes af-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes af-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--af-glow); }
+    50% { box-shadow: 0 0 14px 1px var(--af-glow); }
+}
+
+.af-rise {
+    animation: af-rise 0.35s ease-out both;
+}
+
+.af-pulse {
+    animation: af-pulse 2.6s ease-in-out infinite;
+}
+
+.page-enter-active,
+.page-leave-active {
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.page-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .af-rise, .af-pulse, .page-enter-active, .page-leave-active {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Ornement de filet (Kenney « Fantasy UI Borders », CC0), recolorié en or par masque. */
+.af-ornament {
+    width: 96px;
+    height: 22px;
+    background: var(--ui-color-primary-400);
+    -webkit-mask: url('/images/ui/divider.png') center / contain no-repeat;
+    mask: url('/images/ui/divider.png') center / contain no-repeat;
+    opacity: 0.8;
+}
+
+/* Cadre d'un portrait : anneau or. */
+.af-ring {
+    box-shadow: 0 0 0 1px var(--af-line), 0 0 0 3px rgb(0 0 0 / 0.35);
 }

@@ -2,7 +2,7 @@
   <NuxtLink
       :to="{ path: `/matches/${match.matchId}`, query: { puuid: player.puuid } }"
       :class="[
-        'block rounded-md border-l-4 px-3 py-2 transition hover:brightness-110',
+        'af-rise block rounded-sm border border-default/60 border-l-4 px-3 py-2 backdrop-blur-sm transition hover:border-primary/50 hover:shadow-[0_0_14px_var(--af-glow)]',
         match.remake ? 'border-neutral-400 bg-neutral-500/10' : player.win ? 'border-blue-500 bg-blue-500/10' : 'border-red-500 bg-red-500/10',
       ]"
   >
