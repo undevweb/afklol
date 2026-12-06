@@ -8,9 +8,7 @@
         <UIcon name="i-lucide-loader-circle" class="size-8 animate-spin" />
       </div>
 
-      <p v-else-if="!selectedKey" class="p-8 text-center text-muted">
-        Choisis un champion dans la liste.
-      </p>
+      <ChampionGrid v-else-if="!selectedKey" />
 
       <UAlert
           v-else-if="!champion"
@@ -51,6 +49,7 @@
 
 <script setup lang="ts">
 import {useChampionStore} from "~/stores/ChampionStore";
+import ChampionGrid from "./_components/ChampionGrid.vue";
 import ChampionPicker from "./_components/ChampionPicker.vue";
 import ChampionHeader from "./_components/ChampionHeader.vue";
 import ChampionLore from "./_components/ChampionLore.vue";
@@ -74,9 +73,10 @@ const splash = ref('');
 const loading = ref(false);
 const champion = ref<ChampionInterface | null>(null);
 
+const {locale} = useI18n();
 const selectedKey = computed(() => Number(route.params.key) || 0);
 
-watch(selectedKey, async (key) => {
+watch([selectedKey, locale], async ([key]) => {
   splash.value = '';
   champion.value = null;
 

@@ -14,7 +14,10 @@
               champion.key === selectedKey ? 'bg-primary/15 font-semibold text-primary opacity-100 shadow-[inset_2px_0_0_var(--ui-color-primary-400)]' : 'opacity-60 hover:opacity-100 hover:bg-elevated',
             ]"
         >
-          <UAvatar :src="champion.avatar" :alt="champion.name" size="lg" :class="champion.key === selectedKey ? 'af-ring' : ''" />
+          <div class="relative">
+            <UAvatar :src="champion.avatar" :alt="champion.name" size="lg" :class="champion.key === selectedKey ? 'af-ring' : ''" />
+            <ChampionFreeBadge v-if="champion.free" class="absolute -right-1 -top-1" />
+          </div>
           <span class="truncate max-w-full">{{ champion.name }}</span>
         </NuxtLink>
       </li>
@@ -24,6 +27,7 @@
 
 <script setup lang="ts">
 import {useChampionStore} from "~/stores/ChampionStore";
+import ChampionFreeBadge from "./ChampionFreeBadge.vue";
 
 defineProps<{ selectedKey: number }>();
 
