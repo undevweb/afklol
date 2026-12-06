@@ -12,11 +12,17 @@ export const useMatchStore = defineStore('matches', () => {
 
   // Dependancies
   const customApiFetch = useCustomApiFetch();
+  const {$i18n} = useNuxtApp();
+  /** Langue du site → langue de Data Dragon. */
+  const DDRAGON_LANGS: { [locale: string]: string } = {
+    fr: 'fr_FR', en: 'en_US', es: 'es_ES', it: 'it_IT', de: 'de_DE',
+  };
 
   // State
   const state = {
     /** Noms et images (objets, sorts, runes) : chargés une fois. */
     staticData: ref<StaticDataInterface | null>(null),
+    staticLang: ref(''),
     /** Les parties déjà lues, par identifiant : une partie terminée ne change plus. */
     matches: ref<{ [matchId: string]: MatchInterface }>({}),
     /** Les timelines déjà lues ; `null` : cette partie n'en a pas. */
@@ -26,13 +32,16 @@ export const useMatchStore = defineStore('matches', () => {
   // Actions
   const actions = {
     async fetchStatic(): Promise<boolean> {
-      if (state.staticData.value) {
+      const lang = DDRAGON_LANGS[$i18n.locale.value] ?? 'fr_FR';
+
+      if (state.staticData.value && state.staticLang.value === lang) {
         return true;
       }
 
-      const res = await customApiFetch('matches/static');
+      const res = await customApiFetch(`matches/static?lang=${lang}`);
       if (res.success) {
         state.staticData.value = res.data;
+        state.staticLang.value = lang;
       }
 
       return res.success;
@@ -69,6 +78,13 @@ export const useMatchStore = defineStore('matches', () => {
       return state.timelines.value[matchId];
     },
   };
+
+  // Un changement de langue recharge les noms déjà affichés.
+  watch(() => $i18n.locale.value, () => {
+    if (state.staticData.value) {
+      actions.fetchStatic();
+    }
+  });
 
   return {...state, ...actions};
 
