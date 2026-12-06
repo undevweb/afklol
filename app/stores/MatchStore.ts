@@ -4,6 +4,7 @@ import {useCustomApiFetch} from "~/composables/useCustomApiFetch";
 import type ResponseApiInterface from "~/utils/interfaces/ResponseApiInterface";
 import type {
   MatchInterface,
+  PlayerSuggestionInterface,
   StaticDataInterface,
   TimelineInterface,
 } from "~/utils/interfaces/MatchInterface";
@@ -13,6 +14,7 @@ export const useMatchStore = defineStore('matches', () => {
   // Dependancies
   const customApiFetch = useCustomApiFetch();
   const {$i18n} = useNuxtApp();
+  const config = useRuntimeConfig();
   /** Langue du site → langue de Data Dragon. */
   const DDRAGON_LANGS: { [locale: string]: string } = {
     fr: 'fr_FR', en: 'en_US', es: 'es_ES', it: 'it_IT', de: 'de_DE',
@@ -51,6 +53,17 @@ export const useMatchStore = defineStore('matches', () => {
       const query = new URLSearchParams({riotId, platform, start: String(start), count: String(count)});
 
       return customApiFetch(`matches/history?${query.toString()}`);
+    },
+    /** Les joueurs déjà cherchés dont le pseudo commence par la saisie. Silencieux : une panne n'affiche aucun message. */
+    async fetchSuggestions(query: string, platform: string): Promise<PlayerSuggestionInterface[]> {
+      try {
+        const params = new URLSearchParams({q: query, platform});
+        const data = await $fetch<PlayerSuggestionInterface[]>(`${config.public.apiUrl}players/suggestions?${params.toString()}`);
+
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
     },
     async fetchMatch(matchId: string): Promise<MatchInterface | null> {
       if (!state.matches.value[matchId]) {

@@ -34,7 +34,8 @@ const fr: LegalDocument = {
                 'Votre compte, si vous en créez un : pseudo, adresse e-mail, mot de passe (jamais conservé en clair : seule une empreinte illisible est enregistrée), préférences d’affichage.',
                 'Les e-mails que le site vous envoie (confirmation d’adresse, réinitialisation du mot de passe) et ceux que vous nous écrivez.',
                 'Des informations techniques de connexion (adresse IP, date, page demandée, navigateur) enregistrées par nos serveurs pour assurer la sécurité et diagnostiquer les pannes.',
-                'Les recherches de parties : l’identifiant Riot (nom#tag) que vous saisissez et la région choisie, que votre navigateur retient pour vous les reproposer (voir « Stockage sur votre appareil »).',
+                'Les recherches de parties : l’identifiant Riot (nom#tag) que vous saisissez et la région choisie, que votre navigateur retient pour vous les reproposer (voir « Stockage sur votre appareil »). Un pseudo saisi sans tag est complété par le tag courant de la région choisie.',
+                'Les comptes Riot retrouvés par ces recherches (pseudo, tag, région, niveau, icône), conservés pour proposer des suggestions de pseudos pendant la saisie.',
             ],
         },
         {
@@ -43,7 +44,8 @@ const fr: LegalDocument = {
             paragraphs: [
                 'Quand vous recherchez un joueur, le site interroge l’API officielle de Riot Games et affiche les informations de ses parties : champion joué, objets, statistiques, déroulé et positions au fil de la partie. Ces informations sont publiques dans le jeu ; elles concernent le joueur recherché, qui n’est pas forcément vous.',
                 'Pour limiter les appels à Riot et accélérer l’affichage, nous gardons une copie de ces réponses (compte Riot retrouvé, liste de parties, parties et déroulés) sur nos serveurs. Les parties et leur déroulé ne changent plus une fois terminées : cette copie n’a pas de date d’expiration fixe, alors que la liste récente de parties est conservée environ 2 minutes et l’identité du compte 24 heures.',
-                'Si vous êtes un joueur concerné et souhaitez que vos données de parties soient retirées de notre copie, écrivez-nous : nous les supprimerons.',
+                'Pour vous proposer des suggestions pendant la saisie d’un pseudo (recherche par pseudo seul, autocomplétion), nous enregistrons aussi chaque compte Riot que le site a retrouvé : pseudo, tag, région, niveau et icône de profil. Cette liste sert uniquement à la recherche et à l’autocomplétion ; elle est visible de tous les visiteurs du site (sous forme de suggestions de pseudos) et n’est jamais croisée avec des données de comptes Afklol. Un compte qui n’a plus été recherché depuis 12 mois est effacé automatiquement.',
+                'Si vous êtes un joueur concerné et souhaitez que vos données de parties ou votre pseudo soient retirés de nos copies et de cette liste, écrivez-nous : nous les supprimerons.',
             ],
         },
         {
@@ -59,6 +61,7 @@ const fr: LegalDocument = {
             title: 'Pourquoi nous traitons ces données',
             items: [
                 'Fournir le site et votre compte : exécution du service que vous demandez.',
+                'Retrouver un joueur plus facilement par son pseudo (suggestions pendant la saisie) : intérêt légitime, les données conservées étant limitées à des identifiants de jeu déjà publics.',
                 'Sécurité, prévention des abus et diagnostic des pannes (journaux, limitation des appels) : intérêt légitime.',
                 'Répondre à vos messages et à vos demandes sur vos données : intérêt légitime et obligation légale.',
             ],
@@ -82,6 +85,7 @@ const fr: LegalDocument = {
                 'Journaux techniques des serveurs, adresses IP comprises : 14 jours.',
                 'Sauvegardes de la base de données : 30 jours. Un compte supprimé peut donc subsister dans les sauvegardes jusqu’à 30 jours, puis disparaît.',
                 'Copie des données de parties Riot : voir la section dédiée ci-dessus.',
+                'Comptes Riot retrouvés (pseudo, tag, région, niveau, icône) : 12 mois après la dernière recherche du joueur, puis effacement automatique.',
             ],
         },
         {
@@ -132,7 +136,8 @@ const en: LegalDocument = {
                 'Your account, if you create one: username, e-mail address, password (never stored in clear: only an unreadable hash is kept), display preferences.',
                 'The e-mails the site sends you (address confirmation, password reset) and those you write to us.',
                 'Technical connection information (IP address, date, requested page, browser) recorded by our servers for security and to diagnose outages.',
-                'Match searches: the Riot ID (name#tag) you type and the region you choose, which your browser remembers to offer them again (see “Storage on your device”).',
+                'Match searches: the Riot ID (name#tag) you type and the region you choose, which your browser remembers to offer them again (see “Storage on your device”). A name typed without a tag is completed with the usual tag of the chosen region.',
+                'The Riot accounts found by these searches (name, tag, region, level, icon), kept to offer name suggestions while you type.',
             ],
         },
         {
@@ -141,7 +146,8 @@ const en: LegalDocument = {
             paragraphs: [
                 'When you search for a player, the site queries the official Riot Games API and shows information about their matches: champion played, items, statistics, match flow and positions over time. This information is public in the game; it concerns the player you searched for, who is not necessarily you.',
                 'To limit calls to Riot and speed up display, we keep a copy of these responses (account lookup, match list, matches and timelines) on our servers. Finished matches and their timelines no longer change: this copy has no fixed expiry date, whereas the recent match list is kept for about 2 minutes and the account lookup for 24 hours.',
-                'If you are a player concerned and want your match data removed from our copy, write to us and we will delete it.',
+                'To offer suggestions while you type a name (search by name only, autocomplete), we also record every Riot account the site has found: name, tag, region, level and profile icon. This list is used only for search and autocomplete; it is visible to all visitors of the site (as name suggestions) and is never combined with Afklol account data. An account that has not been searched for in 12 months is deleted automatically.',
+                'If you are a player concerned and want your match data or your name removed from our copies and from this list, write to us and we will delete it.',
             ],
         },
         {
@@ -157,6 +163,7 @@ const en: LegalDocument = {
             title: 'Why we process this data',
             items: [
                 'Providing the site and your account: performance of the service you request.',
+                'Making it easier to find a player by name (suggestions while typing): legitimate interest, the data kept being limited to game identifiers that are already public.',
                 'Security, abuse prevention and outage diagnosis (logs, rate limiting): legitimate interest.',
                 'Answering your messages and your requests about your data: legitimate interest and legal obligation.',
             ],
@@ -180,6 +187,7 @@ const en: LegalDocument = {
                 'Technical server logs, IP addresses included: 14 days.',
                 'Database backups: 30 days. A deleted account may therefore remain in backups for up to 30 days, then disappears.',
                 'Copy of Riot match data: see the dedicated section above.',
+                'Riot accounts found (name, tag, region, level, icon): 12 months after the player was last searched for, then deleted automatically.',
             ],
         },
         {

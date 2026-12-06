@@ -430,12 +430,19 @@
       "unavailableTitle": "Servicio no disponible",
       "unavailableText": "La API de Riot no responde por el momento, inténtalo más tarde.",
       "seoTitle": "{name} — Partidas — AFKLOL",
-      "seoDefault": "Historial de partidas — AFKLOL"
+      "seoDefault": "Historial de partidas — AFKLOL",
+      "tagRequiredTitle": "Falta la etiqueta",
+      "tagRequiredText": "No se encontró ninguna cuenta con este nombre y las etiquetas habituales de la región. Escribe el Riot ID completo («Nombre#TAG»): la etiqueta aparece en el cliente del juego, bajo el nombre del jugador."
     },
     "search": {
-      "placeholder": "Nombre de juego#TAG (p. ej. Faker#KR1)",
+      "placeholder": "Nombre o Nombre#TAG (p. ej. Faker)",
       "submit": "Buscar",
-      "invalid": "El Riot ID se escribe «Nombre#TAG»: nombre de 3 a 16 caracteres, etiqueta de 2 a 5."
+      "invalid": "Escribe un nombre de 3 a 16 caracteres, o un Riot ID completo «Nombre#TAG» (etiqueta de 2 a 5).",
+      "placeholderTag": "Nombre#TAG (p. ej. Faker#KR1)",
+      "invalidTag": "La etiqueta es obligatoria: «Nombre#TAG», etiqueta de 2 a 5 caracteres.",
+      "suggestions": "Jugadores ya buscados",
+      "level": "nv. {level}",
+      "tagHint": "Solo el nombre: se prueba automáticamente la etiqueta habitual de la región."
     },
     "detail": {
       "back": "Historial",

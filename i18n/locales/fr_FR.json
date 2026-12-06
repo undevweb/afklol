@@ -430,12 +430,19 @@
       "unavailableTitle": "Service indisponible",
       "unavailableText": "L’API Riot ne répond pas pour le moment, réessaie plus tard.",
       "seoTitle": "{name} — Parties — AFKLOL",
-      "seoDefault": "Historique de parties — AFKLOL"
+      "seoDefault": "Historique de parties — AFKLOL",
+      "tagRequiredTitle": "Tag manquant",
+      "tagRequiredText": "Aucun compte trouvé avec ce pseudo et les tags courants de la région. Entre le Riot ID complet (« Pseudo#TAG ») : le tag se trouve dans le client du jeu, sous le nom du joueur."
     },
     "search": {
-      "placeholder": "Nom de jeu#TAG (ex. Faker#KR1)",
+      "placeholder": "Pseudo ou Pseudo#TAG (ex. Faker)",
       "submit": "Rechercher",
-      "invalid": "Le Riot ID s'écrit « Nom#TAG » : nom de 3 à 16 caractères, tag de 2 à 5."
+      "invalid": "Entre un pseudo de 3 à 16 caractères, ou un Riot ID complet « Nom#TAG » (tag de 2 à 5).",
+      "placeholderTag": "Pseudo#TAG (ex. Faker#KR1)",
+      "invalidTag": "Le tag est requis : « Nom#TAG », tag de 2 à 5 caractères.",
+      "suggestions": "Joueurs déjà recherchés",
+      "level": "niv. {level}",
+      "tagHint": "Pseudo seul : le tag de la région est essayé automatiquement."
     },
     "detail": {
       "back": "Historique",

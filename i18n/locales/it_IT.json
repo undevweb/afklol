@@ -430,12 +430,19 @@
       "unavailableTitle": "Servizio non disponibile",
       "unavailableText": "L'API di Riot non risponde al momento, riprova più tardi.",
       "seoTitle": "{name} — Partite — AFKLOL",
-      "seoDefault": "Cronologia delle partite — AFKLOL"
+      "seoDefault": "Cronologia delle partite — AFKLOL",
+      "tagRequiredTitle": "Tag mancante",
+      "tagRequiredText": "Nessun account trovato con questo nome e i tag abituali della regione. Inserisci il Riot ID completo («Nome#TAG»): il tag si trova nel client di gioco, sotto il nome del giocatore."
     },
     "search": {
-      "placeholder": "Nome di gioco#TAG (es. Faker#KR1)",
+      "placeholder": "Nome o Nome#TAG (es. Faker)",
       "submit": "Cerca",
-      "invalid": "Il Riot ID si scrive «Nome#TAG»: nome da 3 a 16 caratteri, tag da 2 a 5."
+      "invalid": "Inserisci un nome di 3-16 caratteri, o un Riot ID completo «Nome#TAG» (tag di 2-5).",
+      "placeholderTag": "Nome#TAG (es. Faker#KR1)",
+      "invalidTag": "Il tag è obbligatorio: «Nome#TAG», tag di 2-5 caratteri.",
+      "suggestions": "Giocatori già cercati",
+      "level": "liv. {level}",
+      "tagHint": "Solo il nome: il tag abituale della regione viene provato automaticamente."
     },
     "detail": {
       "back": "Cronologia",

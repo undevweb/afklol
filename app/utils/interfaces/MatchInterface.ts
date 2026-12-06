@@ -156,3 +156,12 @@ export interface TimelineInterface {
   frames: TimelineFrameInterface[];
   events: TimelineEventInterface[];
 }
+
+/** Un joueur déjà cherché sur le site, proposé pendant la saisie. */
+export interface PlayerSuggestionInterface {
+  gameName: string;
+  tagLine: string;
+  platform: string;
+  profileIconId: number | null;
+  summonerLevel: number | null;
+}

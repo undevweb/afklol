@@ -430,12 +430,19 @@
       "unavailableTitle": "Service unavailable",
       "unavailableText": "The Riot API is not responding at the moment, try again later.",
       "seoTitle": "{name} — Matches — AFKLOL",
-      "seoDefault": "Match history — AFKLOL"
+      "seoDefault": "Match history — AFKLOL",
+      "tagRequiredTitle": "Tag missing",
+      "tagRequiredText": "No account found with this name and the region's usual tags. Enter the full Riot ID (\"Name#TAG\"): the tag is shown in the game client under the player's name."
     },
     "search": {
-      "placeholder": "Game name#TAG (e.g. Faker#KR1)",
+      "placeholder": "Name or Name#TAG (e.g. Faker)",
       "submit": "Search",
-      "invalid": "The Riot ID is written \"Name#TAG\": a name of 3 to 16 characters, a tag of 2 to 5."
+      "invalid": "Enter a name of 3 to 16 characters, or a full Riot ID \"Name#TAG\" (tag of 2 to 5).",
+      "placeholderTag": "Name#TAG (e.g. Faker#KR1)",
+      "invalidTag": "The tag is required: \"Name#TAG\", a tag of 2 to 5 characters.",
+      "suggestions": "Players already searched",
+      "level": "lvl {level}",
+      "tagHint": "Name only: the region's usual tag is tried automatically."
     },
     "detail": {
       "back": "History",

@@ -6,9 +6,10 @@
     </div>
 
     <MatchSearchForm
-        :initial-riot-id="riotId"
+        :initial-riot-id="shownRiotId"
         :initial-platform="platform"
         :loading="loading"
+        :tag-required="tagRequired"
         @search="search"
     />
 
@@ -67,6 +68,10 @@ const riotId = computed(() => String(route.query.riotId ?? ''));
 const platform = computed(() => String(route.query.platform ?? 'euw1'));
 
 const history = ref<MatchHistoryInterface | null>(null);
+/** Le pseudo seul n'a donné aucun compte : le champ passe en « pseudo#tag ». */
+const tagRequired = ref(false);
+/** Après un pseudo seul trouvé, le champ montre le Riot ID complet que l'API a résolu. */
+const shownRiotId = computed(() => history.value ? `${history.value.account.gameName}#${history.value.account.tagLine}` : riotId.value);
 const loading = ref(false);
 const loadingMore = ref(false);
 const error = ref<{ title: string; description: string; color: 'warning' | 'error' } | null>(null);
@@ -90,6 +95,9 @@ function search(newRiotId: string, newPlatform: string) {
 function explain(status: number | undefined, data: { message?: string; retryAfter?: number } | undefined) {
   const code = data?.message;
 
+  if (code === 'TAG_REQUIRED') {
+    return {title: t('match.history.tagRequiredTitle'), description: t('match.history.tagRequiredText'), color: 'warning' as const};
+  }
   if (code === 'PLAYER_NOT_FOUND') {
     return {title: t('match.history.notFoundTitle'), description: t('match.history.notFoundText'), color: 'warning' as const};
   }
@@ -103,6 +111,7 @@ function explain(status: number | undefined, data: { message?: string; retryAfte
 watch([riotId, platform], async ([id, region]) => {
   history.value = null;
   error.value = null;
+  tagRequired.value = false;
 
   if (!id) {
     return;
@@ -114,8 +123,11 @@ watch([riotId, platform], async ([id, region]) => {
 
   if (res.success) {
     history.value = res.data;
+    // Le compte résolu (pseudo seul → Pseudo#TAG) remplace la saisie pour la prochaine visite.
+    localStorage.setItem('afklol.matches.search', JSON.stringify({riotId: `${res.data.account.gameName}#${res.data.account.tagLine}`, platform: region}));
   } else {
     error.value = explain(res.status, res.data);
+    tagRequired.value = res.data?.message === 'TAG_REQUIRED';
   }
 
   loading.value = false;

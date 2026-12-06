@@ -54,6 +54,8 @@ const ddragonChampionName = (name: string): string => name === 'FiddleSticks' ? 
 
 export const championIcon = (version: string, championName: string): string =>
     version ? `${DDRAGON}/cdn/${version}/img/champion/${ddragonChampionName(championName)}.png` : '';
+export const profileIcon = (version: string, iconId: number | null): string =>
+    version && iconId !== null ? `${DDRAGON}/cdn/${version}/img/profileicon/${iconId}.png` : '';
 export const itemIcon = (version: string, itemId: number): string =>
     version && itemId ? `${DDRAGON}/cdn/${version}/img/item/${itemId}.png` : '';
 export const spellIcon = (version: string, image: string): string =>
