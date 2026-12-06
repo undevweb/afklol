@@ -24,7 +24,7 @@ export default defineNuxtConfig({
   ],
   css: ['~/assets/css/main.css'],
   // Thème sombre par défaut (identité hextech) ; le clair reste disponible.
-  colorMode: {preference: 'dark', fallback: 'dark'},
+  colorMode: {preference: 'dark', fallback: 'dark', storageKey: 'afklol-color-mode'},
   app: {
     pageTransition: {name: 'page', mode: 'out-in'},
     head: {
