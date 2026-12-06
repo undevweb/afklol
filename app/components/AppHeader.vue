@@ -58,6 +58,7 @@ const authStore = useAuthStore();
 
 const items = computed(() => [
   {label: 'Champions', to: '/champions', active: route.path.startsWith('/champions')},
+  {label: 'Parties', to: '/matches', active: route.path.startsWith('/matches')},
   {label: 'Créateurs', to: '/creators', active: route.path.startsWith('/creators')},
   {label: 'Théorycraft', to: '/theory-craft/waves', active: route.path.startsWith('/theory-craft')},
   // Visible des seuls administrateurs ; l'API garde le dernier mot (`@Roles(ADMIN)`).

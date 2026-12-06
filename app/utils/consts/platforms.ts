@@ -1,0 +1,17 @@
+export const PLATFORMS = [
+  {value: 'euw1', label: 'EUW — Europe Ouest'},
+  {value: 'eun1', label: 'EUNE — Europe Nord-Est'},
+  {value: 'na1', label: 'NA — Amérique du Nord'},
+  {value: 'kr', label: 'KR — Corée'},
+  {value: 'jp1', label: 'JP — Japon'},
+  {value: 'br1', label: 'BR — Brésil'},
+  {value: 'la1', label: 'LAN — Amérique latine Nord'},
+  {value: 'la2', label: 'LAS — Amérique latine Sud'},
+  {value: 'oc1', label: 'OCE — Océanie'},
+  {value: 'tr1', label: 'TR — Turquie'},
+  {value: 'ru', label: 'RU — Russie'},
+  {value: 'me1', label: 'ME — Moyen-Orient'},
+  {value: 'sg2', label: 'SG — Singapour'},
+  {value: 'tw2', label: 'TW — Taïwan'},
+  {value: 'vn2', label: 'VN — Vietnam'},
+];

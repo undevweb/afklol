@@ -64,6 +64,20 @@ export const useCustomApiFetch = () => {
         return { success: false, data, status }
       }
 
+      // Historique de parties : Riot limite le débit (429) ou ne répond pas (502) ; les 404 (joueur, partie, timeline)
+      // sont traités par l'écran.
+      if (status === 429 || status === 502) {
+        // L'historique affiche lui-même son message : pas de doublon en toast.
+        if (!request.startsWith('matches/history')) toast.add({
+          title: status === 429 ? 'Trop de demandes' : 'Riot indisponible',
+          description: status === 429
+              ? 'Riot limite le débit des requêtes, réessayez dans quelques secondes.'
+              : 'L\'API Riot ne répond pas pour le moment.',
+          color: 'warning',
+        });
+        return { success: false, data, status };
+      }
+
       if (status === 500) {
         toast.add({
           title: 'Erreur',
