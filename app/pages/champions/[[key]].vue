@@ -34,11 +34,11 @@
           <UTabs v-model="tab" :items="tabs" :content="false" />
 
           <!-- Tout tient sur un écran en largeur desktop ; en mobile, les blocs s'empilent. -->
-          <div v-if="tab === 'presentation'" class="grid gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,3fr)_minmax(0,2fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
-            <div class="lg:col-span-8"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
-            <div class="lg:col-span-4"><ChampionLore :champion="champion" /></div>
-            <div class="lg:col-span-8"><ChampionSpells :champion="champion" /></div>
-            <div class="lg:col-span-4"><ChampionTips :champion="champion" /></div>
+          <div v-if="tab === 'presentation'" class="grid gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,5fr)_minmax(0,3fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
+            <div class="lg:col-span-7"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
+            <div class="lg:col-span-5"><ChampionLore :champion="champion" /></div>
+            <div class="lg:col-span-7"><ChampionSpells :champion="champion" /></div>
+            <div class="lg:col-span-5"><ChampionTips :champion="champion" /></div>
           </div>
 
           <p v-else class="text-center text-muted py-12">Bientôt disponible.</p>
