@@ -1,62 +1,113 @@
 <template>
-  <div class="space-y-6">
-    <UCard>
-      <p class="italic">{{ champion.lore }}</p>
-    </UCard>
+  <UCard :ui="{ root: 'h-full', body: 'p-0 sm:p-0 h-full flex flex-col' }">
+    <!-- Scène : l'illustration (ou la vidéo) du skin, avec flèches, nom, prix et chromas. -->
+    <div class="relative flex-1 min-h-64 bg-black overflow-hidden rounded-t-lg">
+      <iframe
+          v-if="showVideo && videoUrl"
+          :src="videoUrl"
+          title="Présentation de l'apparence"
+          class="absolute inset-0 size-full"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+      />
+      <img v-else :src="splashOf(selected)" :alt="selected.name" class="absolute inset-0 size-full object-cover">
 
-    <iframe
-        v-if="videoUrl"
-        :src="videoUrl"
-        title="Présentation de l'apparence"
-        class="w-full aspect-video rounded-xl border-4 border-default shadow-xl"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-    />
+      <div v-if="!showVideo" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
+        <p class="text-lg font-bold">{{ selected.name }}</p>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
+          <span v-if="selected.price" class="inline-flex items-center gap-1 text-sm">
+            <img src="/images/RP_icon.webp" alt="RP" class="size-4">{{ selected.price }}
+          </span>
+          <UBadge v-for="chroma in selected.chromas" :key="chroma.id" :label="chromaLabel(chroma.name)" color="neutral" variant="subtle" size="sm" />
+        </div>
+      </div>
 
-    <div v-if="selected?.chromas.length" class="flex flex-wrap items-center gap-2">
-      <span class="text-sm font-bold">{{ $t('champions.chromas') }}</span>
-      <UBadge v-for="chroma in selected.chromas" :key="chroma.id" :label="chromaLabel(chroma.name)" variant="subtle" />
+      <template v-if="!showVideo">
+        <UButton icon="i-lucide-chevron-left" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2" aria-label="Skin précédent" @click="step(-1)" />
+        <UButton icon="i-lucide-chevron-right" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2" aria-label="Skin suivant" @click="step(1)" />
+      </template>
+
+      <div class="absolute right-2 top-2 flex gap-2">
+        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" color="neutral" variant="solid" :aria-label="showVideo ? 'Voir l\'illustration' : 'Voir la vidéo'" @click="showVideo = !showVideo" />
+        <UButton icon="i-lucide-maximize" color="neutral" variant="solid" aria-label="Plein écran" @click="gallery = true" />
+      </div>
+      <span class="absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{{ index + 1 }} / {{ skins.length }}</span>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <!-- Bandeau de vignettes : le skin choisi reste centré. -->
+    <div ref="strip" class="flex gap-2 overflow-x-auto p-2">
       <button
-          v-for="skin in champion.skins"
+          v-for="(skin, i) in skins"
           :key="skin.id"
           type="button"
-          :class="['relative overflow-hidden rounded-lg border-2 transition hover:shadow-xl', skin.id === selected?.id ? 'border-error' : 'border-transparent']"
-          @click="select(skin)"
+          :data-index="i"
+          :title="skin.name"
+          :class="['shrink-0 w-24 overflow-hidden rounded border-2 transition', i === index ? 'border-error' : 'border-transparent opacity-70 hover:opacity-100']"
+          @click="go(i)"
       >
-        <img :src="skin.splashart" :alt="skin.name" class="w-full" loading="lazy">
-        <span class="absolute inset-x-0 bottom-0 bg-black/60 text-white text-center text-xs p-1">
-          <span class="block font-bold">{{ skin.name }}</span>
-          <span v-if="skin.price" class="inline-flex items-center gap-1">
-            <img src="/images/RP_icon.webp" alt="RP" class="size-4">{{ skin.price }}
-          </span>
-        </span>
+        <img :src="skin.splashart" :alt="skin.name" class="w-full aspect-[308/560] object-cover object-top h-16" loading="lazy">
       </button>
     </div>
-  </div>
+  </UCard>
+
+  <!-- Portfolio plein écran : grande image, navigation clavier, grille de tous les skins. -->
+  <UModal v-model:open="gallery" fullscreen :title="champion.name" :description="selected.name">
+    <template #body>
+      <div class="flex h-full flex-col gap-3">
+        <div class="relative flex-1 min-h-0">
+          <img :src="splashOf(selected)" :alt="selected.name" class="size-full object-contain">
+          <UButton icon="i-lucide-chevron-left" color="neutral" class="absolute left-2 top-1/2 -translate-y-1/2" aria-label="Skin précédent" @click="step(-1)" />
+          <UButton icon="i-lucide-chevron-right" color="neutral" class="absolute right-2 top-1/2 -translate-y-1/2" aria-label="Skin suivant" @click="step(1)" />
+          <p class="absolute inset-x-0 bottom-0 text-center font-bold text-white drop-shadow">{{ selected.name }} ({{ index + 1 }} / {{ skins.length }})</p>
+        </div>
+        <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-2 max-h-40 overflow-y-auto">
+          <button v-for="(skin, i) in skins" :key="skin.id" type="button" :title="skin.name" :class="['overflow-hidden rounded border-2', i === index ? 'border-error' : 'border-transparent']" @click="go(i)">
+            <img :src="skin.splashart" :alt="skin.name" class="w-full" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </template>
+  </UModal>
 </template>
 
 <script setup lang="ts">
-import type {ChampionInterface, SkinInterface} from "~/utils/interfaces/ChampionInterface";
+import type {ChampionInterface} from "~/utils/interfaces/ChampionInterface";
 import {youtubeEmbedUrl} from "~/utils/functions/youtube";
-
-/** « Ahri Dynastie (Rubis) » → « Rubis » : le nom du skin est déjà affiché au-dessus. */
-const chromaLabel = (name: string) => name.match(/(([^)]+))s*$/)?.[1] ?? name;
 
 const props = defineProps<{ champion: ChampionInterface }>();
 const emit = defineEmits<{ (e: 'selectSplash', splash: string): void }>();
 
-// Les apparences arrivent triées par clé : la première est l'apparence de base.
-const selected = ref<SkinInterface | null>(null);
-const videoUrl = computed(() => youtubeEmbedUrl(selected.value?.video));
+// Les apparences arrivent triées par numéro : la première est l'apparence de base.
+const skins = computed(() => props.champion.skins);
+const index = ref(0);
+const showVideo = ref(false);
+const gallery = ref(false);
+const strip = ref<HTMLElement | null>(null);
 
-function select(skin: SkinInterface) {
-  selected.value = skin;
-  // L'API donne l'image de chargement ; l'illustration plein cadre porte le même nom dans `splash/`.
-  emit('selectSplash', skin.splashart.replace('/loading/', '/splash/'));
+const selected = computed(() => skins.value[index.value]!);
+const videoUrl = computed(() => youtubeEmbedUrl(selected.value.video));
+
+// L'API donne l'image de chargement ; l'illustration plein cadre porte le même nom dans `splash/`.
+const splashOf = (skin: { splashart: string }) => skin.splashart.replace('/loading/', '/splash/');
+/** « Ahri Dynastie (Rubis) » → « Rubis » : le nom du skin est déjà affiché. */
+const chromaLabel = (name: string) => name.match(/\(([^)]+)\)\s*$/)?.[1] ?? name;
+
+function go(i: number) {
+  index.value = i;
+  showVideo.value = false;
 }
 
-select(props.champion.skins[0]);
+function step(delta: number) {
+  go((index.value + delta + skins.value.length) % skins.value.length);
+}
+
+watch(index, () => {
+  emit('selectSplash', splashOf(selected.value));
+  strip.value?.querySelector<HTMLElement>(`[data-index="${index.value}"]`)?.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+}, {immediate: true});
+
+defineShortcuts({
+  arrowleft: () => step(-1),
+  arrowright: () => step(1),
+});
 </script>

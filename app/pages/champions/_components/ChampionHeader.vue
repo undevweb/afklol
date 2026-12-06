@@ -1,7 +1,7 @@
 <template>
-  <UCard>
+  <UCard :ui="{ body: 'p-3 sm:p-3' }">
     <div class="flex flex-wrap items-center gap-4">
-      <UAvatar :src="champion.avatar" :alt="champion.name" size="3xl" :ui="{ root: 'rounded-lg' }" />
+      <UAvatar :src="champion.avatar" :alt="champion.name" size="2xl" :ui="{ root: 'rounded-lg' }" />
 
       <div class="min-w-0">
         <h1 class="text-2xl font-bold">

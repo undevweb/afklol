@@ -28,17 +28,17 @@
             :style="{ backgroundImage: `url('${splash}')` }"
         />
 
-        <div class="relative p-4 space-y-6 max-w-6xl mx-auto">
+        <div class="relative p-4 space-y-4 max-w-[96rem] mx-auto">
           <ChampionHeader :champion="champion" />
 
           <UTabs v-model="tab" :items="tabs" :content="false" />
 
-          <div v-if="tab === 'presentation'" class="grid gap-6 lg:grid-cols-2">
-            <ChampionSkins :champion="champion" @select-splash="splash = $event" />
-            <div class="space-y-6">
-              <ChampionSpells :champion="champion" />
-              <ChampionTips :champion="champion" />
-            </div>
+          <!-- Tout tient sur un écran en largeur desktop ; en mobile, les blocs s'empilent. -->
+          <div v-if="tab === 'presentation'" class="grid gap-4 lg:grid-cols-12 lg:grid-rows-[minmax(0,3fr)_minmax(0,2fr)] lg:h-[calc(100dvh-17rem)] lg:min-h-[28rem]">
+            <div class="lg:col-span-8"><ChampionSkins :champion="champion" @select-splash="splash = $event" /></div>
+            <div class="lg:col-span-4"><ChampionLore :champion="champion" /></div>
+            <div class="lg:col-span-8"><ChampionSpells :champion="champion" /></div>
+            <div class="lg:col-span-4"><ChampionTips :champion="champion" /></div>
           </div>
 
           <p v-else class="text-center text-muted py-12">Bientôt disponible.</p>
@@ -52,6 +52,7 @@
 import {useChampionStore} from "~/stores/ChampionStore";
 import ChampionPicker from "./_components/ChampionPicker.vue";
 import ChampionHeader from "./_components/ChampionHeader.vue";
+import ChampionLore from "./_components/ChampionLore.vue";
 import ChampionSkins from "./_components/ChampionSkins.vue";
 import ChampionSpells from "./_components/ChampionSpells.vue";
 import ChampionTips from "./_components/ChampionTips.vue";
