@@ -13,6 +13,7 @@ import {
   setMissed,
   summarizeFarm,
   upgradesAt,
+  superMinionsActive,
   waveComposition,
   waveSpawnTime,
 } from '../app/utils/functions/minionWaves.ts';
@@ -82,16 +83,29 @@ test('recoupement avec le tableau « Wave Gold Value » du wiki (siège 59 / 66 
 
 test('super sbires : à l’avant, remplacent le canon, seulement après la chute', () => {
   const supers = {count: 2 as const, fromSeconds: 20 * 60};
-  // avant 20:00 : pas de super sbire, le canon normal de la vague reste
-  assert.deepEqual(waveComposition(39, supers), waveComposition(39));
-  // vague 61 (27:45) : deux super sbires, pas de canon, trois mêlée
-  assert.equal(waveSpawnTime(61), 1665);
-  assert.deepEqual(waveComposition(61, supers), {super: 2, melee: 3, siege: 0, caster: 3});
-  assert.equal(buildWave(61, supers).minions[0]?.kind, 'super');
-  const late = buildWave(66, supers);
-  assert.deepEqual(late.minions.map((m) => m.kind), ['super', 'super', 'melee', 'melee', 'melee', 'caster', 'caster', 'caster']);
-  assert.equal(late.minions[0]?.gold, 50 + upgradesAt(1790));
-  assert.equal(waveComposition(61, {count: 1, fromSeconds: 20 * 60}).super, 1);
+  // avant la chute (vague 28 à 14:00) : composition normale
+  assert.deepEqual(waveComposition(28, supers), waveComposition(28));
+  // vague 50 (23:10) : deux super sbires, pas de canon, trois mêlée
+  assert.deepEqual(waveComposition(50, supers), {super: 2, melee: 3, siege: 0, caster: 3});
+  const wave = buildWave(50, supers);
+  assert.equal(wave.minions[0]?.kind, 'super');
+  assert.equal(wave.minions[0]?.gold, 50 + upgradesAt(wave.time));
+  assert.deepEqual(wave.minions.map((m) => m.kind), ['super', 'super', 'melee', 'melee', 'melee', 'caster', 'caster', 'caster']);
+  assert.equal(waveComposition(50, {count: 1, fromSeconds: 20 * 60}).super, 1);
+});
+
+test('super sbires : 5 min après la chute, moins les 2 dernières vagues', () => {
+  const supers = {count: 1 as const, fromSeconds: 20 * 60};
+  const active = Array.from({length: 120}, (_, i) => i + 1).filter((n) => superMinionsActive(n, supers));
+  assert.ok(active.every((n) => waveSpawnTime(n) > 1200 && waveSpawnTime(n) < 1500));
+  assert.equal(superMinionsActive(53, {count: 0, fromSeconds: 0}), false);
+  // vagues toutes les 25 s : 12 vagues entre 20:00 et 25:00, moins les 2 dernières
+  assert.equal(active.length, 10);
+  const last = active[active.length - 1]!;
+  assert.ok(waveSpawnTime(last + 2) < 1500 && waveSpawnTime(last + 3) >= 1500);
+  // à 30 s d'écart (avant 14:00) : 9 vagues strictement entre les deux instants, moins 2
+  const early = Array.from({length: 27}, (_, i) => i + 1).filter((n) => superMinionsActive(n, {count: 1, fromSeconds: 300}));
+  assert.equal(early.length, 7); // la page Inhibitor du wiki dit « 8 vagues » (approximation)
 });
 
 test('buildWaves : bornée par la durée, clés uniques', () => {

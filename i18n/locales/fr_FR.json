@@ -38,7 +38,7 @@
     "waves": {
       "duration": "Durée simulée",
       "supers": "Super sbires",
-      "supersHint": "inhibiteur ennemi tombé",
+      "supersHint": "inhibiteur ennemi tombé (renaît après 5 min)",
       "supersNone": "Aucun",
       "supersOne": "1 par vague (un inhibiteur)",
       "supersTwo": "2 par vague (trois inhibiteurs)",

@@ -38,7 +38,7 @@
     "waves": {
       "duration": "Simulated length",
       "supers": "Super minions",
-      "supersHint": "enemy inhibitor down",
+      "supersHint": "enemy inhibitor down (respawns after 5 min)",
       "supersNone": "None",
       "supersOne": "1 per wave (one inhibitor)",
       "supersTwo": "2 per wave (three inhibitors)",

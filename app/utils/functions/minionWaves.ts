@@ -8,7 +8,9 @@
  *  - amélioration (« upgrade ») toutes les 90 s dès 0:30, quel que soit le sbire ;
  *  - mêlée : 3 par vague (2 quand un canon est dans la vague, après 14:00) ; distance : 3 (2 après 30:00) ;
  *  - canon : 1ʳᵉ vague à 1:30 puis 1 vague sur 3 ; 1 sur 2 à partir de la vague 27 ; chaque vague dès la vague 55 (25:15) ;
- *  - super sbire : à l'avant de la vague, remplace le canon tant que l'inhibiteur ennemi de la voie est tombé ;
+ *  - super sbire : à l'avant de la vague, remplace le canon tant que l'inhibiteur ennemi de la voie est tombé (1 par vague,
+ *    2 si les trois sont tombés) ; l'inhibiteur renaît après 5 min et les super sbires s'arrêtent 2 vagues avant (≈ 8 vagues
+ *    à 30 s, pages Super minion et Inhibitor du wiki) ;
  *  - or : mêlée 20, distance 14 (fixes), canon et super sbire 50 + 1 par amélioration.
  * Le tableau « Wave Gold Value » du wiki (118,66 / 115 / 121,5 / 148 / 137 or par vague moyenne) sert de test de recoupement.
  */
@@ -32,6 +34,9 @@ const LAST_WAVE_30S = 28;
 const LAST_WAVE_25S = 66;
 const TIME_AT_WAVE_28 = 840;
 const TIME_AT_WAVE_66 = 1790;
+/** Durée avant la renaissance d'un inhibiteur, et nombre de vagues sans super sbire juste avant. */
+export const INHIBITOR_RESPAWN = 300;
+const SUPER_STOP_WAVES = 2;
 /** 14:00 et 30:00 : seuils de composition (moins de mêlée avec un canon, moins de distance). */
 const MELEE_CUT_TIME = 840;
 const CASTER_CUT_TIME = 1800;
@@ -39,7 +44,7 @@ const CASTER_CUT_TIME = 1800;
 export interface SuperMinionOptions {
   /** 0 = aucun, 1 = un inhibiteur tombé, 2 = les trois inhibiteurs tombés. */
   count: 0 | 1 | 2;
-  /** Instant (s) où l'inhibiteur tombe : les super sbires sortent à partir de la vague suivante. */
+  /** Instant (s) où l'inhibiteur tombe : les super sbires sortent à partir de la vague suivante, pendant 5 min moins 2 vagues. */
   fromSeconds: number;
 }
 
@@ -96,10 +101,18 @@ export function minionGold(kind: MinionKind, upgrades: number): number {
   }
 }
 
+/** Des super sbires sortent-ils avec la vague `number` ? Oui entre la chute et la renaissance, sauf les 2 dernières vagues. */
+export function superMinionsActive(number: number, supers: SuperMinionOptions): boolean {
+  if (supers.count === 0) return false;
+  const time = waveSpawnTime(number);
+  const respawn = supers.fromSeconds + INHIBITOR_RESPAWN;
+  return time > supers.fromSeconds && waveSpawnTime(number + SUPER_STOP_WAVES) < respawn;
+}
+
 /** Effectif de chaque type dans la vague `number`, dans l'ordre d'apparition. */
 export function waveComposition(number: number, supers: SuperMinionOptions = {count: 0, fromSeconds: 0}): Record<MinionKind, number> {
   const time = waveSpawnTime(number);
-  const superCount = supers.count > 0 && time > supers.fromSeconds ? supers.count : 0;
+  const superCount = superMinionsActive(number, supers) ? supers.count : 0;
   const siege = superCount === 0 && hasSiegeMinion(number) ? 1 : 0;
   const melee = 3 - (siege && time >= MELEE_CUT_TIME ? 1 : 0);
   const caster = time >= CASTER_CUT_TIME ? 2 : 3;
