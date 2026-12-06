@@ -27,15 +27,15 @@
       </div>
 
       <template v-if="!showVideo">
-        <UButton icon="i-lucide-chevron-left" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2" aria-label="Skin précédent" @click="step(-1)" />
-        <UButton icon="i-lucide-chevron-right" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2" aria-label="Skin suivant" @click="step(1)" />
+        <UButton icon="i-lucide-chevron-left" size="xl" color="neutral" variant="solid" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-black shadow-lg hover:bg-white" aria-label="Skin précédent" @click="step(-1)" />
+        <UButton icon="i-lucide-chevron-right" size="xl" color="neutral" variant="solid" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-black shadow-lg hover:bg-white" aria-label="Skin suivant" @click="step(1)" />
       </template>
 
       <div class="absolute right-2 top-2 flex gap-2">
-        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" color="neutral" variant="solid" :aria-label="showVideo ? 'Voir l\'illustration' : 'Voir la vidéo'" @click="showVideo = !showVideo" />
-        <UButton icon="i-lucide-maximize" color="neutral" variant="solid" aria-label="Plein écran" @click="gallery = true" />
+        <UButton v-if="videoUrl" :icon="showVideo ? 'i-lucide-image' : 'i-lucide-video'" :label="showVideo ? 'Illustration' : 'Vidéo'" color="neutral" variant="solid" class="bg-white/90 text-black shadow-lg hover:bg-white" @click="showVideo = !showVideo" />
+        <UButton icon="i-lucide-maximize" label="Plein écran" color="neutral" variant="solid" class="bg-white/90 text-black shadow-lg hover:bg-white" @click="gallery = true" />
       </div>
-      <span class="absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{{ index + 1 }} / {{ skins.length }}</span>
+      <span class="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs text-white">{{ index + 1 }} / {{ skins.length }}</span>
     </div>
 
     <!-- Vignettes (colonne à droite sur grand écran) : le skin choisi reste centré. -->
