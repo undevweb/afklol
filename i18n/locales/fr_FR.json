@@ -15,5 +15,63 @@
     "privacy": "Confidentialité",
     "notice": "Mentions légales",
     "incomplete": "Éditeur non renseigné : NUXT_PUBLIC_LEGAL_* à poser avant la mise en ligne (setup-github.sh --legal)."
+  },
+  "theory": {
+    "title": "Théorycraft",
+    "subtitle": "Des outils de calcul pour comprendre le jeu, chiffres du wiki officiel à l'appui.",
+    "gold": "or",
+    "tabs": {
+      "waves": "Vagues de sbires",
+      "more": "Autres outils"
+    },
+    "kinds": {
+      "melee": "Mêlée",
+      "caster": "Distance",
+      "siege": "Canon",
+      "super": "Super sbire"
+    },
+    "more": {
+      "title": "D'autres outils arrivent",
+      "text": "Cet espace accueillera de nouveaux calculateurs de théorycraft. Pour l'instant, l'outil de vagues de sbires est le premier de la liste.",
+      "back": "Retour aux vagues"
+    },
+    "waves": {
+      "duration": "Durée simulée",
+      "supers": "Super sbires",
+      "supersHint": "inhibiteur ennemi tombé",
+      "supersNone": "Aucun",
+      "supersOne": "1 par vague (un inhibiteur)",
+      "supersTwo": "2 par vague (trois inhibiteurs)",
+      "superFrom": "Dès la minute",
+      "reset": "Tout remettre à zéro",
+      "source": "Valeurs : vagues, or et améliorations du wiki officiel de League of Legends, patch 26.01 et suivants :"
+    },
+    "summary": {
+      "earned": "Or gagné",
+      "perfect": "Farm parfait",
+      "lost": "Or perdu",
+      "efficiency": "{percent} % du farm parfait",
+      "cs": "Sbires achevés",
+      "csPerMin": "{value} CS / min",
+      "lostBy": "Perdu par type :"
+    },
+    "chart": {
+      "title": "Or cumulé de vague en vague",
+      "yours": "Ton farm",
+      "perfect": "Farm parfait",
+      "lost": "Or perdu",
+      "tip": "Vague {wave} ({time}) : {earned} or sur {perfect} possibles"
+    },
+    "table": {
+      "title": "Vague par vague",
+      "hint": "Touche un sbire pour le rater ou le reprendre ; touche le numéro d'une vague pour la basculer en entier.",
+      "wave": "Vague",
+      "minions": "Sbires (dernier coup)",
+      "gold": "Or de la vague",
+      "cumulative": "Cumulé",
+      "lost": "Perdu",
+      "toggleWave": "Rater ou reprendre toute la vague",
+      "toggleKind": "Rater ou reprendre tous les sbires : {kind}"
+    }
   }
 }

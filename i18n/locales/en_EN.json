@@ -15,5 +15,63 @@
     "privacy": "Privacy",
     "notice": "Legal notice",
     "incomplete": "Publisher details missing: set NUXT_PUBLIC_LEGAL_* before going live (setup-github.sh --legal)."
+  },
+  "theory": {
+    "title": "Theorycraft",
+    "subtitle": "Calculators to understand the game, with figures from the official wiki.",
+    "gold": "gold",
+    "tabs": {
+      "waves": "Minion waves",
+      "more": "Other tools"
+    },
+    "kinds": {
+      "melee": "Melee",
+      "caster": "Caster",
+      "siege": "Cannon",
+      "super": "Super minion"
+    },
+    "more": {
+      "title": "More tools are coming",
+      "text": "This space will host new theorycraft calculators. For now, the minion wave tool is the first one on the list.",
+      "back": "Back to waves"
+    },
+    "waves": {
+      "duration": "Simulated length",
+      "supers": "Super minions",
+      "supersHint": "enemy inhibitor down",
+      "supersNone": "None",
+      "supersOne": "1 per wave (one inhibitor)",
+      "supersTwo": "2 per wave (three inhibitors)",
+      "superFrom": "From minute",
+      "reset": "Reset everything",
+      "source": "Values: waves, gold and upgrades from the official League of Legends wiki, patch 26.01 onwards:"
+    },
+    "summary": {
+      "earned": "Gold earned",
+      "perfect": "Perfect farm",
+      "lost": "Gold lost",
+      "efficiency": "{percent}% of a perfect farm",
+      "cs": "Minions last-hit",
+      "csPerMin": "{value} CS / min",
+      "lostBy": "Lost by type:"
+    },
+    "chart": {
+      "title": "Cumulative gold, wave by wave",
+      "yours": "Your farm",
+      "perfect": "Perfect farm",
+      "lost": "Gold lost",
+      "tip": "Wave {wave} ({time}): {earned} gold out of {perfect} possible"
+    },
+    "table": {
+      "title": "Wave by wave",
+      "hint": "Tap a minion to miss it or take it back; tap a wave number to flip the whole wave.",
+      "wave": "Wave",
+      "minions": "Minions (last hit)",
+      "gold": "Wave gold",
+      "cumulative": "Total",
+      "lost": "Lost",
+      "toggleWave": "Miss or take back the whole wave",
+      "toggleKind": "Miss or take back every minion: {kind}"
+    }
   }
 }
