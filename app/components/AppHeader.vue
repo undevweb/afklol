@@ -2,7 +2,7 @@
   <ClientOnly>
   <UHeader>
     <template #left>
-      <NuxtLink to="/" class="group flex items-center gap-2">
+      <NuxtLink to="/champions" class="group flex items-center gap-2">
         <UIcon name="i-lucide-hexagon" class="size-6 text-primary transition-transform duration-500 group-hover:rotate-60" />
         <span class="font-display text-xl font-bold tracking-[0.25em] text-primary">AFKLOL</span>
       </NuxtLink>
