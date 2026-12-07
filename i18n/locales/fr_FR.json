@@ -120,6 +120,7 @@
     "gold": "or",
     "tabs": {
       "waves": "Vagues de sbires",
+      "duel": "Duel de champions",
       "more": "Autres outils"
     },
     "kinds": {
@@ -170,6 +171,52 @@
       "lost": "Perdu",
       "toggleWave": "Rater ou reprendre toute la vague",
       "toggleKind": "Rater ou reprendre tous les sbires : {kind}"
+    },
+    "duel": {
+      "blue": "Camp bleu",
+      "red": "Camp rouge",
+      "champion": "Champion",
+      "noChampion": "Aucun champion",
+      "pickChampion": "Choisis un champion",
+      "search": "Chercher…",
+      "level": "Niveau {level}",
+      "items": "Objets ({count}/{max})",
+      "pickItems": "Ajoute des objets",
+      "removeItem": "retirer",
+      "noStats": "Stats indisponibles pour ce champion.",
+      "pickTwo": "Choisis deux champions pour les faire s'affronter.",
+      "loadFailed": "Impossible de charger les champions ou les objets.",
+      "verdict": "Verdict",
+      "wins": "{name} gagne",
+      "draw": "Match nul",
+      "noWinner": "Aucun vainqueur (les dégâts ne dépassent pas la régénération)",
+      "detail": "En {time} s, avec {health} PV restants ({percent} %).",
+      "hit": "Coup normal",
+      "critHit": "Coup critique",
+      "averageHit": "Coup moyen",
+      "dps": "Dégâts par seconde",
+      "hitsToKill": "Coups pour tuer",
+      "timeToKill": "Temps pour tuer",
+      "healthChart": "Points de vie pendant le combat",
+      "statsTitle": "Comparaison des statistiques",
+      "limits": "Simulation en auto-attaques uniquement : sorts, passifs, runes, portée et délai d'attaque ne sont pas pris en compte ; les critiques sont lissés (espérance). Stats de base et objets : Data Dragon (Riot Games).",
+      "stat": {
+        "health": "Points de vie",
+        "healthRegen": "Régén. de vie / 5 s",
+        "attackDamage": "Dégâts d'attaque",
+        "abilityPower": "Puissance",
+        "attackSpeed": "Vitesse d'attaque",
+        "critChance": "Chance de critique",
+        "critDamage": "Dégâts critiques",
+        "armor": "Armure",
+        "magicResist": "Résistance magique",
+        "lethality": "Létalité",
+        "armorPenetrationPercent": "Pénétration d'armure",
+        "lifeSteal": "Vol de vie",
+        "abilityHaste": "Hâte de compétence",
+        "moveSpeed": "Vitesse de déplacement",
+        "attackRange": "Portée"
+      }
     }
   },
   "nav": {

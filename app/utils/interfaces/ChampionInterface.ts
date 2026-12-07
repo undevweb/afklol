@@ -35,6 +35,30 @@ export interface ChampionInfoInterface {
   difficulty: number;
 }
 
+/** Stats de base (Data Dragon) ; `perlevel` = gain par niveau. */
+export interface ChampionStatsInterface {
+  hp: number;
+  hpperlevel: number;
+  mp: number;
+  mpperlevel: number;
+  movespeed: number;
+  armor: number;
+  armorperlevel: number;
+  spellblock: number;
+  spellblockperlevel: number;
+  attackrange: number;
+  hpregen: number;
+  hpregenperlevel: number;
+  mpregen: number;
+  mpregenperlevel: number;
+  crit: number;
+  critperlevel: number;
+  attackdamage: number;
+  attackdamageperlevel: number;
+  attackspeed: number;
+  attackspeedperlevel: number;
+}
+
 /** Une ligne du catalogue (`GET /champions`) : de quoi dessiner la barre de choix. */
 export interface ChampionSummaryInterface {
   id: string;
@@ -55,6 +79,8 @@ export interface ChampionInterface extends ChampionSummaryInterface {
   allyTips: string[];
   enemyTips: string[];
   info: ChampionInfoInterface;
+  /** `null` tant que l'import des stats n'a pas eu lieu côté API. */
+  stats?: ChampionStatsInterface | null;
   skins: SkinInterface[];
   spells: SpellInterface[];
 }

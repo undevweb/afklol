@@ -120,6 +120,7 @@
     "gold": "gold",
     "tabs": {
       "waves": "Minion waves",
+      "duel": "Champion duel",
       "more": "Other tools"
     },
     "kinds": {
@@ -170,6 +171,52 @@
       "lost": "Lost",
       "toggleWave": "Miss or take back the whole wave",
       "toggleKind": "Miss or take back every minion: {kind}"
+    },
+    "duel": {
+      "blue": "Blue side",
+      "red": "Red side",
+      "champion": "Champion",
+      "noChampion": "No champion",
+      "pickChampion": "Pick a champion",
+      "search": "Search…",
+      "level": "Level {level}",
+      "items": "Items ({count}/{max})",
+      "pickItems": "Add items",
+      "removeItem": "remove",
+      "noStats": "No stats available for this champion.",
+      "pickTwo": "Pick two champions to make them fight.",
+      "loadFailed": "Could not load champions or items.",
+      "verdict": "Verdict",
+      "wins": "{name} wins",
+      "draw": "Draw",
+      "noWinner": "No winner (damage does not outpace regeneration)",
+      "detail": "In {time} s, with {health} HP left ({percent}%).",
+      "hit": "Normal hit",
+      "critHit": "Critical hit",
+      "averageHit": "Average hit",
+      "dps": "Damage per second",
+      "hitsToKill": "Hits to kill",
+      "timeToKill": "Time to kill",
+      "healthChart": "Health during the fight",
+      "statsTitle": "Stat comparison",
+      "limits": "Auto-attacks only: abilities, passives, runes, range and attack windup are not modelled; crits are averaged (expected value). Base stats and items: Data Dragon (Riot Games).",
+      "stat": {
+        "health": "Health",
+        "healthRegen": "Health regen / 5 s",
+        "attackDamage": "Attack damage",
+        "abilityPower": "Ability power",
+        "attackSpeed": "Attack speed",
+        "critChance": "Crit chance",
+        "critDamage": "Crit damage",
+        "armor": "Armor",
+        "magicResist": "Magic resist",
+        "lethality": "Lethality",
+        "armorPenetrationPercent": "Armor penetration",
+        "lifeSteal": "Life steal",
+        "abilityHaste": "Ability haste",
+        "moveSpeed": "Move speed",
+        "attackRange": "Range"
+      }
     }
   },
   "nav": {
