@@ -28,7 +28,6 @@
     },
     "tabs": {
       "presentation": "Présentation",
-      "build": "Build",
       "theory": "Théorycraft",
       "videos": "Vidéos"
     },
@@ -36,6 +35,29 @@
     "notFound": {
       "title": "Champion introuvable",
       "text": "Cette fiche n'existe pas, ou l'API ne répond pas."
+    },
+    "theory": {
+      "level": "Niveau",
+      "items": "Objets",
+      "cost": "Coût total :",
+      "empty": "Emplacement vide",
+      "hint": "Clique sur un objet pour l'équiper, sur un emplacement pour le retirer.",
+      "search": "Chercher un objet",
+      "error": "Impossible de charger les statistiques (Data Dragon).",
+      "stats": {
+        "hp": "Points de vie",
+        "mp": "Mana",
+        "attackdamage": "Dégâts d'attaque",
+        "abilitypower": "Puissance",
+        "armor": "Armure",
+        "spellblock": "Résistance magique",
+        "attackspeed": "Vitesse d'attaque",
+        "crit": "Chances de critique",
+        "movespeed": "Vitesse de déplacement",
+        "attackrange": "Portée",
+        "hpregen": "Régén. vie / 5 s",
+        "mpregen": "Régén. mana / 5 s"
+      }
     }
   },
   "compositions": {

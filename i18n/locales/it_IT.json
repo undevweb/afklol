@@ -31,7 +31,6 @@
     },
     "tabs": {
       "presentation": "Presentazione",
-      "build": "Build",
       "theory": "Theorycraft",
       "videos": "Video"
     },
@@ -39,6 +38,29 @@
     "notFound": {
       "title": "Campione non trovato",
       "text": "Questa scheda non esiste, oppure l'API non risponde."
+    },
+    "theory": {
+      "level": "Livello",
+      "items": "Oggetti",
+      "cost": "Costo totale:",
+      "empty": "Slot vuoto",
+      "hint": "Clicca su un oggetto per equipaggiarlo, su uno slot per rimuoverlo.",
+      "search": "Cerca un oggetto",
+      "error": "Impossibile caricare le statistiche (Data Dragon).",
+      "stats": {
+        "hp": "Salute",
+        "mp": "Mana",
+        "attackdamage": "Danni d'attacco",
+        "abilitypower": "Potere abilità",
+        "armor": "Armatura",
+        "spellblock": "Resistenza magica",
+        "attackspeed": "Velocità d'attacco",
+        "crit": "Probabilità di critico",
+        "movespeed": "Velocità di movimento",
+        "attackrange": "Gittata",
+        "hpregen": "Rigen. salute / 5 s",
+        "mpregen": "Rigen. mana / 5 s"
+      }
     }
   },
   "compositions": {

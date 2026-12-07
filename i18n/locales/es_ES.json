@@ -31,7 +31,6 @@
     },
     "tabs": {
       "presentation": "Presentación",
-      "build": "Build",
       "theory": "Teorcraft",
       "videos": "Vídeos"
     },
@@ -39,6 +38,29 @@
     "notFound": {
       "title": "Campeón no encontrado",
       "text": "Esta ficha no existe o la API no responde."
+    },
+    "theory": {
+      "level": "Nivel",
+      "items": "Objetos",
+      "cost": "Coste total:",
+      "empty": "Hueco vacío",
+      "hint": "Haz clic en un objeto para equiparlo, en un hueco para quitarlo.",
+      "search": "Buscar un objeto",
+      "error": "No se pudieron cargar las estadísticas (Data Dragon).",
+      "stats": {
+        "hp": "Vida",
+        "mp": "Maná",
+        "attackdamage": "Daño de ataque",
+        "abilitypower": "Poder de habilidad",
+        "armor": "Armadura",
+        "spellblock": "Resistencia mágica",
+        "attackspeed": "Velocidad de ataque",
+        "crit": "Prob. de crítico",
+        "movespeed": "Velocidad de movimiento",
+        "attackrange": "Alcance",
+        "hpregen": "Regen. vida / 5 s",
+        "mpregen": "Regen. maná / 5 s"
+      }
     }
   },
   "compositions": {

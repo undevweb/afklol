@@ -31,7 +31,6 @@
     },
     "tabs": {
       "presentation": "Übersicht",
-      "build": "Build",
       "theory": "Theorycraft",
       "videos": "Videos"
     },
@@ -39,6 +38,29 @@
     "notFound": {
       "title": "Champion nicht gefunden",
       "text": "Diese Seite existiert nicht, oder die API antwortet nicht."
+    },
+    "theory": {
+      "level": "Level",
+      "items": "Gegenstände",
+      "cost": "Gesamtkosten:",
+      "empty": "Leerer Platz",
+      "hint": "Klicke auf einen Gegenstand, um ihn auszurüsten, auf einen Platz, um ihn zu entfernen.",
+      "search": "Gegenstand suchen",
+      "error": "Die Werte konnten nicht geladen werden (Data Dragon).",
+      "stats": {
+        "hp": "Leben",
+        "mp": "Mana",
+        "attackdamage": "Angriffsschaden",
+        "abilitypower": "Fähigkeitenstärke",
+        "armor": "Rüstung",
+        "spellblock": "Magieresistenz",
+        "attackspeed": "Angriffstempo",
+        "crit": "Kritische Trefferchance",
+        "movespeed": "Lauftempo",
+        "attackrange": "Reichweite",
+        "hpregen": "Lebensregeneration / 5 s",
+        "mpregen": "Manaregeneration / 5 s"
+      }
     }
   },
   "compositions": {

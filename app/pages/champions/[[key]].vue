@@ -40,6 +40,8 @@
             <div class="min-w-0 lg:col-span-5"><ChampionTips :champion="champion" /></div>
           </div>
 
+          <ChampionTheory v-else-if="tab === 'theorycraft'" :champion="champion" />
+
           <p v-else class="text-center text-muted py-12">{{ $t('champions.soon') }}</p>
         </div>
       </div>
@@ -55,6 +57,7 @@ import ChampionHeader from "./_components/ChampionHeader.vue";
 import ChampionLore from "./_components/ChampionLore.vue";
 import ChampionSkins from "./_components/ChampionSkins.vue";
 import ChampionSpells from "./_components/ChampionSpells.vue";
+import ChampionTheory from "./_components/ChampionTheory.vue";
 import ChampionTips from "./_components/ChampionTips.vue";
 import type {ChampionInterface} from "~/utils/interfaces/ChampionInterface";
 
@@ -63,7 +66,6 @@ const championStore = useChampionStore();
 
 const tabs = computed(() => [
   {label: t('champions.tabs.presentation'), value: 'presentation', icon: 'i-lucide-presentation'},
-  {label: t('champions.tabs.build'), value: 'build', icon: 'i-lucide-hammer'},
   {label: t('champions.tabs.theory'), value: 'theorycraft', icon: 'i-lucide-chart-line'},
   {label: t('champions.tabs.videos'), value: 'videos', icon: 'i-lucide-video'},
 ]);
