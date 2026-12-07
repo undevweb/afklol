@@ -2,12 +2,45 @@ export type SpellSlot = 'passive' | 'Q' | 'W' | 'E' | 'R';
 
 export type Lane = 'top' | 'jungle' | 'mid' | 'bottom' | 'support';
 
+export type SpellDamageType = 'physical' | 'magic' | 'true';
+
+/** Stat dont dépend un terme de dégâts : celles du lanceur, ou (`target…`) de la cible. */
+export type SpellStat =
+  | 'ad' | 'bonusAd' | 'baseAd' | 'ap' | 'bonusHealth' | 'maxHealth' | 'armor' | 'bonusArmor' | 'magicResist'
+  | 'bonusMagicResist' | 'maxMana' | 'targetMaxHealth' | 'targetCurrentHealth' | 'targetMissingHealth';
+
+/** Un terme d'une formule : `stat` null = points de dégâts fixes ; sinon proportion de la stat (0,6 = 60 %). */
+export interface SpellDamageTermInterface {
+  stat: SpellStat | null;
+  /** Par rang du sort (longueur = `maxRank`). */
+  values?: number[];
+  /** Par niveau du champion (18 valeurs, niveau 1 à 18), à la place de `values`. */
+  byLevel?: number[];
+}
+
+export interface SpellDamageComponentInterface {
+  id: string;
+  /** `id` de la composante dont celle-ci est une variante (même frappe, autre zone) : elle ne s'ajoute pas à elle. */
+  variantOf?: string;
+  type: SpellDamageType;
+  terms: SpellDamageTermInterface[];
+  /** Nombre de coups quand la formule est par coup. */
+  hits?: number;
+}
+
+/** Dégâts directs d'un sort sur un champion ; `null` quand le sort n'en inflige pas ou n'est pas interprétable. */
+export interface SpellDamageInterface {
+  maxRank: number;
+  components: SpellDamageComponentInterface[];
+}
+
 export interface SpellInterface {
   slot: SpellSlot;
   name: string;
   description: string;
   image: string;
   animation: string | null;
+  damage?: SpellDamageInterface | null;
 }
 
 export interface ChromaInterface {

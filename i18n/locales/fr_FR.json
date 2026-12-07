@@ -199,7 +199,7 @@
       "timeToKill": "Temps pour tuer",
       "healthChart": "Points de vie pendant le combat",
       "statsTitle": "Comparaison des statistiques",
-      "limits": "Simulation en auto-attaques uniquement : sorts, passifs, runes, portée et délai d'attaque ne sont pas pris en compte ; les critiques sont lissés (espérance). Stats de base et objets : Data Dragon (Riot Games).",
+      "limits": "Le combat simule les auto-attaques seulement ; les sorts sont calculés à part, un par un, sans passifs ni runes, avec tous les coups supposés touchés. Les critiques sont lissés (espérance), la portée et le délai d'attaque ignorés. Stats et objets : Data Dragon ; dégâts des sorts : fichiers du jeu via CommunityDragon (source non officielle).",
       "stat": {
         "health": "Points de vie",
         "healthRegen": "Régén. de vie / 5 s",
@@ -216,6 +216,23 @@
         "abilityHaste": "Hâte de compétence",
         "moveSpeed": "Vitesse de déplacement",
         "attackRange": "Portée"
+      },
+      "spells": {
+        "title": "Sorts de {caster} sur {target}",
+        "pick": "Sorts",
+        "targetHealth": "Vie de la cible : {percent} %",
+        "rank": "Rang",
+        "noDamage": "Pas de dégâts directs connus pour ce sort.",
+        "dealt": "dégâts infligés",
+        "percent": "{percent} % de sa vie max",
+        "kills": "tue la cible",
+        "combo": "Combo : tous les sorts, une fois",
+        "type": {
+          "physical": "Dégâts physiques",
+          "magic": "Dégâts magiques",
+          "true": "Dégâts bruts"
+        },
+        "componentsHint": "Décoche une composante qui ne s'applique pas (zone, variante, coup non touché) : elle sort du total. Les noms viennent des formules du jeu."
       }
     }
   },

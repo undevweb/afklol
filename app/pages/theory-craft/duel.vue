@@ -37,6 +37,24 @@
           :name-a="champions.a?.name ?? ''"
           :name-b="champions.b?.name ?? ''"
       />
+      <div class="grid gap-4 lg:grid-cols-2">
+        <DuelSpellPanel
+            v-if="champions.a"
+            side="a"
+            :champion="champions.a"
+            :caster-stats="statsA"
+            :target-stats="statsB"
+            :target-name="champions.b?.name ?? ''"
+        />
+        <DuelSpellPanel
+            v-if="champions.b"
+            side="b"
+            :champion="champions.b"
+            :caster-stats="statsB"
+            :target-stats="statsA"
+            :target-name="champions.a?.name ?? ''"
+        />
+      </div>
       <DuelStatsTable
           :stats-a="statsA"
           :stats-b="statsB"
@@ -54,6 +72,7 @@ import {useChampionStore} from '~/stores/ChampionStore';
 import {useItemStore} from '~/stores/ItemStore';
 import DuelFighterCard from './_components/DuelFighterCard.vue';
 import DuelResult from './_components/DuelResult.vue';
+import DuelSpellPanel from './_components/DuelSpellPanel.vue';
 import DuelStatsTable from './_components/DuelStatsTable.vue';
 import {computeStats, MAX_ITEMS, simulateDuel, type FighterStats} from '~/utils/functions/duel';
 import type {ChampionInterface} from '~/utils/interfaces/ChampionInterface';

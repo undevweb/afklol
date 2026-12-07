@@ -40,6 +40,14 @@ export interface FighterStats {
   omnivamp: number;
   lethality: number;
   armorPenetrationPercent: number;
+  magicPenetrationFlat: number;
+  magicPenetrationPercent: number;
+  /** Part de l'attaque, des PV, de l'armure et de la RM qui vient des objets (le reste est « de base »). */
+  baseAttackDamage: number;
+  bonusHealth: number;
+  bonusArmor: number;
+  bonusMagicResist: number;
+  mana: number;
   moveSpeed: number;
   attackRange: number;
   abilityHaste: number;
@@ -89,6 +97,13 @@ export function computeStats(base: ChampionStatsInterface, level: number, items:
     omnivamp: bonus.omnivamp,
     lethality: bonus.lethality,
     armorPenetrationPercent: Math.min(100, bonus.armorPenetrationPercent),
+    magicPenetrationFlat: bonus.magicPenetrationFlat,
+    magicPenetrationPercent: Math.min(100, bonus.magicPenetrationPercent),
+    baseAttackDamage: base.attackdamage + base.attackdamageperlevel * g,
+    bonusHealth: bonus.health,
+    bonusArmor: bonus.armor,
+    bonusMagicResist: bonus.magicResist,
+    mana: base.mp + base.mpperlevel * g + bonus.mana,
     moveSpeed: (base.movespeed + bonus.moveSpeedFlat) * (1 + bonus.moveSpeedPercent / 100),
     attackRange: base.attackrange,
     abilityHaste: bonus.abilityHaste,

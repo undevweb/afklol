@@ -199,7 +199,7 @@
       "timeToKill": "Time to kill",
       "healthChart": "Health during the fight",
       "statsTitle": "Stat comparison",
-      "limits": "Auto-attacks only: abilities, passives, runes, range and attack windup are not modelled; crits are averaged (expected value). Base stats and items: Data Dragon (Riot Games).",
+      "limits": "The fight simulates auto-attacks only; spells are computed separately, one by one, without passives or runes, assuming every hit lands. Crits are averaged (expected value); range and attack windup are ignored. Stats and items: Data Dragon; spell damage: game files via CommunityDragon (unofficial source).",
       "stat": {
         "health": "Health",
         "healthRegen": "Health regen / 5 s",
@@ -216,6 +216,23 @@
         "abilityHaste": "Ability haste",
         "moveSpeed": "Move speed",
         "attackRange": "Range"
+      },
+      "spells": {
+        "title": "{caster}'s spells on {target}",
+        "pick": "Spells",
+        "targetHealth": "Target health: {percent}%",
+        "rank": "Rank",
+        "noDamage": "No known direct damage for this spell.",
+        "dealt": "damage dealt",
+        "percent": "{percent}% of its max health",
+        "kills": "kills the target",
+        "combo": "Combo: every spell, once",
+        "type": {
+          "physical": "Physical damage",
+          "magic": "Magic damage",
+          "true": "True damage"
+        },
+        "componentsHint": "Untick a component that does not apply (zone, variant, missed hit) to remove it from the total. Names come from the game's formulas."
       }
     }
   },
